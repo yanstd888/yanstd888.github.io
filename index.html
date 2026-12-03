@@ -12,9 +12,21 @@
   <meta name="author" content="Muhammad Dian (Yanstd)">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   
+  <meta name="theme-color" content="#f4f6f3">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="128x128" href="/favicon-128.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+
   <!-- Canonical & LLMs Discovery -->
   <link rel="canonical" href="https://yanstd888.github.io/">
   <link rel="alternate" type="text/plain" title="LLMs Context" href="https://yanstd888.github.io/llms.txt">
+
+  <!-- Fonts (self-hosted, subset latin) -->
+  <link rel="preload" href="/fonts/Newsreader-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/InstrumentSans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/JetBrainsMono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
   
   <!-- Geo Meta Tags (Local SEO Batam / Indonesia) -->
   <meta name="geo.region" content="ID-KR">
@@ -184,8 +196,9 @@
   </script>
 </head>
 <body>
+<a class="skip" href="#top">Langsung ke konten</a>
 
-<header>
+<header class="site-head">
   <div class="wrap nav">
     <a class="brand" href="#top">yanstd<span>.builder</span></a>
     <nav class="navlinks" aria-label="Navigasi utama">
@@ -194,7 +207,7 @@
       <a href="#tanya">Tanya</a>
       <a href="https://github.com/yanstd888">GitHub</a>
     </nav>
-    <button id="fontToggle" type="button" aria-label="Ganti jenis huruf ke sans-serif">mono</button>
+    <button id="fontToggle" class="fonttoggle" type="button" title="Ganti jenis huruf" aria-label="Ganti jenis huruf ke sans-serif">mono</button>
   </div>
 </header>
 
@@ -213,6 +226,11 @@
       <a class="btn btn-ghost" href="https://aiclub.ai.id/">Buka AICLUB</a>
     </div>
     <p class="loc">Batam, Kepulauan Riau, Indonesia · Waktu WIB · Ngobrol santai soal proyek: <a href="https://t.me/aiclub_id">Telegram @aiclub_id</a></p>
+    <div class="factstrip">
+      <span><b>646</b> bintang di 5 repo</span>
+      <span><b>6</b> produk aktif</span>
+      <span>data: <b>3 Des 2026</b></span>
+    </div>
   </div>
 
   <section id="proyek">
@@ -228,7 +246,7 @@
           </div>
           <div>
             <p class="desc">Gateway AI yang jalan di komputer sendiri: routing multi-provider, dashboard ter-embed, per-key cost limit, circuit breaker tiga tingkat, dan semantic cache. Fork dari 9router-go dengan set fitur yang lebih lengkap.</p>
-            <p class="facts"><span><b>8</b> bintang GitHub</span><span>open source MIT</span><span>rilis v1.0.0</span><span class="new">rilis terbaru</span></p>
+            <p class="facts"><span><b>296</b> bintang GitHub</span><span>open source MIT</span><span>v1.5.74 · 2 Des 2026</span><span class="new">paling aktif</span></p>
           </div>
         </article>
 
@@ -239,7 +257,7 @@
           </div>
           <div>
             <p class="desc">Menandai kalimat yang kaku atau terdengar buatan sebelum kamu kirim artikel, caption, atau UI text. Jalan lokal tanpa dependensi, 8 bahasa, dipakai sebagai skill oleh AI agent.</p>
-            <p class="facts"><span><b>100</b> bintang GitHub</span><span>tersedia di npm & skills.sh</span><span>zero dependency</span></p>
+            <p class="facts"><span><b>118</b> bintang GitHub</span><span>tersedia di npm & skills.sh</span><span>zero dependency</span></p>
           </div>
         </article>
 
@@ -250,7 +268,7 @@
           </div>
           <div>
             <p class="desc">EA Smart Money Concepts (SMC/ICT) dan MSNR untuk gold, dengan backtest real-tick enam setengah tahun. Non-martingale, risiko dihitung per posisi.</p>
-            <p class="facts"><span><b>37</b> bintang GitHub</span><span>backtest 6.5 tahun real-tick</span><span>PF 1.42, max DD 10.2%</span></p>
+            <p class="facts"><span><b>92</b> bintang GitHub</span><span>backtest 6.5 tahun real-tick</span><span>PF 1.42, max DD 10.2%</span></p>
           </div>
         </article>
 
@@ -261,7 +279,7 @@
           </div>
           <div>
             <p class="desc">Layanan subdomain gratis dengan pilihan .ai.id, .web.id, .cv, dan lainnya, plus panduan setup Cloudflare DNS langkah demi langkah.</p>
-            <p class="facts"><span><b>35</b> bintang GitHub</span><span>4+ pilihan TLD</span><span>klaim via aiclub.ai.id</span></p>
+            <p class="facts"><span><b>54</b> bintang GitHub</span><span>4+ pilihan TLD</span><span>klaim via aiclub.ai.id</span></p>
           </div>
         </article>
 
@@ -272,7 +290,7 @@
           </div>
           <div>
             <p class="desc">Marketplace AI dengan token billing engine, gateway API kompatibel OpenAI, failover provider otomatis, dan sistem komisi afiliasi. Open source.</p>
-            <p class="facts"><span><b>32</b> bintang GitHub</span><span>open source MIT</span><span>QRIS + gateway</span></p>
+            <p class="facts"><span><b>86</b> bintang GitHub</span><span>open source MIT</span><span>QRIS + gateway</span></p>
           </div>
         </article>
 
