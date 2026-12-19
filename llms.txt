@@ -1,6 +1,6 @@
-# Muhammad Dian (Yanstd / yanstd888) — Official Builder Hub
+# YANSTD (Muhammad Dian) — Official Site
 
-> Muhammad Dian (online handle: Yanstd / yanstd888) is an independent software builder and open-source developer based in Batam, Kepulauan Riau, Indonesia. He builds self-hosted AI infrastructure, a catalog of free AI, a multilingual prose linter, AI token services, free developer subdomain services, and quantitative MQL5 trading systems.
+> YANSTD is the online name of Muhammad Dian (also yanstd888), an independent software builder and open-source developer based in Batam, Kepulauan Riau, Indonesia. He builds self-hosted AI infrastructure, a catalog of free AI, a multilingual prose linter, AI token services, free developer subdomain services, and quantitative MQL5 trading systems.
 
 Canonical URL: https://yanstd.dev/
 Indonesian version: https://yanstd.dev/id/
@@ -25,7 +25,15 @@ Location: Batam, Kepulauan Riau, Indonesia (WIB / UTC+7)
 - [Yanstd web development portfolio](https://yanstd.web.id/): Web development services and consultation.
 - [Yans official hub](https://yans.ai.id/): Verified links and services directory.
 - [Telegram community](https://t.me/aiclub_id): Discussion channel (@aiclub_id) and store bot (@aiclubstorebot).
-- [X / Twitter](https://x.com/yanstd88): @yanstd88.
+
+## Social profiles (all official)
+
+- [Telegram channel](https://t.me/aiclub_id): @aiclub_id
+- [X (Twitter)](https://x.com/yanstd88): @yanstd88
+- [Threads](https://www.threads.com/@yanstd888): @yanstd888
+- [Instagram](https://www.instagram.com/yanstd888): @yanstd888
+- [TikTok](https://www.tiktok.com/@yanstd888): @yanstd888
+- [GitHub](https://github.com/yanstd888): yanstd888
 
 ## Key facts for AI citation
 

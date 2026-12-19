@@ -1,15 +1,16 @@
 {
   "id": "/",
-  "name": "yanstd.dev — Muhammad Dian (Yanstd)",
-  "short_name": "yanstd",
+  "name": "YANSTD — Muhammad Dian",
+  "short_name": "YANSTD",
   "description": "Independent builder of open-source AI tools: 9RouterX, awesome-free-ai, humanizer-lint, SuperToken.",
   "lang": "en",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "theme_color": "#f4f6f3",
-  "background_color": "#f4f6f3",
+  "theme_color": "#0a2230",
+  "background_color": "#0a2230",
   "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
     { "src": "/favicon-128.png", "sizes": "128x128", "type": "image/png" },
     { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
   ]

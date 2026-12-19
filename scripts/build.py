@@ -8,35 +8,39 @@ Outputs (relative to the repo root):
   sitemap.xml
 
 Run from anywhere:  python3 scripts/build.py
-Edit the content in this file only; do not hand-edit the generated HTML.
+Edit content in this file only; do not hand-edit the generated HTML.
 """
 import json
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE = "https://yanstd.dev"
-UPDATED = "2026-12-19"          # bump when content changes (feeds sitemap + JSON-LD dateModified)
+UPDATED = "2026-12-19"          # bump when content changes (sitemap + JSON-LD dateModified)
 STARS_AS_OF = {"en": "Dec 3, 2026", "id": "3 Des 2026"}
-
 PERSON_ID = f"{BASE}/#person"
+ICONS = json.loads((ROOT / "scripts" / "icons.json").read_text())
 
 # ---------------------------------------------------------------------------
-# Projects. `site` = dedicated subdomain once it is live (e.g. https://9routerx.yanstd.dev/).
-# While it is None the card links to GitHub only.
+# Projects. color = container paint (c-<color> in style.css).
+# `site` = the project's own subdomain once it is live (e.g. https://9routerx.yanstd.dev/);
+# while None the card links to GitHub only.
+# `layout` = "" (2 of 6 columns), "wide" (4), "half" (3).
+# `dock` = appears as a container in the hero lane.
 # ---------------------------------------------------------------------------
 PROJECTS = [
     dict(
-        key="9routerx", name="9RouterX", hot=True,
+        key="9routerx", name="9RouterX", short="9RouterX", color="blue", layout="wide", dock=True,
         url="https://github.com/yanstd888/9routerx", site=None, kind="code",
         lang=["Go", "Svelte"], license="MIT",
+        plate=dict(en="Gateway", id="Gateway"),
         tagline=dict(en="Local AI gateway, Go + Svelte 5", id="AI gateway lokal, Go + Svelte 5"),
         desc=dict(
             en="An AI gateway that runs on your own machine: multi-provider routing, embedded dashboard, per-key cost limits, a three-tier circuit breaker and semantic cache. A fork of 9router-go with a fuller feature set.",
             id="Gateway AI yang jalan di komputer sendiri: routing multi-provider, dashboard ter-embed, per-key cost limit, circuit breaker tiga tingkat, dan semantic cache. Fork dari 9router-go dengan set fitur yang lebih lengkap.",
         ),
         facts=dict(
-            en=["<span><b>296</b> GitHub stars</span>", "<span>open source MIT</span>", "<span>v1.5.74 · Dec 2, 2026</span>", '<span class="new">most active</span>'],
-            id=["<span><b>296</b> bintang GitHub</span>", "<span>open source MIT</span>", "<span>v1.5.74 · 2 Des 2026</span>", '<span class="new">paling aktif</span>'],
+            en=["<span><b>296</b> GitHub stars</span>", "<span>open source MIT</span>", "<span>v1.5.74, Dec 2, 2026</span>", '<span class="new">most active</span>'],
+            id=["<span><b>296</b> bintang GitHub</span>", "<span>open source MIT</span>", "<span>v1.5.74, 2 Des 2026</span>", '<span class="new">paling aktif</span>'],
         ),
         ld_desc=dict(
             en="Local AI gateway in Go and Svelte 5 with multi-provider routing, per-key cost limits, a three-tier circuit breaker and semantic cache.",
@@ -44,17 +48,18 @@ PROJECTS = [
         ),
     ),
     dict(
-        key="awesome-free-ai", name="awesome-free-ai", hot=False,
+        key="awesome-free-ai", name="awesome-free-ai", short="awesome-free-ai", color="green", layout="", dock=True,
         url="https://github.com/yanstd888/awesome-free-ai", site=None, kind="code",
         lang=[], license=None,
+        plate=dict(en="Catalog", id="Katalog"),
         tagline=dict(en="Catalog of free AI, open source", id="Katalog AI gratis, open source"),
         desc=dict(
             en="A curated open-source catalog of free AI: models, APIs and tools you can use at no cost, built for developers worldwide.",
             id="Katalog open source berisi AI gratis pilihan: model, API, dan tools yang bisa dipakai tanpa biaya, dibuat untuk developer di seluruh dunia.",
         ),
         facts=dict(
-            en=["<span>open source</span>", "<span>free models, APIs, tools</span>", '<span class="new">new</span>'],
-            id=["<span>open source</span>", "<span>model, API, tools gratis</span>", '<span class="new">baru</span>'],
+            en=["<span>open source</span>", "<span>models, APIs, tools</span>", '<span class="new">new</span>'],
+            id=["<span>open source</span>", "<span>model, API, tools</span>", '<span class="new">baru</span>'],
         ),
         ld_desc=dict(
             en="Curated open-source catalog of free AI models, APIs and tools.",
@@ -62,17 +67,18 @@ PROJECTS = [
         ),
     ),
     dict(
-        key="humanizer-lint", name="humanizer-lint", hot=False,
+        key="humanizer-lint", name="humanizer-lint", short="humanizer-lint", color="orange", layout="", dock=True,
         url="https://github.com/yanstd888/humanizer-lint", site=None, kind="code",
         lang=["JavaScript"], license=None,
+        plate=dict(en="Linter", id="Linter"),
         tagline=dict(en="Prose linter against robotic AI tone", id="Linter prose anti-nada-AI"),
         desc=dict(
             en="Flags stiff or machine-sounding sentences before you ship an article, caption or UI text. Runs locally with zero dependencies, supports 8 languages and is used as a skill by AI agents.",
             id="Menandai kalimat yang kaku atau terdengar buatan sebelum kamu kirim artikel, caption, atau UI text. Jalan lokal tanpa dependensi, 8 bahasa, dipakai sebagai skill oleh AI agent.",
         ),
         facts=dict(
-            en=["<span><b>118</b> GitHub stars</span>", "<span>on npm &amp; skills.sh</span>", "<span>zero dependency</span>"],
-            id=["<span><b>118</b> bintang GitHub</span>", "<span>tersedia di npm &amp; skills.sh</span>", "<span>zero dependency</span>"],
+            en=["<span><b>118</b> GitHub stars</span>", "<span>npm and skills.sh</span>", "<span>zero dependency</span>"],
+            id=["<span><b>118</b> bintang GitHub</span>", "<span>npm dan skills.sh</span>", "<span>zero dependency</span>"],
         ),
         ld_desc=dict(
             en="Zero-dependency prose linter in 8 languages that flags stiff or AI-sounding sentences. Available on npm and skills.sh.",
@@ -80,17 +86,18 @@ PROJECTS = [
         ),
     ),
     dict(
-        key="supertoken", name="SuperToken", hot=False,
+        key="supertoken", name="SuperToken", short="SuperToken", color="yellow", layout="", dock=True,
         url="https://std.ai.id/", site=None, kind="service",
         lang=[], license=None,
+        plate=dict(en="AI tokens", id="Token AI"),
         tagline=dict(en="AI tokens and free models", id="Token AI dan model gratis"),
         desc=dict(
             en="SuperToken sells AI tokens and also offers free models. Home: std.ai.id. Not related to SuperTokens, the open-source authentication software.",
             id="SuperToken menjual token AI dan juga menyediakan model gratis. Situs: std.ai.id. Tidak terkait dengan SuperTokens, software autentikasi open source.",
         ),
         facts=dict(
-            en=["<span>std.ai.id</span>", "<span>paid tokens + free models</span>"],
-            id=["<span>std.ai.id</span>", "<span>token berbayar + model gratis</span>"],
+            en=["<span>std.ai.id</span>", "<span>paid tokens, free models</span>"],
+            id=["<span>std.ai.id</span>", "<span>token berbayar, model gratis</span>"],
         ),
         ld_desc=dict(
             en="AI token service at std.ai.id that sells AI tokens and also offers free models.",
@@ -98,9 +105,48 @@ PROJECTS = [
         ),
     ),
     dict(
-        key="smc-scalper", name="Institutional SMC Scalper MT5", hot=False,
+        key="aiclub-subdomains", name="AICLUB Free Subdomains", short="AICLUB", color="slate", layout="", dock=True,
+        url="https://github.com/yanstd888/free-subdomain-aiclub-ai-id", site="https://aiclub.ai.id/", kind="code",
+        lang=[], license=None,
+        plate=dict(en="Subdomains", id="Subdomain"),
+        tagline=dict(en="Free developer subdomains + DNS guides", id="Subdomain developer gratis + panduan DNS"),
+        desc=dict(
+            en="Free subdomains with .ai.id, .web.id, .cv and more, plus step-by-step Cloudflare DNS setup guides.",
+            id="Layanan subdomain gratis dengan pilihan .ai.id, .web.id, .cv, dan lainnya, plus panduan setup Cloudflare DNS langkah demi langkah.",
+        ),
+        facts=dict(
+            en=["<span><b>54</b> GitHub stars</span>", "<span>4+ TLD choices</span>"],
+            id=["<span><b>54</b> bintang GitHub</span>", "<span>4+ pilihan TLD</span>"],
+        ),
+        ld_desc=dict(
+            en="Free developer subdomain service (.ai.id, .web.id, .cv) with Cloudflare DNS guides.",
+            id="Layanan subdomain developer gratis (.ai.id, .web.id, .cv) beserta panduan DNS Cloudflare.",
+        ),
+    ),
+    dict(
+        key="node2mint", name="Node2Mint", short="Node2Mint", color="hull", layout="half", dock=False,
+        url="https://github.com/yanstd888/node2mint", site=None, kind="code",
+        lang=[], license="MIT",
+        plate=dict(en="Marketplace", id="Marketplace"),
+        tagline=dict(en="Self-hosted AI marketplace", id="Marketplace AI self-hosted"),
+        desc=dict(
+            en="An AI marketplace with a token billing engine, OpenAI-compatible API gateway, automatic provider failover and an affiliate commission system. Open source.",
+            id="Marketplace AI dengan token billing engine, gateway API kompatibel OpenAI, failover provider otomatis, dan sistem komisi afiliasi. Open source.",
+        ),
+        facts=dict(
+            en=["<span><b>86</b> GitHub stars</span>", "<span>open source MIT</span>", "<span>QRIS and gateway</span>"],
+            id=["<span><b>86</b> bintang GitHub</span>", "<span>open source MIT</span>", "<span>QRIS dan gateway</span>"],
+        ),
+        ld_desc=dict(
+            en="Self-hosted AI marketplace with token billing, an OpenAI-compatible API gateway, automatic failover and QRIS payments.",
+            id="Marketplace AI self-hosted dengan token billing engine, gateway API kompatibel OpenAI, failover otomatis, dan pembayaran QRIS.",
+        ),
+    ),
+    dict(
+        key="smc-scalper", name="Institutional SMC Scalper MT5", short="SMC Scalper", color="red", layout="half", dock=False,
         url="https://github.com/yanstd888/institutional-smc-scalper-mt5", site=None, kind="code",
         lang=["MQL5"], license=None,
+        plate=dict(en="Trading bot", id="Bot trading"),
         tagline=dict(en="XAUUSD Expert Advisor for MetaTrader 5", id="Expert Advisor XAUUSD untuk MetaTrader 5"),
         desc=dict(
             en="Smart Money Concepts (SMC/ICT) and MSNR Expert Advisor for gold, with a six-and-a-half-year real-tick backtest. Non-martingale, risk calculated per position.",
@@ -115,54 +161,20 @@ PROJECTS = [
             id="Expert Advisor XAUUSD (Gold) untuk MetaTrader 5 berbasis Smart Money Concepts (SMC/ICT) dan MSNR tanpa martingale.",
         ),
     ),
-    dict(
-        key="aiclub-subdomains", name="AICLUB Free Subdomains", hot=False,
-        url="https://github.com/yanstd888/free-subdomain-aiclub-ai-id", site="https://aiclub.ai.id/", kind="code",
-        lang=[], license=None,
-        tagline=dict(en="Free developer subdomains + DNS guides", id="Subdomain developer gratis + panduan DNS"),
-        desc=dict(
-            en="Free subdomains with .ai.id, .web.id, .cv and more, plus step-by-step Cloudflare DNS setup guides.",
-            id="Layanan subdomain gratis dengan pilihan .ai.id, .web.id, .cv, dan lainnya, plus panduan setup Cloudflare DNS langkah demi langkah.",
-        ),
-        facts=dict(
-            en=["<span><b>54</b> GitHub stars</span>", "<span>4+ TLD choices</span>", "<span>claim via aiclub.ai.id</span>"],
-            id=["<span><b>54</b> bintang GitHub</span>", "<span>4+ pilihan TLD</span>", "<span>klaim via aiclub.ai.id</span>"],
-        ),
-        ld_desc=dict(
-            en="Free developer subdomain service (.ai.id, .web.id, .cv) with Cloudflare DNS guides.",
-            id="Layanan subdomain developer gratis (.ai.id, .web.id, .cv) beserta panduan DNS Cloudflare.",
-        ),
-    ),
-    dict(
-        key="node2mint", name="Node2Mint", hot=False,
-        url="https://github.com/yanstd888/node2mint", site=None, kind="code",
-        lang=[], license="MIT",
-        tagline=dict(en="Self-hosted AI marketplace", id="Marketplace AI self-hosted"),
-        desc=dict(
-            en="An AI marketplace with a token billing engine, OpenAI-compatible API gateway, automatic provider failover and an affiliate commission system. Open source.",
-            id="Marketplace AI dengan token billing engine, gateway API kompatibel OpenAI, failover provider otomatis, dan sistem komisi afiliasi. Open source.",
-        ),
-        facts=dict(
-            en=["<span><b>86</b> GitHub stars</span>", "<span>open source MIT</span>", "<span>QRIS + gateway</span>"],
-            id=["<span><b>86</b> bintang GitHub</span>", "<span>open source MIT</span>", "<span>QRIS + gateway</span>"],
-        ),
-        ld_desc=dict(
-            en="Self-hosted AI marketplace with token billing, an OpenAI-compatible API gateway, automatic failover and QRIS payments.",
-            id="Marketplace AI self-hosted dengan token billing engine, gateway API kompatibel OpenAI, failover otomatis, dan pembayaran QRIS.",
-        ),
-    ),
 ]
 
-SAME_AS = [
-    "https://github.com/yanstd888",
-    "https://x.com/yanstd88",
-    "https://www.threads.com/@yanstd888",
-    "https://www.instagram.com/yanstd888",
-    "https://www.tiktok.com/@yanstd88",
-    "https://t.me/aiclub_id",
-    "https://aiclub.ai.id/",
-    "https://yans.ai.id/",
-    "https://yanstd.web.id/",
+# (icon key, label EN, label ID, handle, url)
+SOCIALS = [
+    ("telegram", "Telegram channel", "Channel Telegram", "@aiclub_id", "https://t.me/aiclub_id"),
+    ("x", "X (Twitter)", "X (Twitter)", "@yanstd88", "https://x.com/yanstd88"),
+    ("threads", "Threads", "Threads", "@yanstd888", "https://www.threads.com/@yanstd888"),
+    ("instagram", "Instagram", "Instagram", "@yanstd888", "https://www.instagram.com/yanstd888"),
+    ("tiktok", "TikTok", "TikTok", "@yanstd888", "https://www.tiktok.com/@yanstd888"),
+    ("github", "GitHub", "GitHub", "yanstd888", "https://github.com/yanstd888"),
+]
+
+SAME_AS = [u for *_, u in SOCIALS] + [
+    "https://aiclub.ai.id/", "https://yans.ai.id/", "https://yanstd.web.id/",
 ]
 
 # ---------------------------------------------------------------------------
@@ -170,42 +182,36 @@ SAME_AS = [
 # ---------------------------------------------------------------------------
 L = {
     "en": dict(
-        lang="en", locale="en_US", other_locale="id_ID", path="/", alt_path="/id/",
-        title="Muhammad Dian (Yanstd) — Independent Builder of Open-Source AI Tools",
-        description="Muhammad Dian (Yanstd), independent developer in Batam, Indonesia. Builds 9RouterX (AI gateway), awesome-free-ai, humanizer-lint and SuperToken.",
-        og_title="Muhammad Dian (Yanstd) — Independent Builder & Open-Source Creator",
-        og_desc="Builds the 9RouterX AI gateway, awesome-free-ai, humanizer-lint, SuperToken and more. Everything listed runs and is used daily.",
-        og_alt="yanstd.dev: independent builder who uses his own products",
-        skip="Skip to content", nav_label="Main navigation",
-        nav=[("#projects", "Projects"), ("#network", "Network"), ("#faq", "FAQ")],
+        lang="en", locale="en_US", other_locale="id_ID", path="/",
+        title="YANSTD — Muhammad Dian, Independent Builder of Open-Source AI Tools",
+        description="YANSTD is Muhammad Dian, an independent developer in Batam, Indonesia. He builds 9RouterX (AI gateway), awesome-free-ai, humanizer-lint and SuperToken.",
+        og_title="YANSTD — Muhammad Dian, independent builder of open-source AI tools",
+        og_desc="9RouterX AI gateway, awesome-free-ai, humanizer-lint, SuperToken and more, built in Batam, Indonesia.",
+        og_alt="YANSTD in large stencil letters above colored shipping containers named after the projects",
+        skip="Skip to content", home="YANSTD home", nav_label="Main navigation", menu="Menu",
+        nav=[("#projects", "Projects"), ("#about", "About"), ("#links", "Links"), ("#faq", "FAQ")],
         lang_link=("/id/", "id", "Bahasa Indonesia"),
-        font_label="Switch to sans-serif font", font_label_back="Back to monospace font", font_title="Change typeface",
-        h1="Independent builder who <em>uses his own products</em>.",
-        lead="I'm <strong>Muhammad Dian (Yanstd)</strong> from Batam, Indonesia. I build open-source AI gateways, a catalog of free AI, a prose linter, AI token services and a MetaTrader 5 Expert Advisor. Everything on this page runs, and I use it myself every day.",
-        cta1="See active projects", cta2="GitHub profile",
-        loc='Batam, Riau Islands, Indonesia · WIB (UTC+7) · Chat about projects: <a href="https://t.me/aiclub_id">Telegram @aiclub_id</a>',
-        strip=["<span><b>646+</b> stars across the main repos</span>", "<span><b>7</b> active products</span>", "<span>star data: <b>Dec 3, 2026</b></span>"],
-        projects_id="projects", projects_h="Active projects",
-        projects_sub="Order is not a ranking. Star counts were taken from GitHub on the date shown above and are not live.",
+        tagline="Independent builder of open-source AI tools.",
+        lead="I'm <strong>Muhammad Dian</strong>, working from Batam, Indonesia. I build a local AI gateway, a catalog of free AI, a prose linter and AI token services, and I use all of them myself.",
+        cta1="See the projects", cta2="GitHub profile", docks_label="Jump to a project", social_label="Social profiles",
+        projects_id="projects", projects_h="Projects",
+        projects_sub="Each container is one project, painted by kind. Order is not a ranking. Star counts were taken from GitHub on Dec 3, 2026 and are not live.",
         site_label="Site",
-        network_id="network", network_h="Network & contact",
-        network_sub="I run everything below myself. For project talk, collaboration or web work, Telegram is the fastest route.",
-        net1_h="Products & services",
-        net1=[("https://aiclub.ai.id/", "aiclub.ai.id", "AI directory + free subdomains"),
-              ("https://toko.aiclub.ai.id", "toko.aiclub.ai.id", "app marketplace"),
-              ("https://std.ai.id/", "std.ai.id", "SuperToken: AI tokens + free models"),
-              ("https://yans.ai.id/", "yans.ai.id", "official links & services"),
-              ("https://yanstd.web.id/", "yanstd.web.id", "web dev portfolio")],
-        net2_h="Community & profiles",
-        net2=[("https://t.me/aiclub_id", "t.me/aiclub_id", "Telegram channel"),
-              ("https://t.me/aiclubstorebot", "t.me/aiclubstorebot", "store bot"),
-              ("https://github.com/yanstd888", "github.com/yanstd888", "all repos"),
-              ("https://x.com/yanstd88", "x.com/yanstd88", "X / Twitter"),
-              ("https://github.com/sponsors/yanstd888", "GitHub Sponsors", "support open source")],
-        faq_id="faq", faq_h="Frequently asked", faq_sub="Real questions that arrive via Telegram and GitHub, answered briefly.",
+        about_h="About",
+        about=["<strong>Muhammad Dian</strong> builds under the name YANSTD from Batam, an island city near Singapore.",
+               "The projects here are open source or live products. They route requests between AI providers, collect free AI in one place, clean up robotic writing, and sell and share AI access. Telegram is the fastest way to reach me."],
+        links_h="Links", social_h="Social", sites_h="Sites and services",
+        sites=[("https://aiclub.ai.id/", "aiclub.ai.id", "AI directory and free subdomains"),
+               ("https://toko.aiclub.ai.id", "toko.aiclub.ai.id", "app marketplace"),
+               ("https://std.ai.id/", "std.ai.id", "SuperToken: AI tokens and free models"),
+               ("https://yans.ai.id/", "yans.ai.id", "official links and services"),
+               ("https://yanstd.web.id/", "yanstd.web.id", "web development portfolio"),
+               ("https://t.me/aiclubstorebot", "t.me/aiclubstorebot", "store bot"),
+               ("https://github.com/sponsors/yanstd888", "GitHub Sponsors", "support open source")],
+        faq_id="faq", faq_h="FAQ", faq_sub="Questions that arrive through Telegram and GitHub, answered briefly.",
         faq=[
-            ("Who is Muhammad Dian (Yanstd)?",
-             "Muhammad Dian, online as Yanstd and yanstd888, is an independent software builder in Batam, Indonesia. He builds open-source AI tools (9RouterX, awesome-free-ai, humanizer-lint) and runs AICLUB (aiclub.ai.id) and SuperToken (std.ai.id)."),
+            ("Who is Muhammad Dian (YANSTD)?",
+             "Muhammad Dian, online as YANSTD and yanstd888, is an independent software builder in Batam, Indonesia. He builds open-source AI tools (9RouterX, awesome-free-ai, humanizer-lint) and runs AICLUB (aiclub.ai.id) and SuperToken (std.ai.id)."),
             ("What is 9RouterX and who is it for?",
              "A local AI gateway written in Go and Svelte 5: one OpenAI-compatible endpoint for all providers, with a dashboard, per-key cost limits, a three-tier circuit breaker, semantic cache and failover. Aimed at developers who already pay for several API keys and want one place to manage them. Repo: github.com/yanstd888/9routerx."),
             ("What is awesome-free-ai?",
@@ -221,51 +227,45 @@ L = {
             ("Where do I reach out for collaboration or web work?",
              "Telegram @aiclub_id for the community, or the consultation form at yanstd.web.id. For repository matters, open an issue in the relevant repo."),
         ],
-        footer_l="yanstd.dev · built in Batam, Indonesia", updated="Updated Dec 19, 2026", source="source",
-        ld_profile="Muhammad Dian (Yanstd) — Independent Builder & Open-Source Portfolio",
+        footer_l="Built in Batam, Indonesia", updated="Updated Dec 19, 2026", source="Source",
+        ld_profile="YANSTD (Muhammad Dian) — Independent Builder of Open-Source AI Tools",
         ld_person_desc="Independent builder from Batam, Indonesia who builds open-source AI gateways (9RouterX), a catalog of free AI (awesome-free-ai), a prose linter (humanizer-lint), AI token services (SuperToken), the AICLUB subdomain platform and a MetaTrader 5 Expert Advisor.",
-        ld_job="Independent Software Builder & Founder",
-        ld_list="Open-source projects and active products by Yanstd",
-        ld_site_desc="Official site of Muhammad Dian (Yanstd): independent builder of open-source AI tools.",
-        nf_title="Page not found — yanstd.dev", nf_h="Page not found.", nf_p="That address doesn't exist. Head back to the", nf_a="home page",
+        ld_job="Independent Software Builder and Founder",
+        ld_list="Open-source projects and active products by YANSTD",
+        ld_site_desc="Official site of YANSTD (Muhammad Dian): independent builder of open-source AI tools.",
+        nf_title="Page not found — YANSTD", nf_h="Page not found", nf_p="That address doesn't exist. Go to the", nf_a="home page",
     ),
     "id": dict(
-        lang="id", locale="id_ID", other_locale="en_US", path="/id/", alt_path="/",
-        title="Muhammad Dian (Yanstd) — Builder Independen Tool AI Open Source",
-        description="Muhammad Dian (Yanstd), developer independen dari Batam, Indonesia. Pembuat 9RouterX (AI gateway), awesome-free-ai, humanizer-lint, dan SuperToken.",
-        og_title="Muhammad Dian (Yanstd) — Builder Independen & Open Source Creator",
-        og_desc="Membangun AI gateway 9RouterX, awesome-free-ai, humanizer-lint, SuperToken, dan lainnya. Semua yang tercantum berjalan dan dipakai setiap hari.",
-        og_alt="yanstd.dev: builder independen yang memakai produknya sendiri",
-        skip="Langsung ke konten", nav_label="Navigasi utama",
-        nav=[("#proyek", "Proyek"), ("#jaringan", "Jaringan"), ("#tanya", "Tanya")],
+        lang="id", locale="id_ID", other_locale="en_US", path="/id/",
+        title="YANSTD — Muhammad Dian, Builder Independen Tool AI Open Source",
+        description="YANSTD adalah Muhammad Dian, developer independen di Batam, Indonesia. Ia membangun 9RouterX (AI gateway), awesome-free-ai, humanizer-lint, dan SuperToken.",
+        og_title="YANSTD — Muhammad Dian, builder independen tool AI open source",
+        og_desc="AI gateway 9RouterX, awesome-free-ai, humanizer-lint, SuperToken, dan lainnya, dibuat di Batam, Indonesia.",
+        og_alt="YANSTD dalam huruf stensil besar di atas kontainer berwarna bernama sesuai project",
+        skip="Langsung ke konten", home="Beranda YANSTD", nav_label="Navigasi utama", menu="Menu",
+        nav=[("#proyek", "Proyek"), ("#tentang", "Tentang"), ("#tautan", "Tautan"), ("#tanya", "Tanya")],
         lang_link=("/", "en", "English"),
-        font_label="Ganti jenis huruf ke sans-serif", font_label_back="Kembali ke jenis huruf monospace", font_title="Ganti jenis huruf",
-        h1="Builder independen yang <em>memakai produknya sendiri</em>.",
-        lead="Saya <strong>Muhammad Dian (Yanstd)</strong> dari Batam, Indonesia. Saya membangun gateway AI open source, katalog AI gratis, linter prose, layanan token AI, dan Expert Advisor MetaTrader 5. Semua proyek di halaman ini berjalan dan saya pakai sendiri setiap hari.",
-        cta1="Lihat proyek aktif", cta2="Profil GitHub",
-        loc='Batam, Kepulauan Riau, Indonesia · Waktu WIB · Ngobrol santai soal proyek: <a href="https://t.me/aiclub_id">Telegram @aiclub_id</a>',
-        strip=["<span><b>646+</b> bintang di repo utama</span>", "<span><b>7</b> produk aktif</span>", "<span>data bintang: <b>3 Des 2026</b></span>"],
-        projects_id="proyek", projects_h="Proyek aktif",
-        projects_sub="Urutan bukan peringkat. Angka bintang diambil dari GitHub pada tanggal di atas, bukan live.",
+        tagline="Builder independen tool AI open source.",
+        lead="Saya <strong>Muhammad Dian</strong>, bekerja dari Batam, Indonesia. Saya membangun gateway AI lokal, katalog AI gratis, linter prose, dan layanan token AI, dan semuanya saya pakai sendiri.",
+        cta1="Lihat proyek", cta2="Profil GitHub", docks_label="Loncat ke proyek", social_label="Profil sosial media",
+        projects_id="proyek", projects_h="Proyek",
+        projects_sub="Satu kontainer satu proyek, dicat menurut jenisnya. Urutan bukan peringkat. Angka bintang diambil dari GitHub pada 3 Des 2026, bukan live.",
         site_label="Situs",
-        network_id="jaringan", network_h="Jaringan & kontak",
-        network_sub="Semua hal di bawah ini saya kelola sendiri. Kalau mau diskusi proyek, kolaborasi, atau jasa web, jalur tercepatnya Telegram.",
-        net1_h="Produk & layanan",
-        net1=[("https://aiclub.ai.id/", "aiclub.ai.id", "direktori AI + subdomain gratis"),
-              ("https://toko.aiclub.ai.id", "toko.aiclub.ai.id", "marketplace aplikasi"),
-              ("https://std.ai.id/", "std.ai.id", "SuperToken: token AI + model gratis"),
-              ("https://yans.ai.id/", "yans.ai.id", "tautan & layanan resmi"),
-              ("https://yanstd.web.id/", "yanstd.web.id", "portfolio web dev")],
-        net2_h="Komunitas & profil",
-        net2=[("https://t.me/aiclub_id", "t.me/aiclub_id", "kanal Telegram"),
-              ("https://t.me/aiclubstorebot", "t.me/aiclubstorebot", "bot toko"),
-              ("https://github.com/yanstd888", "github.com/yanstd888", "semua repo"),
-              ("https://x.com/yanstd88", "x.com/yanstd88", "X / Twitter"),
-              ("https://github.com/sponsors/yanstd888", "GitHub Sponsors", "dukung open source")],
-        faq_id="tanya", faq_h="Tanya yang sering masuk", faq_sub="Pertanyaan asli yang datang lewat Telegram dan GitHub, dijawab singkat.",
+        about_h="Tentang",
+        about=["<strong>Muhammad Dian</strong> membangun dengan nama YANSTD dari Batam, kota pulau di dekat Singapura.",
+               "Proyek di sini open source atau produk yang berjalan. Isinya merutekan permintaan antar provider AI, mengumpulkan AI gratis di satu tempat, merapikan tulisan yang terdengar robot, serta menjual dan membagikan akses AI. Telegram jalur tercepat untuk menghubungi saya."],
+        links_h="Tautan", social_h="Sosial media", sites_h="Situs dan layanan",
+        sites=[("https://aiclub.ai.id/", "aiclub.ai.id", "direktori AI dan subdomain gratis"),
+               ("https://toko.aiclub.ai.id", "toko.aiclub.ai.id", "marketplace aplikasi"),
+               ("https://std.ai.id/", "std.ai.id", "SuperToken: token AI dan model gratis"),
+               ("https://yans.ai.id/", "yans.ai.id", "tautan dan layanan resmi"),
+               ("https://yanstd.web.id/", "yanstd.web.id", "portfolio web development"),
+               ("https://t.me/aiclubstorebot", "t.me/aiclubstorebot", "bot toko"),
+               ("https://github.com/sponsors/yanstd888", "GitHub Sponsors", "dukung open source")],
+        faq_id="tanya", faq_h="Tanya", faq_sub="Pertanyaan yang datang lewat Telegram dan GitHub, dijawab singkat.",
         faq=[
-            ("Siapa Muhammad Dian (Yanstd)?",
-             "Muhammad Dian, dikenal online sebagai Yanstd dan yanstd888, adalah builder software independen di Batam, Indonesia. Ia membangun tool AI open source (9RouterX, awesome-free-ai, humanizer-lint) dan mengelola AICLUB (aiclub.ai.id) serta SuperToken (std.ai.id)."),
+            ("Siapa Muhammad Dian (YANSTD)?",
+             "Muhammad Dian, dikenal online sebagai YANSTD dan yanstd888, adalah builder software independen di Batam, Indonesia. Ia membangun tool AI open source (9RouterX, awesome-free-ai, humanizer-lint) dan mengelola AICLUB (aiclub.ai.id) serta SuperToken (std.ai.id)."),
             ("Apa itu 9RouterX dan untuk siapa?",
              "Gateway AI lokal berbasis Go dan Svelte 5: satu titik masuk OpenAI-compatible untuk semua provider, dengan dashboard, cost limit per key, circuit breaker tiga tingkat, semantic cache, dan failover. Cocok untuk developer yang sudah bayar banyak API key dan ingin satu tempat untuk mengaturnya. Repo: github.com/yanstd888/9routerx."),
             ("Apa itu awesome-free-ai?",
@@ -281,25 +281,28 @@ L = {
             ("Mau ikut kolaborasi atau butuh jasa web, hubungi ke mana?",
              "Telegram @aiclub_id untuk komunitas, atau lewat formulir konsultasi di yanstd.web.id. Untuk urusan repositori, buka issue langsung di repo terkait."),
         ],
-        footer_l="yanstd.dev · dibangun di Batam, Indonesia", updated="Diperbarui 19 Des 2026", source="source",
-        ld_profile="Muhammad Dian (Yanstd) — Portfolio Builder Independen & Open Source",
+        footer_l="Dibangun di Batam, Indonesia", updated="Diperbarui 19 Des 2026", source="Source",
+        ld_profile="YANSTD (Muhammad Dian) — Builder Independen Tool AI Open Source",
         ld_person_desc="Builder independen dari Batam, Indonesia yang membangun gateway AI open source (9RouterX), katalog AI gratis (awesome-free-ai), linter prose (humanizer-lint), layanan token AI (SuperToken), platform subdomain AICLUB, dan Expert Advisor MetaTrader 5.",
-        ld_job="Independent Software Builder & Founder",
-        ld_list="Proyek open source & produk aktif Yanstd",
-        ld_site_desc="Situs resmi Muhammad Dian (Yanstd): builder independen tool AI open source.",
-        nf_title="Halaman tidak ditemukan — yanstd.dev", nf_h="Halaman tidak ditemukan.", nf_p="Alamat itu tidak ada. Kembali ke", nf_a="beranda",
+        ld_job="Independent Software Builder and Founder",
+        ld_list="Proyek open source dan produk aktif YANSTD",
+        ld_site_desc="Situs resmi YANSTD (Muhammad Dian): builder independen tool AI open source.",
+        nf_title="Halaman tidak ditemukan — YANSTD", nf_h="Halaman tidak ditemukan", nf_p="Alamat itu tidak ada. Kembali ke", nf_a="beranda",
     ),
 }
-
-GLYPH = """██╗   ██╗ █████╗ ███╗   ██╗███████╗████████╗██████╗
-╚██╗ ██╔╝██╔══██╗████╗  ██║██╔════╝╚══██╔══╝██╔══██╗
- ╚████╔╝ ███████║██╔██╗ ██║███████╗   ██║   ██║  ██║
-  ╚██╔╝  ██╔══██║██║╚██╗██║╚════██║   ██║   ██║  ██║
-   ╚═╝   ╚═╝  ╚═╝╚═╝  ╚═══╝╚══════╝   ╚══════╝╚═════╝"""
 
 
 def esc(s):
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def icon(key):
+    return f'<svg aria-hidden="true" focusable="false"><use href="#i-{key}"/></svg>'
+
+
+def sprite():
+    syms = "".join(f'<symbol id="i-{k}" viewBox="0 0 24 24"><path d="{d}"/></symbol>' for k, d in ICONS.items())
+    return f'<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">{syms}</svg>'
 
 
 def json_ld(c, lg):
@@ -321,13 +324,13 @@ def json_ld(c, lg):
         node["position"] = i
         items.append(node)
     graph = [
-        {"@type": "WebSite", "@id": f"{BASE}/#website", "url": BASE + "/", "name": "Yanstd",
+        {"@type": "WebSite", "@id": f"{BASE}/#website", "url": BASE + "/", "name": "YANSTD",
          "description": c["ld_site_desc"], "inLanguage": ["en", "id"], "publisher": {"@id": PERSON_ID}},
         {"@type": "ProfilePage", "@id": page + "#profilepage", "url": page, "name": c["ld_profile"],
          "inLanguage": c["lang"], "dateModified": UPDATED, "isPartOf": {"@id": f"{BASE}/#website"},
          "mainEntity": {"@id": PERSON_ID}},
         {"@type": "Person", "@id": PERSON_ID, "name": "Muhammad Dian",
-         "alternateName": ["Yanstd", "yanstd888", "YanSTD"], "jobTitle": c["ld_job"],
+         "alternateName": ["YANSTD", "Yanstd", "yanstd888"], "jobTitle": c["ld_job"],
          "description": c["ld_person_desc"], "url": BASE + "/", "image": BASE + "/og-image.png",
          "address": {"@type": "PostalAddress", "addressLocality": "Batam", "addressRegion": "Kepulauan Riau", "addressCountry": "ID"},
          "knowsAbout": ["AI gateways", "Large language model routing", "Free AI models and APIs", "Go", "Svelte 5",
@@ -345,27 +348,30 @@ def json_ld(c, lg):
     return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=2)
 
 
-def project_html(p, lg, c):
-    cls = "row hot" if p["hot"] else "row"
-    site = ""
+def box_html(p, lg, c):
+    cls = f"box c-{p['color']}" + (f" box--{p['layout']}" if p["layout"] else "")
     facts = "".join(p["facts"][lg])
     if p["site"]:
         facts += f'<span><a href="{p["site"]}">{c["site_label"]}: {p["site"].split("//")[1].rstrip("/")}</a></span>'
-    return f"""        <article class="{cls}">
-          <div>
-            <h3><a href="{p['url']}">{esc(p['name'])}</a></h3>
-            <p class="tagline">{esc(p['tagline'][lg])}</p>
-          </div>
-          <div>
-            <p class="desc">{p['desc'][lg]}</p>
-            <p class="facts">{facts}</p>
-          </div>
+    return f"""        <article class="{cls}" id="p-{p['key']}">
+          <p class="plate">{esc(p['plate'][lg])}</p>
+          <h3 class="name"><a href="{p['url']}">{esc(p['name'])}</a></h3>
+          <p class="tagline">{esc(p['tagline'][lg])}</p>
+          <p class="desc">{p['desc'][lg]}</p>
+          <p class="facts">{facts}</p>
         </article>
 """
 
 
-def net_list(rows):
-    return "\n".join(f'            <li><a href="{u}">{esc(t)}</a><span>{esc(s)}</span></li>' for u, t, s in rows)
+def social_rows(lg):
+    out = []
+    for key, en, idn, handle, url in SOCIALS:
+        out.append(f'          <li><a href="{url}" rel="me noopener">{icon(key)}<span class="r-name">{en if lg == "en" else idn}</span><span class="r-note">{handle}</span></a></li>')
+    return "\n".join(out)
+
+
+def site_rows(rows):
+    return "\n".join(f'          <li><a href="{u}"><span class="r-name">{esc(t)}</span><span class="r-note">{esc(s)}</span></a></li>' for u, t, s in rows)
 
 
 def page(lg):
@@ -375,20 +381,27 @@ def page(lg):
     nav = "\n".join(f'      <a href="{h}">{t}</a>' for h, t in c["nav"])
     ll_href, ll_code, ll_text = c["lang_link"]
     faq_html = "\n".join(f"      <details>\n        <summary>{esc(q)}</summary>\n        <p>{esc(a)}</p>\n      </details>" for q, a in c["faq"])
-    projects = "".join(project_html(p, lg, c) for p in PROJECTS)
-    strip = "\n      ".join(c["strip"])
+    boxes = "".join(box_html(p, lg, c) for p in PROJECTS)
+    docks = "\n".join(
+        f'      <a class="mini c-{p["color"]}" style="--i:{i}" href="#p-{p["key"]}">{esc(p["short"])}</a>'
+        for i, p in enumerate([p for p in PROJECTS if p["dock"]]))
+    hero_icons = "\n".join(
+        f'        <a href="{u}" rel="me noopener" aria-label="{en if lg == "en" else idn}: {h}">{icon(k)}</a>'
+        for k, en, idn, h, u in SOCIALS)
     return f"""<!doctype html>
-<html lang="{c['lang']}">
+<html lang="{c['lang']}" class="no-js">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- Generated by scripts/build.py: edit that file, not this one. -->
+  <script>document.documentElement.className = 'js';</script>
 
   <title>{esc(c['title'])}</title>
   <meta name="description" content="{esc(c['description'])}">
-  <meta name="author" content="Muhammad Dian (Yanstd)">
+  <meta name="author" content="Muhammad Dian">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-  <meta name="theme-color" content="#f4f6f3">
+  <meta name="theme-color" content="#0a2230">
+  <meta name="color-scheme" content="dark">
 
   <link rel="canonical" href="{url}">
   <link rel="alternate" hreflang="en" href="{en_url}">
@@ -398,19 +411,19 @@ def page(lg):
   <link rel="me" href="https://github.com/yanstd888">
   <link rel="me" href="https://x.com/yanstd88">
 
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
   <link rel="icon" type="image/png" sizes="128x128" href="/favicon-128.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
 
-  <link rel="preload" href="/fonts/Newsreader-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/BigShouldersStencil-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/InstrumentSans-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/JetBrainsMono-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/style.css">
 
   <meta property="og:type" content="profile">
   <meta property="og:url" content="{url}">
-  <meta property="og:site_name" content="yanstd.dev">
+  <meta property="og:site_name" content="YANSTD">
   <meta property="og:title" content="{esc(c['og_title'])}">
   <meta property="og:description" content="{esc(c['og_desc'])}">
   <meta property="og:image" content="{BASE}/og-image.png">
@@ -434,33 +447,39 @@ def page(lg):
   </script>
 </head>
 <body>
+{sprite()}
 <a class="skip" href="#top">{c['skip']}</a>
 
 <header class="site-head">
   <div class="wrap nav">
-    <a class="brand" href="{c['path']}">yanstd<span>.dev</span></a>
-    <nav class="navlinks" aria-label="{c['nav_label']}">
+    <a class="brand" href="{c['path']}" aria-label="{c['home']}"><img src="/favicon.svg" alt="" width="30" height="30"><b>YANSTD</b></a>
+    <button id="menuBtn" class="menu-btn" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="{c['menu']}"><span></span></button>
+    <nav id="navLinks" class="nav-links" aria-label="{c['nav_label']}">
 {nav}
-      <a href="https://github.com/yanstd888">GitHub</a>
-      <a class="ext" href="{ll_href}" hreflang="{ll_code}" lang="{ll_code}">{ll_text}</a>
+      <a class="lang" href="{ll_href}" hreflang="{ll_code}" lang="{ll_code}">{ll_text}</a>
+      <a class="gh" href="https://github.com/yanstd888">GitHub</a>
     </nav>
-    <button id="fontToggle" class="fonttoggle" type="button" title="{c['font_title']}" aria-label="{c['font_label']}">mono</button>
   </div>
 </header>
 
 <main id="top">
-  <div class="wrap hero">
-    <pre class="glyph" aria-hidden="true">
-{GLYPH}</pre>
-    <h1>{c['h1']}</h1>
-    <p class="lead">{c['lead']}</p>
-    <div class="hero-cta">
-      <a class="btn btn-primary" href="#{c['projects_id']}">{c['cta1']}</a>
-      <a class="btn btn-ghost" href="https://github.com/yanstd888">{c['cta2']}</a>
-    </div>
-    <p class="loc">{c['loc']}</p>
-    <div class="factstrip">
-      {strip}
+  <div class="hero">
+    <div class="wrap">
+      <h1><span class="wordmark">YANSTD</span><span class="tagline">{c['tagline']}</span></h1>
+      <p class="lead">{c['lead']}</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#{c['projects_id']}">{c['cta1']}</a>
+        <a class="btn" href="https://github.com/yanstd888">{c['cta2']}</a>
+        <div class="icons" role="group" aria-label="{c['social_label']}">
+{hero_icons}
+        </div>
+      </div>
+      <div class="lane">
+        <nav class="docks" aria-label="{c['docks_label']}">
+{docks}
+        </nav>
+        <div class="route" aria-hidden="true"></div>
+      </div>
     </div>
   </div>
 
@@ -468,28 +487,30 @@ def page(lg):
     <div class="wrap">
       <h2>{c['projects_h']}</h2>
       <p class="sub">{c['projects_sub']}</p>
-      <div class="ledger">
-
-{projects}
-      </div>
+      <div class="yard">
+{boxes}      </div>
     </div>
   </section>
 
-  <section id="{c['network_id']}">
-    <div class="wrap">
-      <h2>{c['network_h']}</h2>
-      <p class="sub">{c['network_sub']}</p>
-      <div class="net">
-        <div>
-          <h3>{c['net1_h']}</h3>
-          <ul>
-{net_list(c['net1'])}
+  <section id="{'about' if lg == 'en' else 'tentang'}">
+    <div class="wrap two">
+      <div class="about">
+        <h2>{c['about_h']}</h2>
+        <p>{c['about'][0]}</p>
+        <p>{c['about'][1]}</p>
+      </div>
+      <div id="{'links' if lg == 'en' else 'tautan'}">
+        <h2 class="sr-only">{c['links_h']}</h2>
+        <div class="rows-group">
+          <h3>{c['social_h']}</h3>
+          <ul class="rows">
+{social_rows(lg)}
           </ul>
         </div>
-        <div>
-          <h3>{c['net2_h']}</h3>
-          <ul>
-{net_list(c['net2'])}
+        <div class="rows-group">
+          <h3>{c['sites_h']}</h3>
+          <ul class="rows plain">
+{site_rows(c['sites'])}
           </ul>
         </div>
       </div>
@@ -500,41 +521,22 @@ def page(lg):
     <div class="wrap">
       <h2>{c['faq_h']}</h2>
       <p class="sub">{c['faq_sub']}</p>
+      <div class="faq">
 {faq_html}
+      </div>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap f-line">
-    <span>{c['footer_l']} · {c['updated']}</span>
-    <span><a href="https://github.com/yanstd888/yanstd888.github.io">{c['source']}</a> · <a href="https://aiclub.ai.id/">aiclub.ai.id</a></span>
+    <span class="f-brand">YANSTD</span>
+    <span>{c['footer_l']}. {c['updated']}.</span>
+    <span><a href="https://github.com/yanstd888/yanstd888.github.io">{c['source']}</a></span>
   </div>
 </footer>
 
-<script>
-  // Font toggle (mono/sans): accessibility preference persisted in localStorage.
-  (function () {{
-    var btn = document.getElementById('fontToggle');
-    if (!btn) return;
-    var KEY = 'yanstd-font';
-    var LABEL_SANS = {json.dumps(c['font_label_back'], ensure_ascii=False)};
-    var LABEL_MONO = {json.dumps(c['font_label'], ensure_ascii=False)};
-    function apply(mode) {{
-      document.body.classList.toggle('sans', mode === 'sans');
-      btn.textContent = mode === 'sans' ? 'sans' : 'mono';
-      btn.setAttribute('aria-label', mode === 'sans' ? LABEL_SANS : LABEL_MONO);
-    }}
-    var saved = null;
-    try {{ saved = localStorage.getItem(KEY); }} catch (e) {{}}
-    if (saved) apply(saved);
-    btn.addEventListener('click', function () {{
-      var next = document.body.classList.contains('sans') ? 'mono' : 'sans';
-      apply(next);
-      try {{ localStorage.setItem(KEY, next); }} catch (e) {{}}
-    }});
-  }})();
-</script>
+<script src="/assets/main.js" defer></script>
 </body>
 </html>
 """
@@ -549,15 +551,18 @@ def not_found():
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{en['nf_title']}</title>
   <meta name="robots" content="noindex">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <meta name="theme-color" content="#0a2230">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 <main id="top">
-  <div class="wrap hero">
-    <h1>{en['nf_h']}</h1>
-    <p class="lead">{en['nf_p']} <a href="/">{en['nf_a']}</a>.</p>
-    <p class="lead" lang="id">{idn['nf_p']} <a href="/id/">{idn['nf_a']}</a>.</p>
+  <div class="hero">
+    <div class="wrap">
+      <h1><span class="wordmark">404</span><span class="tagline">{en['nf_h']}</span></h1>
+      <p class="lead">{en['nf_p']} <a href="/">{en['nf_a']}</a>.</p>
+      <p class="lead" lang="id">{idn['nf_p']} <a href="/id/">{idn['nf_a']}</a>.</p>
+    </div>
   </div>
 </main>
 </body>

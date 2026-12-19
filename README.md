@@ -1,6 +1,6 @@
 # yanstd.dev
 
-Source of [yanstd.dev](https://yanstd.dev/), the personal site of Muhammad Dian (Yanstd / yanstd888), independent builder of open-source AI tools. Hosted on GitHub Pages.
+Source of [yanstd.dev](https://yanstd.dev/), the site of YANSTD (Muhammad Dian), independent builder of open-source AI tools. Hosted on GitHub Pages.
 
 ## Projects
 
@@ -8,6 +8,12 @@ Source of [yanstd.dev](https://yanstd.dev/), the personal site of Muhammad Dian 
 - [awesome-free-ai](https://github.com/yanstd888/awesome-free-ai): catalog of free AI models, APIs and tools.
 - [humanizer-lint](https://github.com/yanstd888/humanizer-lint): prose linter against robotic AI tone.
 - [SuperToken](https://std.ai.id/): AI tokens and free models.
+
+## Design
+
+Harbour-blue ground, stencil lettering and one container colour per project, since the projects route requests the way a port routes cargo. Fonts are self-hosted (Big Shoulders Stencil for display, Instrument Sans for text). Motion is limited to the hero containers docking and the route line, and is switched off under `prefers-reduced-motion`. The only JavaScript is the mobile menu (`assets/main.js`); the site works without it.
+
+To recolour a project, change its `color` in `scripts/build.py` (classes `c-*` in `style.css`).
 
 ## How the site is built
 
