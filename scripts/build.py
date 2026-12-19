@@ -49,7 +49,7 @@ PROJECTS = [
     ),
     dict(
         key="awesome-free-ai", name="awesome-free-ai", short="awesome-free-ai", color="green", layout="", dock=True,
-        url="https://github.com/yanstd888/awesome-free-ai", site=None, kind="code",
+        url="https://github.com/yanstd888/awesome-free-ai", site="https://awesome-free-ai.yanstd.dev/", kind="code",
         lang=[], license=None,
         plate=dict(en="Catalog", id="Katalog"),
         tagline=dict(en="Catalog of free AI, open source", id="Katalog AI gratis, open source"),
