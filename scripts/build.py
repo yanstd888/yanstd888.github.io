@@ -465,7 +465,7 @@ def page(lg):
 <main id="top">
   <div class="hero">
     <div class="wrap">
-      <h1><span class="wordmark">YANSTD</span><span class="tagline">{c['tagline']}</span></h1>
+      <h1><span class="wordmark">YANSTD</span> <span class="tagline">{c['tagline']}</span></h1>
       <p class="lead">{c['lead']}</p>
       <div class="cta">
         <a class="btn btn-primary" href="#{c['projects_id']}">{c['cta1']}</a>
@@ -559,7 +559,7 @@ def not_found():
 <main id="top">
   <div class="hero">
     <div class="wrap">
-      <h1><span class="wordmark">404</span><span class="tagline">{en['nf_h']}</span></h1>
+      <h1><span class="wordmark">404</span> <span class="tagline">{en['nf_h']}</span></h1>
       <p class="lead">{en['nf_p']} <a href="/">{en['nf_a']}</a>.</p>
       <p class="lead" lang="id">{idn['nf_p']} <a href="/id/">{idn['nf_a']}</a>.</p>
     </div>
