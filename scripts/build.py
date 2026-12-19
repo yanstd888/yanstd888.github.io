@@ -68,7 +68,7 @@ PROJECTS = [
     ),
     dict(
         key="humanizer-lint", name="humanizer-lint", short="humanizer-lint", color="orange", layout="", dock=True,
-        url="https://github.com/yanstd888/humanizer-lint", site=None, kind="code",
+        url="https://github.com/yanstd888/humanizer-lint", site="https://humanizer-lint.yanstd.dev/", kind="code",
         lang=["JavaScript"], license=None,
         plate=dict(en="Linter", id="Linter"),
         tagline=dict(en="Prose linter against robotic AI tone", id="Linter prose anti-nada-AI"),
