@@ -466,8 +466,8 @@ body.sans h1 em { font-style: normal; }
   .net li span { text-align: left; }
   .factstrip span { padding-right: 14px; margin-right: 14px; }
   .nav { flex-wrap: wrap; padding-top: 10px; padding-bottom: 4px; }
-  .navlinks { order: 3; width: 100%; }
-  .navlinks a { padding: 13px 12px; font-size: 0.86rem; }
+  .navlinks { order: 3; width: 100%; flex-wrap: wrap; gap: 0; }
+  .navlinks a { padding: 13px 10px; font-size: 0.84rem; }
   .fonttoggle { margin-left: auto; min-height: 44px; }
   section { padding: 52px 0; }
 }
