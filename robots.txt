@@ -1,7 +1,7 @@
 User-agent: *
 Allow: /
 
-# Explicitly allow AI Search & GEO Crawlers
+# AI search and answer-engine crawlers: explicitly welcome (GEO)
 User-agent: GPTBot
 Allow: /
 
@@ -14,7 +14,16 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
+User-agent: Perplexity-User
+Allow: /
+
 User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
 Allow: /
 
 User-agent: anthropic-ai
@@ -26,4 +35,10 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-Sitemap: https://yanstd888.github.io/sitemap.xml
+User-agent: Amazonbot
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+Sitemap: https://yanstd.dev/sitemap.xml
