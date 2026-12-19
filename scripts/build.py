@@ -16,7 +16,7 @@ import pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE = "https://yanstd.dev"
 UPDATED = "2026-12-19"          # bump when content changes (sitemap + JSON-LD dateModified)
-STARS_AS_OF = {"en": "Dec 3, 2026", "id": "3 Des 2026"}
+STARS_AS_OF = {"en": "Dec 19, 2026", "id": "19 Des 2026"}  # 9routerx, awesome-free-ai, humanizer-lint; the other three cards still carry their Dec 3 counts
 PERSON_ID = f"{BASE}/#person"
 ICONS = json.loads((ROOT / "scripts" / "icons.json").read_text())
 
@@ -33,43 +33,43 @@ PROJECTS = [
         url="https://github.com/yanstd888/9routerx", site="https://9routerx.yanstd.dev/", kind="code",
         lang=["Go", "Svelte"], license="MIT",
         plate=dict(en="Gateway", id="Gateway"),
-        tagline=dict(en="Local AI gateway, Go + Svelte 5", id="AI gateway lokal, Go + Svelte 5"),
+        tagline=dict(en="Self-hosted LLM gateway, one Go binary", id="Gateway LLM self-hosted, satu binary Go"),
         desc=dict(
-            en="An AI gateway that runs on your own machine: multi-provider routing, embedded dashboard, per-key cost limits, a three-tier circuit breaker and semantic cache. A fork of 9router-go with a fuller feature set.",
-            id="Gateway AI yang jalan di komputer sendiri: routing multi-provider, dashboard ter-embed, per-key cost limit, circuit breaker tiga tingkat, dan semantic cache. Fork dari 9router-go dengan set fitur yang lebih lengkap.",
+            en="A self-hosted LLM gateway and token saver in a single Go binary. It routes Claude Code, Cursor and Codex across 400+ provider entries with automatic failover, per-key budgets and a catalog of 245 free models.",
+            id="Gateway LLM self-hosted sekaligus penghemat token dalam satu binary Go. Merutekan Claude Code, Cursor, dan Codex ke 400+ entri provider dengan failover otomatis, budget per key, dan katalog 245 model gratis.",
         ),
         facts=dict(
-            en=["<span><b>296</b> GitHub stars</span>", "<span>open source MIT</span>", "<span>v1.5.74, Dec 2, 2026</span>", '<span class="new">most active</span>'],
-            id=["<span><b>296</b> bintang GitHub</span>", "<span>open source MIT</span>", "<span>v1.5.74, 2 Des 2026</span>", '<span class="new">paling aktif</span>'],
+            en=["<span><b>391</b> GitHub stars</span>", "<span>open source MIT</span>", "<span>v1.10.0, Dec 17, 2026</span>", '<span class="new">most active</span>'],
+            id=["<span><b>391</b> bintang GitHub</span>", "<span>open source MIT</span>", "<span>v1.10.0, 17 Des 2026</span>", '<span class="new">paling aktif</span>'],
         ),
         ld_desc=dict(
-            en="Local AI gateway in Go and Svelte 5 with multi-provider routing, per-key cost limits, a three-tier circuit breaker and semantic cache.",
-            id="Gateway AI lokal berbasis Go dan Svelte 5 dengan routing multi-provider, per-key cost limit, circuit breaker tiga tingkat, dan semantic cache.",
+            en="Self-hosted LLM gateway and token saver in one Go binary: routes Claude Code, Cursor and Codex across 400+ provider entries with automatic failover and per-key budgets.",
+            id="Gateway LLM self-hosted dan penghemat token dalam satu binary Go: merutekan Claude Code, Cursor, dan Codex ke 400+ entri provider dengan failover otomatis dan budget per key.",
         ),
     ),
     dict(
         key="awesome-free-ai", name="awesome-free-ai", short="awesome-free-ai", color="green", layout="", dock=True,
         url="https://github.com/yanstd888/awesome-free-ai", site="https://awesome-free-ai.yanstd.dev/", kind="code",
-        lang=[], license=None,
+        lang=["JavaScript"], license="MIT",
         plate=dict(en="Catalog", id="Katalog"),
-        tagline=dict(en="Catalog of free AI, open source", id="Katalog AI gratis, open source"),
+        tagline=dict(en="Every free AI, with limits and sources", id="Semua AI gratis, lengkap dengan batas dan sumber"),
         desc=dict(
-            en="A curated open-source catalog of free AI: models, APIs and tools you can use at no cost, built for developers worldwide.",
-            id="Katalog open source berisi AI gratis pilihan: model, API, dan tools yang bisa dipakai tanpa biaya, dibuat untuk developer di seluruh dunia.",
+            en="Every free AI in one place: free LLM APIs, chat apps, coding agents, image, video and audio generators, free GPUs and credits. Each entry shows its limits, the catch and its source, and is re-checked daily. A JSON API is included.",
+            id="Semua AI gratis di satu tempat: API LLM gratis, aplikasi chat, coding agent, generator gambar, video, dan audio, GPU gratis, serta kredit. Tiap entri menampilkan batasnya, syaratnya, dan sumbernya, dan dicek ulang setiap hari. Tersedia JSON API.",
         ),
         facts=dict(
-            en=["<span>open source</span>", "<span>models, APIs, tools</span>", '<span class="new">new</span>'],
-            id=["<span>open source</span>", "<span>model, API, tools</span>", '<span class="new">baru</span>'],
+            en=["<span><b>59</b> GitHub stars</span>", "<span>200+ entries, checked daily</span>", "<span>JSON API</span>", '<span class="new">new</span>'],
+            id=["<span><b>59</b> bintang GitHub</span>", "<span>200+ entri, dicek harian</span>", "<span>JSON API</span>", '<span class="new">baru</span>'],
         ),
         ld_desc=dict(
-            en="Curated open-source catalog of free AI models, APIs and tools.",
-            id="Katalog open source berisi model, API, dan tools AI gratis pilihan.",
+            en="Catalog of free AI models, APIs, coding agents and generators, with limits and sources for each entry, checked daily.",
+            id="Katalog model, API, coding agent, dan generator AI gratis dengan batas dan sumber tiap entri, dicek setiap hari.",
         ),
     ),
     dict(
         key="humanizer-lint", name="humanizer-lint", short="humanizer-lint", color="orange", layout="", dock=True,
         url="https://github.com/yanstd888/humanizer-lint", site="https://humanizer-lint.yanstd.dev/", kind="code",
-        lang=["JavaScript"], license=None,
+        lang=["JavaScript"], license="MIT",
         plate=dict(en="Linter", id="Linter"),
         tagline=dict(en="Prose linter against robotic AI tone", id="Linter prose anti-nada-AI"),
         desc=dict(
@@ -77,8 +77,8 @@ PROJECTS = [
             id="Menandai kalimat yang kaku atau terdengar buatan sebelum kamu kirim artikel, caption, atau UI text. Jalan lokal tanpa dependensi, 8 bahasa, dipakai sebagai skill oleh AI agent.",
         ),
         facts=dict(
-            en=["<span><b>118</b> GitHub stars</span>", "<span>npm and skills.sh</span>", "<span>zero dependency</span>"],
-            id=["<span><b>118</b> bintang GitHub</span>", "<span>npm dan skills.sh</span>", "<span>zero dependency</span>"],
+            en=["<span><b>121</b> GitHub stars</span>", "<span>npm and skills.sh</span>", "<span>zero dependency</span>", "<span>v1.6.0</span>"],
+            id=["<span><b>121</b> bintang GitHub</span>", "<span>npm dan skills.sh</span>", "<span>zero dependency</span>", "<span>v1.6.0</span>"],
         ),
         ld_desc=dict(
             en="Zero-dependency prose linter in 8 languages that flags stiff or AI-sounding sentences. Available on npm and skills.sh.",
@@ -90,18 +90,18 @@ PROJECTS = [
         url="https://std.ai.id/", site=None, kind="service",
         lang=[], license=None,
         plate=dict(en="AI tokens", id="Token AI"),
-        tagline=dict(en="AI tokens and free models", id="Token AI dan model gratis"),
+        tagline=dict(en="One API key for AI models", id="Satu API key untuk model AI"),
         desc=dict(
-            en="SuperToken sells AI tokens and also offers free models. Home: std.ai.id. Not related to SuperTokens, the open-source authentication software.",
-            id="SuperToken menjual token AI dan juga menyediakan model gratis. Situs: std.ai.id. Tidak terkait dengan SuperTokens, software autentikasi open source.",
+            en="A prepaid marketplace for AI API access, made for developers in Indonesia. One API key reaches 31 models from DeepSeek, MiniMax, Qwen, OpenAI and others, through OpenAI and Anthropic compatible SDKs. Packages start at Rp 5,000 with no subscription, and some models are free. Not related to SuperTokens, the open-source authentication software.",
+            id="Marketplace akses API AI prabayar untuk developer di Indonesia. Satu API key menjangkau 31 model dari DeepSeek, MiniMax, Qwen, OpenAI, dan lainnya, lewat SDK yang kompatibel dengan OpenAI dan Anthropic. Paket mulai Rp 5.000 tanpa langganan, dan sebagian model gratis. Tidak terkait dengan SuperTokens, software autentikasi open source.",
         ),
         facts=dict(
-            en=["<span>std.ai.id</span>", "<span>paid tokens, free models</span>"],
-            id=["<span>std.ai.id</span>", "<span>token berbayar, model gratis</span>"],
+            en=["<span>std.ai.id</span>", "<span>31 models, one API key</span>", "<span>from Rp 5,000</span>"],
+            id=["<span>std.ai.id</span>", "<span>31 model, satu API key</span>", "<span>mulai Rp 5.000</span>"],
         ),
         ld_desc=dict(
-            en="AI token service at std.ai.id that sells AI tokens and also offers free models.",
-            id="Layanan token AI di std.ai.id yang menjual token AI dan juga menyediakan model gratis.",
+            en="Prepaid AI API marketplace at std.ai.id for developers in Indonesia: one API key for 31 models, compatible with OpenAI and Anthropic SDKs.",
+            id="Marketplace API AI prabayar di std.ai.id untuk developer di Indonesia: satu API key untuk 31 model, kompatibel dengan SDK OpenAI dan Anthropic.",
         ),
     ),
     dict(
@@ -213,9 +213,9 @@ L = {
             ("Who is Muhammad Dian (YANSTD)?",
              "Muhammad Dian, online as YANSTD and yanstd888, is an independent software builder in Batam, Indonesia. He builds open-source AI tools (9RouterX, awesome-free-ai, humanizer-lint) and runs AICLUB (aiclub.ai.id) and SuperToken (std.ai.id)."),
             ("What is 9RouterX and who is it for?",
-             "A local AI gateway written in Go and Svelte 5: one OpenAI-compatible endpoint for all providers, with a dashboard, per-key cost limits, a three-tier circuit breaker, semantic cache and failover. Aimed at developers who already pay for several API keys and want one place to manage them. Repo: github.com/yanstd888/9routerx."),
+             "A self-hosted LLM gateway and token saver in one Go binary. It gives Claude Code, Cursor, Codex and Cline one OpenAI-compatible endpoint across 400+ provider entries, with automatic failover, per-key budgets and reversible compaction. Aimed at developers who already pay for several API keys and want one place to manage them. Repo: github.com/yanstd888/9routerx."),
             ("What is awesome-free-ai?",
-             "An open-source catalog of free AI models, APIs and tools, maintained at github.com/yanstd888/awesome-free-ai."),
+             "A catalog of free AI: LLM APIs, chat apps, coding agents, image, video and audio generators, free GPUs and credits. Each entry lists its limits, the catch and its source, and the catalog is re-checked daily. Maintained at github.com/yanstd888/awesome-free-ai."),
             ("What is SuperToken (std.ai.id)?",
              "SuperToken is an AI token service at std.ai.id that sells AI tokens and also offers free models. It is not related to SuperTokens, the open-source authentication software."),
             ("Who is humanizer-lint for?",
@@ -267,9 +267,9 @@ L = {
             ("Siapa Muhammad Dian (YANSTD)?",
              "Muhammad Dian, dikenal online sebagai YANSTD dan yanstd888, adalah builder software independen di Batam, Indonesia. Ia membangun tool AI open source (9RouterX, awesome-free-ai, humanizer-lint) dan mengelola AICLUB (aiclub.ai.id) serta SuperToken (std.ai.id)."),
             ("Apa itu 9RouterX dan untuk siapa?",
-             "Gateway AI lokal berbasis Go dan Svelte 5: satu titik masuk OpenAI-compatible untuk semua provider, dengan dashboard, cost limit per key, circuit breaker tiga tingkat, semantic cache, dan failover. Cocok untuk developer yang sudah bayar banyak API key dan ingin satu tempat untuk mengaturnya. Repo: github.com/yanstd888/9routerx."),
+             "Gateway LLM self-hosted dan penghemat token dalam satu binary Go. Memberi Claude Code, Cursor, Codex, dan Cline satu endpoint OpenAI-compatible untuk 400+ entri provider, dengan failover otomatis, budget per key, dan reversible compaction. Cocok untuk developer yang sudah bayar banyak API key dan ingin satu tempat untuk mengaturnya. Repo: github.com/yanstd888/9routerx."),
             ("Apa itu awesome-free-ai?",
-             "Katalog open source berisi model, API, dan tools AI gratis, dikelola di github.com/yanstd888/awesome-free-ai."),
+             "Katalog AI gratis: API LLM, aplikasi chat, coding agent, generator gambar, video, dan audio, GPU gratis, serta kredit. Tiap entri mencantumkan batas, syarat, dan sumbernya, dan katalog dicek ulang setiap hari. Dikelola di github.com/yanstd888/awesome-free-ai."),
             ("Apa itu SuperToken (std.ai.id)?",
              "SuperToken adalah layanan token AI di std.ai.id yang menjual token AI dan juga menyediakan model gratis. Tidak terkait dengan SuperTokens, software autentikasi open source."),
             ("Untuk siapa humanizer-lint dibuat?",
