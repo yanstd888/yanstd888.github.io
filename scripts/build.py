@@ -30,7 +30,7 @@ ICONS = json.loads((ROOT / "scripts" / "icons.json").read_text())
 PROJECTS = [
     dict(
         key="9routerx", name="9RouterX", short="9RouterX", color="blue", layout="wide", dock=True,
-        url="https://github.com/yanstd888/9routerx", site=None, kind="code",
+        url="https://github.com/yanstd888/9routerx", site="https://9routerx.yanstd.dev/", kind="code",
         lang=["Go", "Svelte"], license="MIT",
         plate=dict(en="Gateway", id="Gateway"),
         tagline=dict(en="Local AI gateway, Go + Svelte 5", id="AI gateway lokal, Go + Svelte 5"),
