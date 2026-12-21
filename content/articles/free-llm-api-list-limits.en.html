@@ -1,0 +1,95 @@
+<p class="lead">Free LLM APIs in 2027 come in three shapes: a permanent free tier that renews, a one-time trial credit, and a keyless gateway with no signup. As of 21 December 2026, the Awesome Free AI catalog lists 91 LLM APIs, and 56 of them are permanent free tiers. Open the provider's own page before building on one.</p>
+
+<h2>Three different things called "free"</h2>
+<p>Every LLM API entry in the catalog carries a free_type field. In the 21 December 2026 snapshot, the 91 entries split into 56 permanent, 31 trial and 4 credits. That label matters more than the word free on a homepage.</p>
+
+<h3>A permanent free tier</h3>
+<p>The offer renews on a schedule and has no announced end date. Kado is a clean example: 60 req/min burst, then 1,000 requests or 2M effective tokens per UTC day, with no paid tier at all. Gonka Broker renews monthly with at least 1M tokens per month. SambaNova Cloud gives 20 RPM, 20 RPD and 200,000 tokens per day per model on its Free Tier. These are the entries you can build a habit around.</p>
+
+<h3>Trial credit</h3>
+<p>One-time money or tokens, then nothing. AI21 Studio offers $10 credit, valid for 7 days. 100milionseek gives 100M tokens once, with no refill. Regolo.ai runs 30 days with 1M tokens/day. That is fine for a week of evaluation and useless as a dependency. A trial can still be large: 100M tokens is more than most side projects will ever spend.</p>
+
+<h3>Free models inside a bigger catalog, or a keyless endpoint</h3>
+<p>OpenRouter marks free variants with the :free suffix: 20 requests/min, 50/day below 10 credits purchased, 1,000/day at 10+. SiliconFlow keeps selected models free inside a mostly paid catalog. Three entries are keyless in the JSON: BlockRun (10 requests/minute and 100/hour per IP), GrexLabs (keyless 100 requests/day) and OVHcloud AI Endpoints (2 requests/minute per IP per model anonymously). Keyless means no signup, not no limits.</p>
+
+<h2>The catches</h2>
+<ul>
+<li><strong>Rate limits bite before quotas do.</strong> SambaNova Cloud allows 20 RPM per model, NovAI 5 requests/minute, Merkium 30 requests/minute per API key, OVHcloud 2 requests/minute anonymously. A generous daily token budget does not help when you need 50 requests in one minute.</li>
+<li><strong>Card, phone and identity.</strong> Of the 91 LLM APIs, 30 are marked no card, 3 are marked card required and 58 do not state it. Aion Labs wants a payment card verified through Stripe (it is never charged) and AxForge wants a card added to unlock free tokens. Munito needs a verified phone number. ModelScope needs Alibaba Cloud binding and real-name verification. OrcaRouter wants a GitHub account with some history, Vaaya one at least 90 days old. Unknown is not the same as no.</li>
+<li><strong>Your data.</strong> 39 of the 91 are flagged tos caution. 100milionseek says prompts and responses may be used to build AI training datasets and shared with third parties after identifiers are removed, kept up to 90 days. Google AI Studio notes that free-tier prompts may be used to improve Google products. Free often means you pay with the prompt.</li>
+<li><strong>Smaller models and hard caps.</strong> Free pools skew small. MegaNova's free tier covers models under 100B, Bytez covers open models up to 7B, Synap402 caps output at 4,096, Plugsky at 2,000 output per request, KiosAPI at roughly 2048 output tokens. 8 of the 91 publish no limit at all.</li>
+<li><strong>Offers end.</strong> The catalog keeps a no-longer-free list with 11 services, among them GitHub Models and the Hyperbolic free tier. Chutes AI retired a 200 requests/day free quota. Keep a second provider ready.</li>
+</ul>
+
+<h2>15 free LLM APIs with published limits</h2>
+<p>Every row below is an LLM API marked active and permanent in the snapshot updated 21 December 2026 (bot check at 07:16 UTC). Limits and Source come straight from the entry. Card needed reads requires.credit_card, and Unknown means the provider does not state it, not that no card is needed. Numbers are copied, not rounded.</p>
+<table>
+<thead>
+<tr><th>Provider</th><th>Free limits</th><th>Card needed</th><th>Source</th></tr>
+</thead>
+<tbody>
+<tr><td>Kado</td><td>60 req/min burst; 1,000 requests or 2M effective tokens per UTC day</td><td>No</td><td><a href="https://kado.so">https://kado.so</a></td></tr>
+<tr><td>SambaNova Cloud</td><td>20 RPM, 20 RPD, 200,000 tokens/day per model (Free Tier)</td><td>No</td><td><a href="https://cloud.sambanova.ai">https://cloud.sambanova.ai</a></td></tr>
+<tr><td>OpenRouter (:free models)</td><td>20 requests/min; 50/day below 10 credits purchased, 1,000/day at 10+</td><td>Unknown</td><td><a href="https://openrouter.ai">https://openrouter.ai</a></td></tr>
+<tr><td>Groq</td><td>Per-model RPM/RPD/TPM/TPD caps; see the Free Plan Limits table</td><td>Unknown</td><td><a href="https://groq.com">https://groq.com</a></td></tr>
+<tr><td>AnyAPI</td><td>Free: 100K AnyTokens/day; all free models</td><td>No</td><td><a href="https://anyapi.ai">https://anyapi.ai</a></td></tr>
+<tr><td>BlockRun</td><td>10 requests/minute and 100/hour per IP on free chat models</td><td>No</td><td><a href="https://blockrun.ai/">https://blockrun.ai/</a></td></tr>
+<tr><td>Merkium</td><td>30 requests/minute per API key; Charon and Neptune are free</td><td>No</td><td><a href="https://www.merkium.nl/">https://www.merkium.nl/</a></td></tr>
+<tr><td>NovAI</td><td>10 free-model calls/day; 5 requests/minute; no card, deposit or phone</td><td>No</td><td><a href="https://aiapi-pro.com/">https://aiapi-pro.com/</a></td></tr>
+<tr><td>OVHcloud AI Endpoints</td><td>2 requests/minute per IP per model anonymously; 400/minute per project with a key</td><td>Unknown</td><td><a href="https://www.ovhcloud.com/en/public-cloud/ai-endpoints/">https://www.ovhcloud.com/en/public-cloud/ai-endpoints/</a></td></tr>
+<tr><td>Gonka Broker</td><td>At least 1M tokens/month, renewed monthly</td><td>No</td><td><a href="https://gonkabroker.com">https://gonkabroker.com</a></td></tr>
+<tr><td>Cloudflare Workers AI</td><td>10,000 Neurons/day</td><td>Unknown</td><td><a href="https://developers.cloudflare.com/workers-ai/">https://developers.cloudflare.com/workers-ai/</a></td></tr>
+<tr><td>Aion Labs</td><td>15 RPM, 20K tokens/minute, 20K tokens/day</td><td>Yes</td><td><a href="https://www.aionlabs.ai">https://www.aionlabs.ai</a></td></tr>
+<tr><td>Routeway</td><td>20 requests/minute and 200 requests/day on ':free' models</td><td>Unknown</td><td><a href="https://routeway.ai/">https://routeway.ai/</a></td></tr>
+<tr><td>Synap402</td><td>100k tokens and 50 req/day; 10 req/min/key; network 300k tokens/150 req/day; max output 4,096</td><td>Unknown</td><td><a href="https://synap402.com">https://synap402.com</a></td></tr>
+<tr><td>IBM watsonx.ai</td><td>300k tokens/month; 20 CUH/month; 100 document pages/month; 2 requests/second</td><td>Unknown</td><td><a href="https://www.ibm.com/products/watsonx-ai">https://www.ibm.com/products/watsonx-ai</a></td></tr>
+</tbody>
+</table>
+
+<h2>How this list is checked</h2>
+<p>Every number is copied from the provider's own pricing or limits page and stored as evidence with a short quote and the date it was read. When a provider publishes no number, the entry says so instead of guessing.</p>
+<p>A bot opens every service and every keyless endpoint each day. Three failures in a row mark an entry as down and open an issue for a maintainer. For busy providers it also fingerprints the pricing page and flags changes. A person re-reads the free terms at least every 60 days, and an active entry older than that shows as not verified. 249 of the 258 services are verified by a person, and each entry carries its own last_verified date.</p>
+<p>The data is public domain (CC0) and the code is MIT. The whole snapshot is available as <a href="https://awesome-free-ai.yanstd.dev/free-ai.json">JSON</a> and in a compact form for agents as <a href="https://awesome-free-ai.yanstd.dev/llms.txt">llms.txt</a>, with an Atom feed of changes alongside them. Read the JSON rather than this article: the article is a snapshot and the JSON moves daily.</p>
+
+<h2>Checklist before you commit to one</h2>
+<ol>
+<li><strong>Limit shape.</strong> Is the cap requests per minute, requests per day or tokens per day? Pick the one that matches your traffic, and check concurrency too: Plugsky allows 1 concurrent request.</li>
+<li><strong>Card and identity.</strong> Read requires.credit_card and the other requirements before signup, not after.</li>
+<li><strong>Data use.</strong> Read the data_use note and the terms. If prompts may train models, keep customer text out.</li>
+<li><strong>Model quality.</strong> Which models are free, how large is the context, what is the output cap. A free 7B model is not a free frontier model.</li>
+<li><strong>Region and latency.</strong> EU-hosted options such as OVHcloud and Infomaniak, local providers such as KiosAPI in Indonesia (daily reset 07:00 WIB), and per-IP rather than per-key limits all change the experience.</li>
+<li><strong>Compatibility.</strong> 55 of the 91 are OpenAI-compatible, so you can switch base_url without rewriting code. If you plan to stack several providers behind one endpoint, see <a href="https://yanstd.dev/articles/litellm-alternative-go-gateway/">open-source gateway options</a>.</li>
+<li><strong>Stability.</strong> Permanent or trial? When was it last_verified? Do you have a fallback when it goes down? Failover across providers is covered in <a href="https://yanstd.dev/articles/claude-code-multiple-providers-failover/">this guide to running multiple providers</a>.</li>
+</ol>
+
+<h2>Limitations</h2>
+<ul>
+<li>The catalog is a snapshot. Limits change, sometimes within days, and the provider's page is the final word.</li>
+<li>Unknown fields are genuinely unknown: 58 entries do not say whether a card is needed and 8 publish no limit.</li>
+<li>Reachability is not accuracy. The bot confirms that an endpoint answers and that pricing pages did not change, but it cannot read every clause of every term.</li>
+<li>Free tiers are not production SLAs. There is no uptime guarantee, models rotate, and quotas reset on the provider's clock.</li>
+<li>Model quality moves faster than any list. Test with your own prompts, and remember that a bigger model does not fix stiff output on its own, as <a href="https://yanstd.dev/articles/why-ai-writing-sounds-stiff/">this piece on why AI writing sounds stiff</a> explains.</li>
+<li>Terms differ per provider on commercial use, retention and training. Check them before you send real data.</li>
+</ul>
+
+<h2>FAQ</h2>
+<h3>Are free LLM APIs really free?</h3>
+<p>Yes, but the shape varies. In the 21 December 2026 snapshot of the catalog, 56 of the 91 LLM APIs are permanent free tiers, 31 are trial credits and 4 are credit programs. A permanent tier renews; a trial does not.</p>
+<h3>Do I need a credit card for a free LLM API?</h3>
+<p>Sometimes. 30 of the 91 LLM APIs are marked no card, 3 are marked card required (Aion Labs and AxForge among them) and 58 do not state it. Unknown means not stated, not no, so check the signup page.</p>
+<h3>How much can I actually use for free?</h3>
+<p>It ranges from 10 free-model calls/day (NovAI) to 1,000 requests or 2M effective tokens per UTC day (Kado). Pick by the limit that matches your traffic shape.</p>
+<h3>Why do the limits change?</h3>
+<p>Providers adjust them as capacity and business models change. The catalog re-checks every entry daily with a bot and re-reads terms at least every 60 days, and each entry keeps its evidence link and last_verified date. The no-longer-free list has 11 services.</p>
+<h3>Is my data used for training?</h3>
+<p>It depends on the provider. 39 of the 91 LLM APIs are flagged as a terms caution in the catalog, and some say plainly that prompts may be used to improve the service or build training datasets. Read the data_use note and the provider's privacy policy before sending anything sensitive.</p>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://awesome-free-ai.yanstd.dev/">Awesome Free AI catalog</a></li>
+<li><a href="https://awesome-free-ai.yanstd.dev/methodology/">How we check every entry</a></li>
+<li><a href="https://awesome-free-ai.yanstd.dev/free-ai.json">free-ai.json (catalog data)</a></li>
+<li><a href="https://awesome-free-ai.yanstd.dev/llms.txt">llms.txt</a></li>
+<li><a href="https://github.com/yanstd888/awesome-free-ai">github.com/yanstd888/awesome-free-ai</a> (code MIT, data CC0-1.0)</li>
+<li><a href="https://github.com/yanstd888/awesome-free-ai/blob/main/CURATION.md">CURATION.md</a></li>
+</ul>

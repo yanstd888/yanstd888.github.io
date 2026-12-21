@@ -44,7 +44,17 @@ Location: Batam, Kepulauan Riau, Indonesia (WIB / UTC+7)
 5. **What is SuperToken (std.ai.id)?** An AI token service that sells AI tokens and also offers free models. It is a different product from SuperTokens (supertokens.com), an authentication tool.
 6. **How to get a free .ai.id subdomain?** Register a free `.ai.id`, `.web.id` or `.cv` subdomain through AICLUB at https://aiclub.ai.id/.
 
+## Articles
+
+- [Claude Code with multiple providers and failover](https://yanstd.dev/articles/claude-code-multiple-providers-failover/): how to point Claude Code at several model providers through one local gateway (9RouterX), with automatic failover, per-key budgets and a token saver.
+- [Free LLM APIs in 2027: what's free, limits and sources](https://yanstd.dev/articles/free-llm-api-list-limits/): source-backed table of free LLM APIs with their real limits, card requirements and catches, from the awesome-free-ai catalog.
+- [Why AI-written text sounds stiff, and how to fix it](https://yanstd.dev/articles/why-ai-writing-sounds-stiff/): three patterns behind stiff prose and how the local, deterministic humanizer-lint style checker finds them (not an AI detector).
+- [LiteLLM vs a single-binary Go gateway: when each fits](https://yanstd.dev/articles/litellm-alternative-go-gateway/): a fair comparison of LiteLLM and 9RouterX, and how to choose for AI coding agents.
+
+Indonesian versions: https://yanstd.dev/id/articles/ (same slugs under /id/articles/).
+
 ## Optional
 
 - [Indonesian version of this site](https://yanstd.dev/id/)
+- [Articles index](https://yanstd.dev/articles/)
 - [Sitemap](https://yanstd.dev/sitemap.xml)

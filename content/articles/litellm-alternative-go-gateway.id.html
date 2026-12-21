@@ -1,0 +1,98 @@
+<p class="lead">LiteLLM tetap pilihan aman kalau butuh SDK Python, integrasi guardrail atau fitur enterprise. 9RouterX menggarap sisi gateway dalam satu binary Go tanpa Python, Node, PostgreSQL atau Redis, jadi cocok kalau mau router lokal untuk coding agent dengan setup hampir nol.</p>
+
+<h2>Yang LiteLLM lakukan dengan baik</h2>
+<p>LiteLLM dari BerriAI <a href="https://docs.litellm.ai/">mendokumentasikan dirinya</a> sebagai gateway AI open-source yang paling banyak dipakai, jadi perbandingan harus mulai dari keunggulannya. Ada dua bentuk: SDK Python yang memakai satu fungsi <code>completion()</code> dengan argumen sama untuk 100+ provider dan mengembalikan format OpenAI, serta proxy server yang memberi satu endpoint kompatibel OpenAI untuk aplikasi apa pun. SDK menambah streaming, retry, fallback dan biaya per panggilan. Proxy menambah autentikasi, pelacakan belanja, load balancing dan Admin UI.</p>
+
+<p>Virtual key adalah inti proxy. Tiap aplikasi atau orang mendapat key dengan budget dan rate limit, gateway mencatat tiap request beserta biayanya, dan key provider tetap di gateway. <a href="https://docs.litellm.ai/docs/proxy/budgets">Sistem budget</a> mencakup banyak skala: seluruh proxy, tim, anggota tim, key, pengguna internal, customer, tag dan model access group, ditambah budget organisasi dan proyek di tier Enterprise. Request yang lewat batas ditolak dengan HTTP 422 <code>budget_exceeded</code> secara default. Key, belanja dan budget butuh database, dan <a href="https://docs.litellm.ai/docs/proxy/quick_start">quickstart proxy</a> menyebut Admin UI dan virtual key perlu <code>database_url</code>.</p>
+
+<p>Guardrail diperlakukan serius. <a href="https://docs.litellm.ai/docs/proxy/guardrails/quick_start">Dokumentasi guardrail</a> menampilkan mode pre-call, post-call, during-call dan logging-only, dengan integrasi Aporia, Lakera, masking PII Presidio, Bedrock, Guardrails AI, hide-secrets dan API guardrail generik. Tim bisa dilarang mengubah guardrail. <a href="https://docs.litellm.ai/docs/proxy/logging">Logging</a> bisa dikirim ke Langfuse, OpenTelemetry, Datadog, Langsmith, S3, GCS, Azure Blob dan DynamoDB, dengan kontrol redaksi pesan.</p>
+
+<p>Router-nya juga matang. <a href="https://docs.litellm.ai/docs/proxy/load_balancing">Load balancing</a> antar-deployment model yang sama mendukung strategi simple-shuffle (default), least-busy, usage-based, latency-based dan cost-based, penegakan RPM dan TPM, serta Redis untuk state bersama antar-instance proxy. Dokumentasinya juga mencakup gateway MCP dan A2A, add-on auto-router dan CLI <code>lite</code>. Enterprise menambah SSO, SCIM, audit log, admin per tim dan deployment multi-region. Angka load test di quickstart proxy adalah 1.5k+ request per detik, dan LiteLLM 1.84.0 ke atas butuh Python 3.10 atau lebih baru.</p>
+
+<h2>Apa itu 9RouterX</h2>
+<p><a href="https://9routerx.yanstd.dev/">9RouterX</a> adalah gateway LLM self-hosted berlisensi MIT yang ditulis dalam Go. Satu proses melayani Chat Completions kompatibel OpenAI, Anthropic Messages, Responses API, embeddings, katalog model dan chat kompatibel Ollama di port <code>20128</code>, plus server MCP dan route A2A opsional. Dashboard Svelte 5 dan database SQLite tertanam di binary yang sama, jadi tidak ada Node.js, Python, PostgreSQL atau Redis yang perlu dipasang. Secara default ia hanya bind ke loopback, <code>127.0.0.1:20128</code>, sehingga tidak ada yang terekspos ke jaringan sampai Anda memilihnya.</p>
+
+<p>Registry provider berisi 416 entri bawaan, dan katalog gratis statis mendaftar 245 model gratis di 37 provider, termasuk 24 model keyless yang tidak butuh API key upstream. Server apa pun yang kompatibel OpenAI atau Anthropic, termasuk LiteLLM, bisa ditambah sebagai provider kustom. Combo merutekan rantai model berurutan dengan 16 opsi strategi (fallback, round-robin, sticky TTL, fusion, quota-aware dan lainnya), health probe dan circuit breaker yang berpindah dari CLOSED ke DEGRADED, OPEN lalu HALF_OPEN.</p>
+
+<p>Governance berlaku per client key: batas USD harian yang dicek di awal request, rate limit, allowlist CIDR, system prompt per key, izin endpoint terbatas dan template plan yang bisa dipakai ulang. Token Saver memadatkan output tool yang panjang seperti <code>git diff</code>, log test dan <code>docker logs</code> sebelum dibaca model, dengan 50+ filter per tool; README mengklaim hemat hingga 40% pada beban kerja berat tool, tergantung trafik. Semantic cache, passthrough prompt cache dan sticky routing sadar-cache memakai ulang yang sudah di-cache provider.</p>
+
+<p>Enkripsi kredensial bersyarat. Kredensial provider dan sesi browser disegel saat disimpan hanya kalau <code>ROUTER_MASTER_KEY</code> di-set; key yang tidak ada atau tidak valid mematikan penyegelan, dan dashboard menampilkan banner "Credential encryption: OFF". Server MCP mengekspos 14 tool admin tetapi hanya aktif kalau <code>ROUTERX_MCP_TOKEN</code> di-set.</p>
+
+<p>Asal-usulnya penting untuk menilai kepercayaan: 9RouterX adalah port Go dari <a href="https://github.com/decolua/9router">decolua/9router</a> yang melanjutkan kerja <a href="https://github.com/luqman-v1/9router-go">luqman-v1/9router-go</a>, berdiri sendiri, dan tetap kompatibel dengan direktori data SQLite 9Router. Proyek ini menyatakan tidak berafiliasi dengan LiteLLM, OpenRouter atau 9Router.</p>
+
+<h2>LiteLLM vs 9RouterX sekilas</h2>
+<table>
+<thead>
+<tr><th>Dimensi</th><th>LiteLLM</th><th>9RouterX</th></tr>
+</thead>
+<tbody>
+<tr><td>Runtime</td><td>SDK Python plus proxy server; Python 3.10+ untuk 1.84.0+</td><td>Satu binary Go; tanpa Node.js, Python, PostgreSQL atau Redis</td></tr>
+<tr><td>Listen default</td><td>Quickstart proxy menampilkan <code>http://0.0.0.0:4000</code></td><td><code>127.0.0.1:20128</code> loopback secara default</td></tr>
+<tr><td>State</td><td>Database untuk key, budget dan belanja; Redis opsional untuk routing multi-instance</td><td>SQLite tertanam; dashboard di binary yang sama</td></tr>
+<tr><td>Cakupan provider</td><td>100+ provider LLM</td><td>416 entri katalog provider; 245 model gratis, 24 keyless</td></tr>
+<tr><td>Kontrol key</td><td>Virtual key dengan budget di skala proxy, tim, key, user, customer dan tag</td><td>Batas USD harian per key, rate limit, allowlist CIDR, endpoint terbatas</td></tr>
+<tr><td>Guardrail</td><td>pre_call, post_call, during_call, logging_only; integrasi vendor</td><td>Guardrail bawaan; masking PII opsional</td></tr>
+<tr><td>Observability</td><td>Callback ke Langfuse, OpenTelemetry, Datadog, S3 dan lainnya</td><td>Inspector request dan payload, usage analytics, webhook, alert Telegram</td></tr>
+<tr><td>Pemakaian library</td><td>SDK Python yang bisa di-import</td><td>Hanya gateway; tidak ada SDK Python</td></tr>
+<tr><td>Lisensi</td><td>Open source, dengan tier Enterprise komersial</td><td>MIT</td></tr>
+</tbody>
+</table>
+
+<h2>Di mana perbedaan runtime terasa</h2>
+<p>Operasi harian lebih berbeda daripada daftar fitur. Deployment LiteLLM adalah layanan Python, biasanya di Docker atau Kubernetes dengan PostgreSQL, dan sering Redis kalau ada lebih dari satu instance proxy. Itu infrastruktur normal untuk gateway tim, dan membawa pekerjaan rumahnya: migrasi, database yang harus dibackup, versi Python yang harus dipin, serta virtualenv atau image yang harus dibangun ulang. Imbalannya, database sungguhan menopang pelacakan belanja dan proxy bisa diskalakan horizontal.</p>
+
+<p>Instalasi 9RouterX adalah satu executable. Jalankan, buka dashboard, tambah akun provider, buat key lokal <code>sk-...</code> dan arahkan coding agent ke base URL. File SQLite adalah seluruh state, dan file yang sama bisa dibuka 9Router, jadi migrasi dari gateway Node cukup menghentikan satu proses dan menjalankan yang lain.</p>
+
+<p>Untuk coding agent, perbedaan praktisnya ada di lokasi gateway. 9RouterX dirancang untuk kasus loopback: Claude Code, Cursor, Codex, Cline dan OpenCode terhubung ke satu endpoint lokal, masing-masing dengan key dan budget sendiri, dan failover memindahkan request dari akun langganan ke API key murah lalu ke model gratis atau keyless. LiteLLM bisa melakukan routing yang sama, tetapi biasanya dipasang sebagai infrastruktur bersama untuk tim, bukan sebagai komponen desktop.</p>
+
+<h2>Kapan masing-masing cocok</h2>
+<p>Pilih LiteLLM kalau:</p>
+<ul>
+<li>Anda menulis Python dan ingin memanggil model dari dalam aplikasi, bukan hanya lewat HTTP.</li>
+<li>Anda butuh integrasi guardrail dengan vendor seperti Aporia, Lakera atau Presidio, atau callback ke Langfuse, Datadog atau OpenTelemetry.</li>
+<li>Anda menjalankan gateway bersama untuk tim dan butuh budget lintas tim, proyek, tag dan customer, plus SSO, SCIM dan audit log.</li>
+<li>Anda deploy dengan Helm, Terraform dan Kubernetes dan ingin daftar provider yang besar dan matang serta komunitas yang mapan.</li>
+</ul>
+<p>Pilih 9RouterX kalau:</p>
+<ul>
+<li>Anda ingin gateway lokal yang jalan dalam sekitar satu menit tanpa Python, Node, PostgreSQL atau Redis.</li>
+<li>Klien utama Anda coding agent dan Anda ingin budget harian per key, failover dan kompresi token di proses yang sama.</li>
+<li>Anda ingin dashboard dan database di dalam binary, di port loopback secara default.</li>
+<li>Anda ingin katalog model gratis (245 model, 24 keyless) di router yang sama.</li>
+</ul>
+
+<h2>Batasan jujur di kedua sisi</h2>
+<p>LiteLLM lebih mapan. Dokumentasinya lebih banyak, integrasi guardrail-nya lebih banyak, skala budget-nya lebih banyak, ada mode library Python yang tidak dimiliki 9RouterX, dan ada jalur dukungan enterprise. Tidak ada bagian perbandingan ini yang mengubah itu.</p>
+
+<p>9RouterX lebih muda dan lebih kecil. Tidak ada SDK yang bisa di-import, dashboard dan dokumentasinya hasil kerja satu proyek, dan benchmark-nya sendiri jujur soal throughput: pada run 2026-12-16 ia paling cepat start (993 ms) dan paling kecil terpasang (54 MB), tetapi bertahan di 23.4 req/s pada c10 dibanding 190 req/s untuk 9Router, dan 193 dari 500 request gagal pada c50 di konfigurasi default. Konkurensi tinggi adalah batas yang diketahui sampai run baru mengatakan sebaliknya, jadi uji dulu sebelum deploy.</p>
+
+<p>Tidak ada tool yang menciptakan kapasitas. Keduanya butuh akun provider atau free tier, keduanya dibatasi kuota upstream, dan model gratis membawa kuota milik layanan upstream. Periksa syarat tiap provider.</p>
+
+<h2>Bacaan terkait</h2>
+<p>Kalau Anda merutekan coding agent ke beberapa provider, artikel ini lebih dalam: <a href="https://yanstd.dev/id/articles/claude-code-multiple-providers-failover/">Claude Code dengan beberapa provider dan failover</a>, <a href="https://yanstd.dev/id/articles/free-llm-api-list-limits/">daftar API LLM gratis dan batasnya</a>, dan <a href="https://yanstd.dev/id/articles/why-ai-writing-sounds-stiff/">kenapa tulisan AI terasa kaku</a>. Halaman head-to-head proyeknya ada di <a href="https://9routerx.yanstd.dev/vs-litellm.html">9RouterX vs LiteLLM</a>.</p>
+
+<h2>FAQ</h2>
+<h3>Apa perbedaan utama LiteLLM dan 9RouterX?</h3>
+<p>LiteLLM adalah SDK Python plus proxy, jadi bisa di-import ke kode Python. 9RouterX adalah satu binary Go yang membawa gateway, dashboard dan database SQLite. Keduanya menyediakan endpoint kompatibel OpenAI. Lihat <a href="https://docs.litellm.ai/">docs.litellm.ai</a> dan <a href="https://9routerx.yanstd.dev/">9routerx.yanstd.dev</a>.</p>
+<h3>Apakah LiteLLM butuh database?</h3>
+<p>Untuk virtual key, pelacakan belanja dan budget, ya. <a href="https://docs.litellm.ai/docs/proxy/quick_start">Quickstart</a> membutuhkan <code>database_url</code> untuk Admin UI dan virtual key, dan <a href="https://docs.litellm.ai/docs/proxy/budgets">budget</a> membaca belanja dari database. 9RouterX menanam SQLite di dalam binary.</p>
+<h3>Bisakah 9RouterX menggantikan LiteLLM Proxy?</h3>
+<p>Untuk peran gateway, sering bisa: routing, budget per key, caching, guardrail dan failover tersedia. Kalau Anda butuh SDK Python, <a href="https://docs.litellm.ai/docs/proxy/guardrails/quick_start">integrasi guardrail</a> LiteLLM atau <a href="https://docs.litellm.ai/docs/proxy/budgets">skala budget</a> tim dan proyek, tetap pakai LiteLLM.</p>
+<h3>Apakah 9RouterX gratis?</h3>
+<p>Ya. 9RouterX berlisensi MIT dan Anda hanya membayar provider yang dihubungkan. LiteLLM juga open source, dengan tier Enterprise komersial untuk SSO, SCIM, audit log dan dukungan, seperti dijelaskan di <a href="https://docs.litellm.ai/">halaman dokumentasinya</a>.</p>
+<h3>Apakah 9RouterX mendukung Claude Code?</h3>
+<p>Ya. Arahkan <code>ANTHROPIC_BASE_URL</code> ke <code>http://127.0.0.1:20128</code> dengan key <code>sk-</code> lokal, dan ia melayani Anthropic Messages langsung. Proxy LiteLLM juga menerima klien Anthropic SDK, menurut <a href="https://docs.litellm.ai/docs/proxy/quick_start">quickstart-nya</a>.</p>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://docs.litellm.ai/">Halaman utama dokumentasi LiteLLM</a></li>
+<li><a href="https://docs.litellm.ai/docs/proxy/quick_start">Quickstart proxy LiteLLM</a></li>
+<li><a href="https://docs.litellm.ai/docs/proxy/budgets">Budget dan batas belanja LiteLLM</a></li>
+<li><a href="https://docs.litellm.ai/docs/proxy/guardrails/quick_start">Quick start guardrail LiteLLM</a></li>
+<li><a href="https://docs.litellm.ai/docs/proxy/logging">Logging dan callback LiteLLM</a></li>
+<li><a href="https://docs.litellm.ai/docs/proxy/load_balancing">Load balancing dan strategi routing LiteLLM</a></li>
+<li><a href="https://github.com/BerriAI/litellm">Repositori BerriAI/litellm</a></li>
+<li><a href="https://github.com/yanstd888/9routerx">Repositori dan README 9RouterX</a></li>
+<li><a href="https://9routerx.yanstd.dev/">Dokumentasi 9RouterX</a></li>
+<li><a href="https://9routerx.yanstd.dev/vs-litellm.html">Halaman perbandingan 9RouterX vs LiteLLM</a></li>
+</ul>

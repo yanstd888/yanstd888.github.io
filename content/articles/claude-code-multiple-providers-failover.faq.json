@@ -1,0 +1,32 @@
+[
+  {
+    "q_en": "Can Claude Code use several model providers through 9RouterX?",
+    "a_en": "Yes. Point Claude Code at the gateway with ANTHROPIC_BASE_URL and a local sk- key, then pick a model or a combo. The gateway translates the Anthropic Messages request for the chosen provider and fails over to the next candidate when one is rate-limited.",
+    "q_id": "Bisakah Claude Code memakai beberapa provider model lewat 9RouterX?",
+    "a_id": "Bisa. Arahkan Claude Code ke gateway lewat ANTHROPIC_BASE_URL dan key lokal sk-, lalu pilih model atau combo. Gateway menerjemahkan request Anthropic Messages untuk provider yang dipilih dan pindah ke kandidat berikutnya saat satu provider kena rate limit."
+  },
+  {
+    "q_en": "What happens when a provider returns 429?",
+    "a_en": "9RouterX marks that connection unavailable for its rate-limit window and sends the request to the next candidate in the combo. A provider that keeps failing is short-circuited by a four-state circuit breaker (CLOSED, DEGRADED, OPEN, HALF_OPEN) with exponential backoff.",
+    "q_id": "Apa yang terjadi kalau provider membalas 429?",
+    "a_id": "9RouterX menandai koneksi itu tidak tersedia selama jendela rate limit-nya dan mengirim request ke kandidat berikutnya di combo. Provider yang terus gagal diputus sementara oleh circuit breaker empat status (CLOSED, DEGRADED, OPEN, HALF_OPEN) dengan backoff eksponensial."
+  },
+  {
+    "q_en": "Does failover add capacity?",
+    "a_en": "No. If every candidate in a combo is rate-limited, the request fails or waits for the earliest reset. Reset windows belong to the providers, not to the gateway.",
+    "q_id": "Apakah failover menambah kapasitas?",
+    "a_id": "Tidak. Kalau semua kandidat di combo sedang kena rate limit, request gagal atau menunggu reset paling awal. Jendela reset milik provider, bukan milik gateway."
+  },
+  {
+    "q_en": "How much does the Token Saver actually save?",
+    "a_en": "RTK compression is documented at 20 to 40 percent fewer input tokens, with up to 40 percent cited for tool-heavy workloads. Savings depend on your traffic, so read the Compression Analytics page for your own runs instead of assuming the upper figure.",
+    "q_id": "Berapa banyak token yang benar-benar dihemat Token Saver?",
+    "a_id": "Kompresi RTK terdokumentasi menghemat 20 sampai 40 persen input token, dengan angka hingga 40 persen untuk beban kerja yang banyak tool. Penghematan tergantung trafik Anda, jadi lihat halaman Compression Analytics untuk run Anda sendiri, jangan anggap angka tertinggi selalu berlaku."
+  },
+  {
+    "q_en": "Do I need to change my project code to use the gateway?",
+    "a_en": "No. For Claude Code you set ANTHROPIC_BASE_URL and ANTHROPIC_API_KEY and run the client as usual. Create a gateway key first: with zero keys configured, every API request returns 401.",
+    "q_id": "Apakah kode proyek saya harus diubah untuk memakai gateway?",
+    "a_id": "Tidak. Untuk Claude Code, cukup set ANTHROPIC_BASE_URL dan ANTHROPIC_API_KEY lalu jalankan client seperti biasa. Buat key gateway dulu: kalau belum ada key, setiap request API mengembalikan 401."
+  }
+]

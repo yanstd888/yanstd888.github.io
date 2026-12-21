@@ -1,0 +1,32 @@
+[
+  {
+    "q_en": "Are free LLM APIs really free?",
+    "a_en": "Yes, but the shape varies. In the 21 December 2026 snapshot of the catalog, 56 of the 91 LLM APIs are permanent free tiers, 31 are trial credits and 4 are credit programs. A permanent tier renews; a trial does not.",
+    "q_id": "Apakah API LLM gratis benar-benar gratis?",
+    "a_id": "Ya, tapi bentuknya berbeda-beda. Pada snapshot katalog 21 Desember 2026, 56 dari 91 API LLM adalah tier gratis permanen, 31 kredit uji coba, dan 4 program kredit. Tier permanen diperbarui, uji coba tidak."
+  },
+  {
+    "q_en": "Do I need a credit card for a free LLM API?",
+    "a_en": "Sometimes. 30 of the 91 LLM APIs are marked no card, 3 are marked card required (Aion Labs and AxForge among them) and 58 do not state it. Unknown means not stated, not no, so check the signup page.",
+    "q_id": "Apakah perlu kartu kredit untuk API LLM gratis?",
+    "a_id": "Tergantung. 30 dari 91 API LLM ditandai tanpa kartu, 3 ditandai wajib kartu (Aion Labs dan AxForge termasuk di antaranya), dan 58 tidak menyebutkannya. Tidak diketahui berarti tidak disebutkan, bukan tidak perlu, jadi cek halaman pendaftarannya."
+  },
+  {
+    "q_en": "How much can I actually use for free?",
+    "a_en": "It ranges from 10 free-model calls/day (NovAI) to 12,000 requests/day per model (SambaNova Cloud) or 1,000 requests or 2M effective tokens per UTC day (Kado). Pick by the limit that matches your traffic shape.",
+    "q_id": "Berapa banyak yang benar-benar bisa dipakai gratis?",
+    "a_id": "Rentangnya dari 10 panggilan model gratis/hari (NovAI) sampai 12,000 permintaan/hari per model (SambaNova Cloud) atau 1,000 permintaan atau 2M token efektif per hari UTC (Kado). Pilih berdasarkan batas yang cocok dengan pola trafik Anda."
+  },
+  {
+    "q_en": "Why do the limits change?",
+    "a_en": "Providers adjust them as capacity and business models change. The catalog re-checks every entry daily with a bot and re-reads terms at least every 60 days, and each entry keeps its evidence link and last_verified date. The no-longer-free list has 11 services.",
+    "q_id": "Mengapa batasnya berubah?",
+    "a_id": "Penyedia menyesuaikannya seiring kapasitas dan model bisnis. Katalog memeriksa ulang setiap entri tiap hari dengan bot dan membaca ulang syarat minimal setiap 60 hari, dan tiap entri menyimpan tautan bukti serta tanggal last_verified. Daftar tidak lagi gratis berisi 11 layanan."
+  },
+  {
+    "q_en": "Is my data used for training?",
+    "a_en": "It depends on the provider. 39 of the 91 LLM APIs are flagged as a terms caution in the catalog, and some say plainly that prompts may be used to improve the service or build training datasets. Read the data_use note and the provider's privacy policy before sending anything sensitive.",
+    "q_id": "Apakah data saya dipakai untuk pelatihan?",
+    "a_id": "Tergantung penyedia. 39 dari 91 API LLM ditandai sebagai peringatan syarat di katalog, dan sebagian menyatakan terang-terangan bahwa prompt bisa dipakai memperbaiki layanan atau membangun dataset pelatihan. Baca catatan data_use dan kebijakan privasi penyedia sebelum mengirim apa pun yang sensitif."
+  }
+]

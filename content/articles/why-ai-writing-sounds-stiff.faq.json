@@ -1,0 +1,32 @@
+[
+  {
+    "q_en": "Is humanizer-lint an AI detector?",
+    "a_en": "No. It is a style checker. A pass or fail does not prove who wrote the text, and it is not meant to bypass AI detectors.",
+    "q_id": "Apakah humanizer-lint detektor AI?",
+    "a_id": "Bukan. Ini pemeriksa gaya. Hasil lolos atau gagal tidak membuktikan siapa penulisnya, dan alat ini bukan untuk mengakali detektor AI."
+  },
+  {
+    "q_en": "Does it send my text to a server?",
+    "a_en": "No. Production code makes no network calls and has zero runtime dependencies. Installers and Git still need a network to download the package or the repository.",
+    "q_id": "Apakah teks saya dikirim ke server?",
+    "a_id": "Tidak. Kode produksi tidak melakukan panggilan jaringan dan tidak punya dependency runtime. Installer dan Git tetap butuh jaringan untuk mengunduh paket atau repositori."
+  },
+  {
+    "q_en": "Which languages are supported?",
+    "a_en": "Eight lexical packs: en, id, es, ms, fr, de, pt and zh, with 312 rules in total. Other ISO 639-1 languages get experimental rhythm diagnostics through Intl.Segmenter with uncalibrated thresholds.",
+    "q_id": "Bahasa apa saja yang didukung?",
+    "a_id": "Delapan paket leksikal: en, id, es, ms, fr, de, pt, dan zh, total 312 aturan. Bahasa ISO 639-1 lain mendapat diagnostik ritme eksperimental lewat Intl.Segmenter dengan ambang yang belum terkalibrasi."
+  },
+  {
+    "q_en": "Why did a short document return SKIP?",
+    "a_en": "Statistical rhythm gates require at least eight prose sentences, regardless of word count. Lexical and domain checks still run, and they can still produce a FAIL.",
+    "q_id": "Kenapa dokumen pendek mengembalikan SKIP?",
+    "a_id": "Gerbang ritme statistik butuh minimal delapan kalimat prosa, berapa pun jumlah katanya. Pemeriksaan leksikal dan domain tetap jalan, dan tetap bisa menghasilkan FAIL."
+  },
+  {
+    "q_en": "Does it rewrite my prose?",
+    "a_en": "No. It reports findings and fix hints only. The revision stays with you or your agent.",
+    "q_id": "Apakah alat ini menulis ulang prosa saya?",
+    "a_id": "Tidak. Ia hanya melaporkan temuan dan saran perbaikan. Revisinya tetap dikerjakan kamu atau agenmu."
+  }
+]
