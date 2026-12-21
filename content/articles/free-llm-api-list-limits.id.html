@@ -1,0 +1,95 @@
+<p class="lead">API LLM gratis pada 2027 punya tiga bentuk: tier gratis permanen yang diperbarui, kredit uji sekali pakai, dan gateway tanpa kunci yang tidak perlu daftar. Per 21 Desember 2026, katalog Awesome Free AI mencantumkan 91 API LLM, dan 56 di antaranya tier gratis permanen. Buka halaman resmi penyedia sebelum membangun di atasnya.</p>
+
+<h2>Tiga hal berbeda yang disebut "gratis"</h2>
+<p>Setiap entri API LLM di katalog punya kolom free_type. Pada snapshot 21 Desember 2026, 91 entri terbagi menjadi 56 permanen, 31 uji coba, dan 4 kredit. Label itu lebih penting daripada kata gratis di beranda penyedia.</p>
+
+<h3>Tier gratis permanen</h3>
+<p>Penawarannya diperbarui berkala dan tidak punya tanggal berakhir yang diumumkan. Kado contoh yang jelas: 60 req/menit burst, lalu 1,000 permintaan atau 2M token efektif per hari UTC, tanpa tier berbayar sama sekali. Gonka Broker diperbarui tiap bulan dengan minimal 1M token per bulan. SambaNova Cloud memberi 20 RPM, 20 RPD, dan 200,000 token per hari per model di Free Tier. Entri seperti inilah yang bisa jadi kebiasaan.</p>
+
+<h3>Kredit uji coba</h3>
+<p>Uang atau token sekali pakai, lalu habis. AI21 Studio memberi $10 kredit yang berlaku 7 hari. 100milionseek memberi 100M token sekali, tanpa isi ulang. Regolo.ai berjalan 30 hari dengan 1M token/hari. Cukup untuk seminggu evaluasi, tidak cukup sebagai dependensi. Kredit uji bisa tetap besar: 100M token lebih banyak dari yang akan dihabiskan proyek sampingan biasa.</p>
+
+<h3>Model gratis di dalam katalog berbayar, atau endpoint tanpa kunci</h3>
+<p>OpenRouter menandai varian gratis dengan sufiks :free: 20 permintaan/menit, 50/hari jika kredit yang dibeli di bawah 10, 1,000/hari pada 10+. SiliconFlow menyisakan beberapa model gratis di dalam katalog yang sebagian besar berbayar. Tiga entri tanpa kunci di JSON: BlockRun (10 permintaan/menit dan 100/jam per IP), GrexLabs (100 permintaan/hari tanpa kunci), dan OVHcloud AI Endpoints (2 permintaan/menit per IP per model secara anonim). Tanpa kunci bukan berarti tanpa batas.</p>
+
+<h2>Jebakan yang perlu diperhatikan</h2>
+<ul>
+<li><strong>Batas laju lebih dulu terasa daripada kuota.</strong> SambaNova Cloud memberi 20 RPM per model, NovAI 5 permintaan/menit, Merkium 30 permintaan/menit per kunci API, OVHcloud 2 permintaan/menit secara anonim. Kuota token harian yang besar tidak menolong saat Anda butuh 50 permintaan dalam satu menit.</li>
+<li><strong>Kartu, telepon, dan identitas.</strong> Dari 91 API LLM, 30 ditandai tanpa kartu, 3 ditandai wajib kartu, dan 58 tidak menyebutkannya. Aion Labs meminta kartu pembayaran yang diverifikasi lewat Stripe (tidak pernah ditagih), AxForge meminta kartu ditambahkan untuk membuka token gratis. Munito butuh nomor telepon terverifikasi. ModelScope butuh binding Alibaba Cloud dan verifikasi nama asli. OrcaRouter butuh akun GitHub dengan riwayat, Vaaya akun berusia minimal 90 hari. Tidak diketahui bukan berarti tidak perlu.</li>
+<li><strong>Data Anda.</strong> 39 dari 91 ditandai tos caution. 100milionseek menyatakan prompt dan respons dapat dipakai membangun dataset pelatihan AI dan dibagikan ke pihak ketiga setelah identitas dihapus, disimpan hingga 90 hari. Google AI Studio mencatat prompt tier gratis dapat dipakai memperbaiki produk Google. Gratis sering berarti bayar dengan prompt.</li>
+<li><strong>Model lebih kecil dan batas keras.</strong> Kumpulan gratis cenderung kecil: tier gratis MegaNova mencakup model di bawah 100B, Bytez mencakup model terbuka hingga 7B, Synap402 membatasi output 4,096, Plugsky 2,000 output per permintaan, KiosAPI sekitar 2048 token output. 8 dari 91 tidak menerbitkan angka apa pun.</li>
+<li><strong>Penawaran bisa berakhir.</strong> Katalog menyimpan daftar tidak lagi gratis berisi 11 layanan, termasuk GitHub Models dan tier gratis Hyperbolic. Chutes AI menghentikan kuota gratis 200 permintaan/hari. Siapkan penyedia kedua.</li>
+</ul>
+
+<h2>15 API LLM gratis dengan batas yang diterbitkan</h2>
+<p>Setiap baris adalah API LLM berstatus active dan permanen pada snapshot 21 Desember 2026 (cek bot pukul 07:16 UTC). Kolom batas dan Sumber diambil langsung dari entri. Kolom Kartu dibutuhkan membaca requires.credit_card, dan "Tidak diketahui" berarti penyedia tidak menyebutkannya, bukan berarti tidak perlu kartu. Angka disalin, tidak dibulatkan.</p>
+<table>
+<thead>
+<tr><th>Penyedia</th><th>Batas gratis</th><th>Kartu dibutuhkan</th><th>Sumber</th></tr>
+</thead>
+<tbody>
+<tr><td>Kado</td><td>60 req/menit burst; 1,000 permintaan atau 2M token efektif per hari UTC</td><td>Tidak</td><td><a href="https://kado.so">https://kado.so</a></td></tr>
+<tr><td>SambaNova Cloud</td><td>20 RPM, 20 RPD, 200,000 token/hari per model (Free Tier)</td><td>Tidak</td><td><a href="https://cloud.sambanova.ai">https://cloud.sambanova.ai</a></td></tr>
+<tr><td>OpenRouter (:free models)</td><td>20 permintaan/menit; 50/hari jika kredit yang dibeli di bawah 10, 1,000/hari pada 10+</td><td>Tidak diketahui</td><td><a href="https://openrouter.ai">https://openrouter.ai</a></td></tr>
+<tr><td>Groq</td><td>Batas RPM/RPD/TPM/TPD per model; lihat tabel Free Plan Limits</td><td>Tidak diketahui</td><td><a href="https://groq.com">https://groq.com</a></td></tr>
+<tr><td>AnyAPI</td><td>Gratis: 100K AnyTokens/hari; semua model gratis</td><td>Tidak</td><td><a href="https://anyapi.ai">https://anyapi.ai</a></td></tr>
+<tr><td>BlockRun</td><td>10 permintaan/menit dan 100/jam per IP pada model chat gratis</td><td>Tidak</td><td><a href="https://blockrun.ai/">https://blockrun.ai/</a></td></tr>
+<tr><td>Merkium</td><td>30 permintaan/menit per kunci API; Charon dan Neptune gratis</td><td>Tidak</td><td><a href="https://www.merkium.nl/">https://www.merkium.nl/</a></td></tr>
+<tr><td>NovAI</td><td>10 panggilan model gratis/hari; 5 permintaan/menit; tanpa kartu, deposit, atau telepon</td><td>Tidak</td><td><a href="https://aiapi-pro.com/">https://aiapi-pro.com/</a></td></tr>
+<tr><td>OVHcloud AI Endpoints</td><td>2 permintaan/menit per IP per model secara anonim; 400/menit per proyek dengan kunci</td><td>Tidak diketahui</td><td><a href="https://www.ovhcloud.com/en/public-cloud/ai-endpoints/">https://www.ovhcloud.com/en/public-cloud/ai-endpoints/</a></td></tr>
+<tr><td>Gonka Broker</td><td>Minimal 1M token/bulan, diperbarui setiap bulan</td><td>Tidak</td><td><a href="https://gonkabroker.com">https://gonkabroker.com</a></td></tr>
+<tr><td>Cloudflare Workers AI</td><td>10,000 Neuron/hari</td><td>Tidak diketahui</td><td><a href="https://developers.cloudflare.com/workers-ai/">https://developers.cloudflare.com/workers-ai/</a></td></tr>
+<tr><td>Aion Labs</td><td>15 RPM, 20K token/menit, 20K token/hari</td><td>Ya</td><td><a href="https://www.aionlabs.ai">https://www.aionlabs.ai</a></td></tr>
+<tr><td>Routeway</td><td>20 permintaan/menit dan 200 permintaan/hari pada model ':free'</td><td>Tidak diketahui</td><td><a href="https://routeway.ai/">https://routeway.ai/</a></td></tr>
+<tr><td>Synap402</td><td>100k token dan 50 req/hari; 10 req/menit/kunci; jaringan 300k token/150 req/hari; output maks 4,096</td><td>Tidak diketahui</td><td><a href="https://synap402.com">https://synap402.com</a></td></tr>
+<tr><td>IBM watsonx.ai</td><td>300k token/bulan; 20 CUH/bulan; 100 halaman dokumen/bulan; 2 permintaan/detik</td><td>Tidak diketahui</td><td><a href="https://www.ibm.com/products/watsonx-ai">https://www.ibm.com/products/watsonx-ai</a></td></tr>
+</tbody>
+</table>
+
+<h2>Bagaimana daftar ini diperiksa</h2>
+<p>Setiap angka disalin dari halaman harga atau batas milik penyedia dan disimpan sebagai bukti bersama kutipan singkat dan tanggal pembacaannya. Kalau penyedia tidak menerbitkan angka, entri mengatakannya, bukan menebak.</p>
+<p>Bot membuka setiap layanan dan setiap endpoint tanpa kunci tiap hari. Tiga kegagalan berturut-turut membuat entri ditandai down dan membuka issue untuk maintainer. Untuk penyedia yang ramai, bot juga mengambil sidik halaman harga dan menandai perubahan. Manusia membaca ulang syarat gratis minimal setiap 60 hari, dan entri aktif yang lebih tua dari itu tampil sebagai belum terverifikasi. 249 dari 258 layanan sudah diverifikasi manusia, dan tiap entri punya tanggal last_verified sendiri.</p>
+<p>Datanya domain publik (CC0) dan kodenya MIT. Seluruh snapshot tersedia sebagai <a href="https://awesome-free-ai.yanstd.dev/free-ai.json">JSON</a> dan versi ringkas untuk agen sebagai <a href="https://awesome-free-ai.yanstd.dev/llms.txt">llms.txt</a>, lengkap dengan feed Atom perubahan. Baca JSON-nya, bukan artikel ini: artikel adalah snapshot, JSON bergerak setiap hari.</p>
+
+<h2>Checklist sebelum memilih satu</h2>
+<ol>
+<li><strong>Bentuk batasnya.</strong> Batasnya permintaan per menit, per hari, atau token per hari? Pilih yang cocok dengan trafik Anda, dan cek konkurensi: Plugsky hanya mengizinkan 1 permintaan bersamaan.</li>
+<li><strong>Kartu dan identitas.</strong> Baca requires.credit_card dan syarat lain sebelum mendaftar, bukan sesudah.</li>
+<li><strong>Penggunaan data.</strong> Baca catatan data_use dan syaratnya. Kalau prompt bisa dipakai melatih model, jangan kirim teks pelanggan.</li>
+<li><strong>Kualitas model.</strong> Model mana yang gratis, sebesar apa konteksnya, berapa batas outputnya. Model 7B gratis bukan model frontier gratis.</li>
+<li><strong>Wilayah dan latensi.</strong> Opsi yang di-host di UE seperti OVHcloud dan Infomaniak, penyedia lokal seperti KiosAPI di Indonesia (reset harian 07:00 WIB), dan batas per IP bukan per kunci semuanya mengubah pengalaman.</li>
+<li><strong>Kompatibilitas.</strong> 55 dari 91 kompatibel dengan OpenAI, jadi base_url bisa diganti tanpa menulis ulang kode. Kalau berencana menumpuk beberapa penyedia di satu endpoint, lihat <a href="https://yanstd.dev/id/articles/litellm-alternative-go-gateway/">opsi gateway open-source</a>.</li>
+<li><strong>Stabilitas.</strong> Permanen atau uji coba? Kapan last_verified-nya? Ada cadangan saat layanan mati? Failover antar penyedia dibahas di <a href="https://yanstd.dev/id/articles/claude-code-multiple-providers-failover/">panduan menjalankan beberapa penyedia</a>.</li>
+</ol>
+
+<h2>Keterbatasan</h2>
+<ul>
+<li>Katalog adalah snapshot. Batas berubah, kadang dalam hitungan hari, dan halaman penyedia adalah kata akhir.</li>
+<li>Kolom yang tidak diketahui memang tidak diketahui: 58 entri tidak menyebut perlu kartu atau tidak, dan 8 tidak menerbitkan batas apa pun.</li>
+<li>Bisa diakses bukan berarti akurat. Bot memastikan endpoint menjawab dan halaman harga tidak berubah, tapi tidak bisa membaca setiap pasal syarat.</li>
+<li>Tier gratis bukan SLA produksi. Tidak ada jaminan uptime, model berganti, dan kuota direset menurut jam penyedia.</li>
+<li>Kualitas model bergerak lebih cepat dari daftar mana pun. Uji dengan prompt Anda sendiri, dan ingat model yang lebih besar tidak otomatis memperbaiki tulisan yang kaku, seperti dijelaskan di <a href="https://yanstd.dev/id/articles/why-ai-writing-sounds-stiff/">artikel tentang mengapa tulisan AI terasa kaku</a>.</li>
+<li>Syarat tiap penyedia berbeda soal penggunaan komersial, penyimpanan, dan pelatihan. Periksa sebelum mengirim data sungguhan.</li>
+</ul>
+
+<h2>FAQ</h2>
+<h3>Apakah API LLM gratis benar-benar gratis?</h3>
+<p>Ya, tapi bentuknya berbeda-beda. Pada snapshot katalog 21 Desember 2026, 56 dari 91 API LLM adalah tier gratis permanen, 31 kredit uji coba, dan 4 program kredit. Tier permanen diperbarui, uji coba tidak.</p>
+<h3>Apakah perlu kartu kredit untuk API LLM gratis?</h3>
+<p>Tergantung. 30 dari 91 API LLM ditandai tanpa kartu, 3 ditandai wajib kartu (Aion Labs dan AxForge termasuk di antaranya), dan 58 tidak menyebutkannya. Tidak diketahui berarti tidak disebutkan, bukan tidak perlu, jadi cek halaman pendaftarannya.</p>
+<h3>Berapa banyak yang benar-benar bisa dipakai gratis?</h3>
+<p>Rentangnya dari 10 panggilan model gratis/hari (NovAI) sampai 1,000 permintaan atau 2M token efektif per hari UTC (Kado). Pilih berdasarkan batas yang cocok dengan pola trafik Anda.</p>
+<h3>Mengapa batasnya berubah?</h3>
+<p>Penyedia menyesuaikannya seiring kapasitas dan model bisnis. Katalog memeriksa ulang setiap entri tiap hari dengan bot dan membaca ulang syarat minimal setiap 60 hari, dan tiap entri menyimpan tautan bukti serta tanggal last_verified. Daftar tidak lagi gratis berisi 11 layanan.</p>
+<h3>Apakah data saya dipakai untuk pelatihan?</h3>
+<p>Tergantung penyedia. 39 dari 91 API LLM ditandai sebagai peringatan syarat di katalog, dan sebagian menyatakan terang-terangan bahwa prompt bisa dipakai memperbaiki layanan atau membangun dataset pelatihan. Baca catatan data_use dan kebijakan privasi penyedia sebelum mengirim apa pun yang sensitif.</p>
+
+<h2>Sumber</h2>
+<ul>
+<li><a href="https://awesome-free-ai.yanstd.dev/">Katalog Awesome Free AI</a></li>
+<li><a href="https://awesome-free-ai.yanstd.dev/methodology/">Cara kami memeriksa setiap entri</a></li>
+<li><a href="https://awesome-free-ai.yanstd.dev/free-ai.json">free-ai.json (data katalog)</a></li>
+<li><a href="https://awesome-free-ai.yanstd.dev/llms.txt">llms.txt</a></li>
+<li><a href="https://github.com/yanstd888/awesome-free-ai">github.com/yanstd888/awesome-free-ai</a> (kode MIT, data CC0-1.0)</li>
+<li><a href="https://github.com/yanstd888/awesome-free-ai/blob/main/CURATION.md">CURATION.md</a></li>
+</ul>

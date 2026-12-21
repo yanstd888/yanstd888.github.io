@@ -1,0 +1,108 @@
+<p class="lead">Claude Code can talk to many model providers at once through 9RouterX, a self-hosted Go gateway on port 20128. Point ANTHROPIC_BASE_URL at it, add a local sk- key, pick a model or combo, and a rate-limited provider is skipped for the next one automatically.</p>
+
+<h2>The problem: one provider is a single point of failure</h2>
+
+<p>A long Claude Code session sends hundreds of requests. Any one of them can fail for reasons unrelated to your code: a subscription reaches its rolling limit, an API key runs out of credit, a provider has a bad hour, or a free tier resets on a schedule you did not track. The agent stops mid-task and you lose the turn.</p>
+
+<p>The manual workaround is to keep several keys and several providers and switch by hand. That works until you forget which account is exhausted, or paste a key into the wrong terminal and spend an evening chasing a <code>429</code> that was really a quota error.</p>
+
+<p>A local gateway removes the manual step. The client talks to one endpoint, and routing, retrying and accounting happen behind it.</p>
+
+<h2>How a local gateway works</h2>
+
+<p>9RouterX is a self-hosted LLM gateway written in Go. One process serves OpenAI-compatible Chat Completions, Anthropic Messages, the Responses API, embeddings, model catalogs and Ollama-compatible chat on port <code>20128</code>, plus an MCP server and opt-in A2A routes. The Svelte dashboard and the SQLite database are embedded in the same binary.</p>
+
+<p>Claude Code speaks the Anthropic Messages protocol, so you do not convert anything yourself. The gateway accepts the request in that shape and translates it for whichever upstream serves it. The same endpoint accepts OpenAI-shaped clients such as Codex, Cursor and Cline, so one gateway can serve several tools at once.</p>
+
+<p>By default it listens on loopback, <code>127.0.0.1:20128</code>. Nothing is reachable from the network until you set <code>HOST=0.0.0.0</code> or <code>HOST=*</code> explicitly, and you should only do that behind strong dashboard authentication and trusted network controls. Client requests are authenticated against local <code>sk-...</code> keys stored in SQLite. Provider credentials and browser sessions are sealed at rest only when <code>ROUTER_MASTER_KEY</code> is set; without it the dashboard shows "Credential encryption: OFF" and they stay in plaintext.</p>
+
+<p>The project is an independent Go port. It continues <a href="https://github.com/decolua/9router">decolua/9router</a>, the original Next.js gateway, via the Go + Svelte work of <a href="https://github.com/luqman-v1/9router-go">luqman-v1/9router-go</a>, stays compatible with 9Router's SQLite data directory, and is MIT licensed. It is not affiliated with 9Router, OpenRouter, LiteLLM or OmniRoute.</p>
+
+<h2>Setting up Claude Code with 9RouterX</h2>
+
+<ol>
+<li><strong>Install the binary.</strong> npm ships the native binary for your platform:
+<pre><code>npm install -g 9routerx</code></pre>
+Linux and macOS can use the install script (<code>curl -fsSL https://raw.githubusercontent.com/yanstd888/9routerx/main/install.sh | bash</code>), Windows PowerShell uses <code>install.ps1</code>. Release binaries cover 5 build targets (Linux and macOS on amd64/arm64, Windows amd64) on <a href="https://github.com/yanstd888/9routerx/releases">GitHub Releases</a>.</li>
+<li><strong>Start it</strong> with <code>9routerx</code> and open <code>http://127.0.0.1:20128</code>. The first local login uses <code>123456</code> unless you set <code>INITIAL_PASSWORD</code>; change it in Settings → Profile. A remote login with the default password is refused.</li>
+<li><strong>Create a client key:</strong> Settings → API Keys → Create Key. With zero keys configured, every API request returns <code>401</code>.</li>
+<li><strong>Connect at least one provider</strong> in Dashboard → Providers: an API key, an OAuth sign-in, a cookie lane, or a custom OpenAI/Anthropic-compatible endpoint such as vLLM, Ollama, LM Studio or a private gateway.</li>
+<li><strong>Pick a model or build a combo.</strong> A model ID looks like <code>oc/big-pickle</code>; a combo is a chain you name yourself.</li>
+<li><strong>Point Claude Code at the gateway.</strong> The <a href="https://9routerx.yanstd.dev/client-setup.html">client setup page</a> documents:
+<pre><code>export ANTHROPIC_BASE_URL="http://localhost:20128/v1"
+export ANTHROPIC_API_KEY="sk-YOUR-KEY"</code></pre>
+The README's connect block uses <code>127.0.0.1</code> without the <code>/v1</code> suffix:
+<pre><code>export ANTHROPIC_BASE_URL="http://127.0.0.1:20128"
+export ANTHROPIC_API_KEY="sk-YOUR-KEY"</code></pre>
+If one form fails to connect, try the other. Some Node and Go clients resolve <code>localhost</code> to IPv6 <code>::1</code> first and fail; <code>127.0.0.1</code> avoids that. On Windows use <code>$env:NAME="value"</code> or <code>setx</code> instead of <code>export</code>.</li>
+<li><strong>Run <code>claude</code> as usual.</strong> If a round trip fails, the gateway log on port 20128 names the upstream status.</li>
+</ol>
+
+<h2>Failover, combos and the circuit breaker</h2>
+
+<p>A combo is an ordered chain of models. The usual order is Subscription → Cheap → Free: OAuth accounts or web sessions you already pay for, then low-cost API keys such as DeepSeek or Groq, then the free catalog when the first two tiers are spent. The free catalog holds 245 free models across 37 providers, 24 of them keyless; quotas belong to the upstream and change, which is what the <a href="https://yanstd.dev/articles/free-llm-api-list-limits/">free LLM API list and limits</a> article covers in practice.</p>
+
+<p>Combos offer 16 strategy options, from plain fallback and round-robin to sticky TTL, capacity, fusion, quota-weighted and reset-aware routing. The strategy decides who serves a request; failover decides what happens when that choice cannot answer.</p>
+
+<p>When a candidate answers with a rate limit, quota exhaustion or a provider-side error, the request moves to the next candidate. A <code>429</code> marks that connection unavailable for its rate-limit window. A per-upstream circuit breaker moves through CLOSED, DEGRADED, OPEN and HALF_OPEN with exponential backoff, so traffic stops piling onto a broken provider until probes succeed. A client error such as <code>400</code> does not trip it, because the upstream was not at fault.</p>
+
+<p>Failover does not create capacity. If every candidate is limited, the request fails or waits for the earliest reset, and reset windows belong to the providers.</p>
+
+<h2>Budgets per key</h2>
+
+<p>Every local <code>sk-...</code> key can carry a daily USD ceiling checked at request start, a request rate limit, a CIDR allowlist, a per-key system prompt and scoped endpoint permissions. Plan templates apply the same limits to many keys, which fits CI pipelines, agents and team members, and a combo can carry its own budget with a daily, weekly, monthly or total period. This stops an agent from spending a month of credit in an afternoon, though it is not a hard reservation: in-flight requests can overshoot the limit.</p>
+
+<h2>Token saver and its real caveat</h2>
+
+<p>Most tokens in an agent session are not your prompt. They are tool output the model re-reads every turn: <code>git diff</code>, test logs, <code>docker logs</code>, grep results. RTK compression runs by default (<code>RTK_ENABLED=true</code>) and rewrites oversized <code>tool_result</code> content before the model sees it, with 50+ per-tool filters.</p>
+
+<ul>
+<li><strong>Guards:</strong> a failed command's output is never compressed, protected tools are skipped, and JSON documents are left intact.</li>
+<li><strong>Savings:</strong> the README cites up to 40% on tool-heavy workloads, and the Token Saver guide cites 20 to 40% fewer input tokens from RTK. Both numbers depend on the traffic. A chat-heavy session with little tool output saves far less, so read the Compression Analytics page for your own runs, per provider, instead of assuming the upper figure.</li>
+<li><strong>Reversible compaction:</strong> oversized payloads are parked behind a <code>[9rx-ref:&lt;id&gt;]</code> marker the model can recall with <code>get_original_context</code> inside a 6-hour default recall window.</li>
+<li><strong>Output styles:</strong> Caveman, Ponytail and ADHD change how the model writes rather than what it reads. If your complaint is stiff prose, that is a separate topic: see <a href="https://yanstd.dev/articles/why-ai-writing-sounds-stiff/">why AI writing sounds stiff</a>.</li>
+</ul>
+
+<h2>Limits and when not to use a gateway</h2>
+
+<p>A gateway is infrastructure, and it is the wrong tool for some jobs:</p>
+
+<ul>
+<li><strong>One provider, one key, short scripts:</strong> a direct API call is simpler, with less to run and less to misconfigure.</li>
+<li><strong>You want a managed endpoint with no install or server:</strong> use a hosted router.</li>
+<li><strong>You need an LLM SDK inside Python application code:</strong> LiteLLM's library mode fits better, as the <a href="https://yanstd.dev/articles/litellm-alternative-go-gateway/">LiteLLM alternative</a> article explains.</li>
+<li><strong>Sustained high concurrency on the default configuration:</strong> the published benchmark measured 23.4 req/s at c10, and 193 of 500 requests failed at c50 in default configuration. Startup was fast (993 ms) and the install small (54 MB), but treat high concurrency as a known limit until a newer run says otherwise.</li>
+<li><strong>Every candidate rate-limited at once:</strong> failover cannot invent capacity.</li>
+</ul>
+
+<p>There is also an operational cost. You keep a process running, a SQLite file to back up, a master key to protect if you enable credential sealing, and a dashboard password that is no longer the default.</p>
+
+<h2>FAQ</h2>
+
+<h3>Can Claude Code use several model providers through 9RouterX?</h3>
+<p>Yes. Point Claude Code at the gateway with ANTHROPIC_BASE_URL and a local sk- key, then pick a model or a combo. The gateway translates the Anthropic Messages request for the chosen provider and fails over to the next candidate when one is rate-limited.</p>
+
+<h3>What happens when a provider returns 429?</h3>
+<p>9RouterX marks that connection unavailable for its rate-limit window and sends the request to the next candidate in the combo. A provider that keeps failing is short-circuited by a four-state circuit breaker (CLOSED, DEGRADED, OPEN, HALF_OPEN) with exponential backoff.</p>
+
+<h3>Does failover add capacity?</h3>
+<p>No. If every candidate in a combo is rate-limited, the request fails or waits for the earliest reset. Reset windows belong to the providers, not to the gateway.</p>
+
+<h3>How much does the Token Saver actually save?</h3>
+<p>RTK compression is documented at 20 to 40 percent fewer input tokens, with up to 40 percent cited for tool-heavy workloads. Savings depend on your traffic, so read the Compression Analytics page for your own runs instead of assuming the upper figure.</p>
+
+<h3>Do I need to change my project code to use the gateway?</h3>
+<p>No. For Claude Code you set ANTHROPIC_BASE_URL and ANTHROPIC_API_KEY and run the client as usual. Create a gateway key first: with zero keys configured, every API request returns 401.</p>
+
+<h2>Sources</h2>
+
+<ul>
+<li><a href="https://9routerx.yanstd.dev/">9RouterX documentation</a></li>
+<li><a href="https://9routerx.yanstd.dev/client-setup.html">Client Setup</a></li>
+<li><a href="https://9routerx.yanstd.dev/failover-rate-limits.html">Failover &amp; Rate Limits</a></li>
+<li><a href="https://9routerx.yanstd.dev/token-saver.html">Token Saver</a></li>
+<li><a href="https://9routerx.yanstd.dev/combos.html">Combos</a></li>
+<li><a href="https://github.com/yanstd888/9routerx">yanstd888/9routerx</a></li>
+<li><a href="https://github.com/decolua/9router">decolua/9router</a></li>
+<li><a href="https://github.com/luqman-v1/9router-go">luqman-v1/9router-go</a></li>
+</ul>

@@ -1,0 +1,32 @@
+[
+  {
+    "q_en": "What is the main difference between LiteLLM and 9RouterX?",
+    "a_en": "LiteLLM is a Python SDK plus a proxy, so you can import it into Python code. 9RouterX is a single Go binary that bundles the gateway, dashboard and SQLite database. Both expose OpenAI-compatible endpoints. See https://docs.litellm.ai/ and https://9routerx.yanstd.dev/.",
+    "q_id": "Apa perbedaan utama LiteLLM dan 9RouterX?",
+    "a_id": "LiteLLM adalah SDK Python plus proxy, jadi bisa di-import ke kode Python. 9RouterX adalah satu binary Go yang membawa gateway, dashboard dan database SQLite. Keduanya menyediakan endpoint kompatibel OpenAI. Lihat https://docs.litellm.ai/ dan https://9routerx.yanstd.dev/."
+  },
+  {
+    "q_en": "Does LiteLLM need a database?",
+    "a_en": "For virtual keys, spend tracking and budgets, yes. The proxy quickstart (https://docs.litellm.ai/docs/proxy/quick_start) requires database_url for the Admin UI and virtual keys, and budgets (https://docs.litellm.ai/docs/proxy/budgets) read spend from the database. 9RouterX embeds SQLite in the binary.",
+    "q_id": "Apakah LiteLLM butuh database?",
+    "a_id": "Untuk virtual key, pelacakan belanja dan budget, ya. Quickstart proxy (https://docs.litellm.ai/docs/proxy/quick_start) membutuhkan database_url untuk Admin UI dan virtual key, dan budget (https://docs.litellm.ai/docs/proxy/budgets) membaca belanja dari database. 9RouterX menanam SQLite di dalam binary."
+  },
+  {
+    "q_en": "Can 9RouterX replace LiteLLM Proxy?",
+    "a_en": "For the gateway role, often yes: routing, per-key budgets, caching, guardrails and failover are present. If you need the Python SDK, LiteLLM's guardrail integrations (https://docs.litellm.ai/docs/proxy/guardrails/quick_start) or team and project budget scopes (https://docs.litellm.ai/docs/proxy/budgets), keep LiteLLM.",
+    "q_id": "Bisakah 9RouterX menggantikan LiteLLM Proxy?",
+    "a_id": "Untuk peran gateway, sering bisa: routing, budget per key, caching, guardrail dan failover tersedia. Kalau Anda butuh SDK Python, integrasi guardrail LiteLLM (https://docs.litellm.ai/docs/proxy/guardrails/quick_start) atau skala budget tim dan proyek (https://docs.litellm.ai/docs/proxy/budgets), tetap pakai LiteLLM."
+  },
+  {
+    "q_en": "Is 9RouterX free?",
+    "a_en": "Yes. 9RouterX is MIT-licensed and you pay only the providers you connect. LiteLLM is open source too, with a commercial Enterprise tier for SSO, SCIM, audit logs and support, as described at https://docs.litellm.ai/.",
+    "q_id": "Apakah 9RouterX gratis?",
+    "a_id": "Ya. 9RouterX berlisensi MIT dan Anda hanya membayar provider yang dihubungkan. LiteLLM juga open source, dengan tier Enterprise komersial untuk SSO, SCIM, audit log dan dukungan, seperti dijelaskan di https://docs.litellm.ai/."
+  },
+  {
+    "q_en": "Does 9RouterX support Claude Code?",
+    "a_en": "Yes. Point ANTHROPIC_BASE_URL at http://127.0.0.1:20128 with a local sk- key, and it serves Anthropic Messages directly. LiteLLM's proxy also accepts Anthropic SDK clients, per https://docs.litellm.ai/docs/proxy/quick_start.",
+    "q_id": "Apakah 9RouterX mendukung Claude Code?",
+    "a_id": "Ya. Arahkan ANTHROPIC_BASE_URL ke http://127.0.0.1:20128 dengan key sk- lokal, dan ia melayani Anthropic Messages langsung. Proxy LiteLLM juga menerima klien Anthropic SDK, menurut https://docs.litellm.ai/docs/proxy/quick_start."
+  }
+]

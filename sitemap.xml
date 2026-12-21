@@ -2,16 +2,86 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://yanstd.dev/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://yanstd.dev/"/>
     <xhtml:link rel="alternate" hreflang="id" href="https://yanstd.dev/id/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yanstd.dev/"/>
   </url>
   <url>
     <loc>https://yanstd.dev/id/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://yanstd.dev/"/>
     <xhtml:link rel="alternate" hreflang="id" href="https://yanstd.dev/id/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yanstd.dev/"/>
+  </url>
+  <url>
+    <loc>https://yanstd.dev/articles/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yanstd.dev/articles/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://yanstd.dev/id/articles/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yanstd.dev/articles/"/>
+  </url>
+  <url>
+    <loc>https://yanstd.dev/id/articles/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yanstd.dev/articles/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://yanstd.dev/id/articles/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yanstd.dev/articles/"/>
+  </url>
+  <url>
+    <loc>https://yanstd.dev/articles/claude-code-multiple-providers-failover/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yanstd.dev/articles/claude-code-multiple-providers-failover/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://yanstd.dev/id/articles/claude-code-multiple-providers-failover/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yanstd.dev/articles/claude-code-multiple-providers-failover/"/>
+  </url>
+  <url>
+    <loc>https://yanstd.dev/id/articles/claude-code-multiple-providers-failover/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yanstd.dev/articles/claude-code-multiple-providers-failover/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://yanstd.dev/id/articles/claude-code-multiple-providers-failover/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yanstd.dev/articles/claude-code-multiple-providers-failover/"/>
+  </url>
+  <url>
+    <loc>https://yanstd.dev/articles/free-llm-api-list-limits/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yanstd.dev/articles/free-llm-api-list-limits/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://yanstd.dev/id/articles/free-llm-api-list-limits/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yanstd.dev/articles/free-llm-api-list-limits/"/>
+  </url>
+  <url>
+    <loc>https://yanstd.dev/id/articles/free-llm-api-list-limits/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yanstd.dev/articles/free-llm-api-list-limits/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://yanstd.dev/id/articles/free-llm-api-list-limits/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yanstd.dev/articles/free-llm-api-list-limits/"/>
+  </url>
+  <url>
+    <loc>https://yanstd.dev/articles/why-ai-writing-sounds-stiff/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yanstd.dev/articles/why-ai-writing-sounds-stiff/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://yanstd.dev/id/articles/why-ai-writing-sounds-stiff/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yanstd.dev/articles/why-ai-writing-sounds-stiff/"/>
+  </url>
+  <url>
+    <loc>https://yanstd.dev/id/articles/why-ai-writing-sounds-stiff/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yanstd.dev/articles/why-ai-writing-sounds-stiff/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://yanstd.dev/id/articles/why-ai-writing-sounds-stiff/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yanstd.dev/articles/why-ai-writing-sounds-stiff/"/>
+  </url>
+  <url>
+    <loc>https://yanstd.dev/articles/litellm-alternative-go-gateway/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yanstd.dev/articles/litellm-alternative-go-gateway/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://yanstd.dev/id/articles/litellm-alternative-go-gateway/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yanstd.dev/articles/litellm-alternative-go-gateway/"/>
+  </url>
+  <url>
+    <loc>https://yanstd.dev/id/articles/litellm-alternative-go-gateway/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yanstd.dev/articles/litellm-alternative-go-gateway/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://yanstd.dev/id/articles/litellm-alternative-go-gateway/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yanstd.dev/articles/litellm-alternative-go-gateway/"/>
   </url>
 </urlset>

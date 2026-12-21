@@ -1,0 +1,108 @@
+<p class="lead">Claude Code bisa memakai banyak provider model sekaligus lewat 9RouterX, gateway Go yang Anda jalankan sendiri di port 20128. Arahkan ANTHROPIC_BASE_URL ke sana, pasang key lokal sk-, pilih model atau combo, dan provider yang kena rate limit otomatis dilewati ke kandidat berikutnya.</p>
+
+<h2>Masalahnya: satu provider adalah satu titik gagal</h2>
+
+<p>Sesi Claude Code yang panjang mengirim ratusan request. Satu saja bisa gagal karena alasan yang tidak ada hubungannya dengan kode Anda: langganan menyentuh batas rolling, kredit API key habis, provider sedang bermasalah, atau kuota free tier reset di jadwal yang tidak Anda pantau. Agen berhenti di tengah tugas dan giliran itu hilang.</p>
+
+<p>Solusi manualnya adalah menyimpan beberapa key dan beberapa provider lalu berganti sendiri. Cara itu bertahan sampai Anda lupa akun mana yang sudah habis, atau menempelkan key ke terminal yang salah dan menghabiskan satu malam mengejar <code>429</code> yang sebenarnya error kuota.</p>
+
+<p>Gateway lokal menghapus langkah manual itu. Client tetap bicara ke satu endpoint, sementara routing, retry, dan pencatatan terjadi di belakangnya.</p>
+
+<h2>Cara kerja gateway lokal</h2>
+
+<p>9RouterX adalah LLM gateway self-hosted yang ditulis dalam Go. Satu proses melayani Chat Completions kompatibel OpenAI, Anthropic Messages, Responses API, embeddings, katalog model, dan chat kompatibel Ollama di port <code>20128</code>, ditambah MCP server dan rute A2A opsional. Dashboard Svelte dan database SQLite tertanam di binary yang sama.</p>
+
+<p>Claude Code berbicara dalam protokol Anthropic Messages, jadi tidak ada yang perlu Anda konversi sendiri. Gateway menerima request dalam bentuk itu dan menerjemahkannya untuk upstream yang melayaninya. Endpoint yang sama juga menerima client berformat OpenAI seperti Codex, Cursor, dan Cline, sehingga satu gateway bisa melayani beberapa tool sekaligus.</p>
+
+<p>Secara default ia mendengarkan di loopback, <code>127.0.0.1:20128</code>. Tidak ada yang bisa diakses dari jaringan sampai Anda menyetel <code>HOST=0.0.0.0</code> atau <code>HOST=*</code> secara eksplisit, dan lakukan itu hanya di belakang autentikasi dashboard yang kuat serta kontrol jaringan yang tepercaya. Request client diautentikasi terhadap key lokal <code>sk-...</code> yang tersimpan di SQLite. Kredensial provider dan sesi browser disegel saat disimpan hanya kalau <code>ROUTER_MASTER_KEY</code> diset; tanpa itu dashboard menampilkan "Credential encryption: OFF" dan isinya tetap plaintext.</p>
+
+<p>Proyek ini adalah port Go independen. Ia melanjutkan <a href="https://github.com/decolua/9router">decolua/9router</a>, gateway Next.js aslinya, lewat pekerjaan Go + Svelte dari <a href="https://github.com/luqman-v1/9router-go">luqman-v1/9router-go</a>, tetap kompatibel dengan direktori data SQLite 9Router, dan berlisensi MIT. Proyek ini tidak berafiliasi dengan 9Router, OpenRouter, LiteLLM, atau OmniRoute.</p>
+
+<h2>Menyiapkan Claude Code dengan 9RouterX</h2>
+
+<ol>
+<li><strong>Pasang binary.</strong> npm mengirim binary native untuk platform Anda:
+<pre><code>npm install -g 9routerx</code></pre>
+Linux dan macOS bisa memakai skrip install (<code>curl -fsSL https://raw.githubusercontent.com/yanstd888/9routerx/main/install.sh | bash</code>), Windows PowerShell memakai <code>install.ps1</code>. Binary rilis tersedia untuk 5 target build (Linux dan macOS amd64/arm64, Windows amd64) di <a href="https://github.com/yanstd888/9routerx/releases">GitHub Releases</a>.</li>
+<li><strong>Jalankan</strong> dengan <code>9routerx</code> lalu buka <code>http://127.0.0.1:20128</code>. Login lokal pertama memakai <code>123456</code> kecuali Anda menyetel <code>INITIAL_PASSWORD</code>; ganti di Settings → Profile. Login remote dengan password bawaan ditolak.</li>
+<li><strong>Buat client key:</strong> Settings → API Keys → Create Key. Kalau belum ada key sama sekali, setiap request API mengembalikan <code>401</code>.</li>
+<li><strong>Hubungkan minimal satu provider</strong> di Dashboard → Providers: API key, login OAuth, lane cookie, atau endpoint kustom yang kompatibel OpenAI/Anthropic seperti vLLM, Ollama, LM Studio, atau gateway privat.</li>
+<li><strong>Pilih model atau buat combo.</strong> ID model tampak seperti <code>oc/big-pickle</code>; combo adalah rantai yang Anda beri nama sendiri.</li>
+<li><strong>Arahkan Claude Code ke gateway.</strong> <a href="https://9routerx.yanstd.dev/client-setup.html">Halaman client setup</a> mendokumentasikan:
+<pre><code>export ANTHROPIC_BASE_URL="http://localhost:20128/v1"
+export ANTHROPIC_API_KEY="sk-YOUR-KEY"</code></pre>
+Blok koneksi di README memakai <code>127.0.0.1</code> tanpa akhiran <code>/v1</code>:
+<pre><code>export ANTHROPIC_BASE_URL="http://127.0.0.1:20128"
+export ANTHROPIC_API_KEY="sk-YOUR-KEY"</code></pre>
+Kalau satu bentuk gagal terhubung, coba yang lain. Sebagian client Node dan Go memetakan <code>localhost</code> ke IPv6 <code>::1</code> lebih dulu lalu gagal; <code>127.0.0.1</code> menghindari itu. Di Windows gunakan <code>$env:NAMA="nilai"</code> atau <code>setx</code>, bukan <code>export</code>.</li>
+<li><strong>Jalankan <code>claude</code> seperti biasa.</strong> Kalau round trip gagal, log gateway di port 20128 menyebut status upstream-nya.</li>
+</ol>
+
+<h2>Failover, combo, dan circuit breaker</h2>
+
+<p>Combo adalah rantai model yang berurutan. Urutan umumnya Subscription → Cheap → Free: akun OAuth atau sesi web yang sudah Anda bayar, lalu API key murah seperti DeepSeek atau Groq, lalu katalog gratis saat dua lapis pertama habis. Katalog gratis berisi 245 model gratis dari 37 provider, 24 di antaranya keyless; kuota milik upstream dan bisa berubah, yang dibahas dalam praktiknya di artikel <a href="https://yanstd.dev/id/articles/free-llm-api-list-limits/">daftar API LLM gratis dan batasannya</a>.</p>
+
+<p>Combo menyediakan 16 opsi strategi, dari fallback biasa dan round-robin sampai sticky TTL, capacity, fusion, quota-weighted, dan reset-aware. Strategi menentukan siapa yang melayani request; failover menentukan apa yang terjadi kalau pilihan itu tidak bisa menjawab.</p>
+
+<p>Saat kandidat membalas dengan rate limit, kuota habis, atau error dari sisi provider, request pindah ke kandidat berikutnya. <code>429</code> menandai koneksi itu tidak tersedia selama jendela rate limit-nya. Circuit breaker per upstream bergerak melalui CLOSED, DEGRADED, OPEN, dan HALF_OPEN dengan backoff eksponensial, sehingga trafik berhenti menumpuk di provider yang rusak sampai probe berhasil. Error client seperti <code>400</code> tidak memicunya, karena upstream bukan penyebabnya.</p>
+
+<p>Failover tidak menambah kapasitas. Kalau semua kandidat sedang limit, request gagal atau menunggu reset paling awal, dan jendela reset adalah milik provider.</p>
+
+<h2>Budget per key</h2>
+
+<p>Setiap key lokal <code>sk-...</code> bisa membawa batas USD harian yang dicek di awal request, rate limit request, allowlist CIDR, system prompt per key, dan izin endpoint yang dibatasi. Template plan menerapkan batas yang sama ke banyak key, cocok untuk pipeline CI, agen, dan anggota tim, dan combo juga bisa punya budget sendiri dengan periode harian, mingguan, bulanan, atau total. Ini mencegah agen menghabiskan kredit sebulan dalam satu sore, tapi bukan reservasi keras: request yang sedang berjalan bisa melewati batas.</p>
+
+<h2>Token saver dan catatan pentingnya</h2>
+
+<p>Sebagian besar token dalam sesi agen bukan prompt Anda. Isinya output tool yang dibaca ulang model setiap giliran: <code>git diff</code>, log test, <code>docker logs</code>, hasil grep. Kompresi RTK aktif secara default (<code>RTK_ENABLED=true</code>) dan menulis ulang isi <code>tool_result</code> yang terlalu besar sebelum model melihatnya, dengan 50+ filter per tool.</p>
+
+<ul>
+<li><strong>Pengaman:</strong> output perintah yang gagal tidak pernah dikompresi, tool yang dilindungi dilewati, dan dokumen JSON dibiarkan utuh.</li>
+<li><strong>Penghematan:</strong> README menyebut hingga 40% pada beban kerja yang banyak tool, dan panduan Token Saver menyebut 20 sampai 40% input token lebih sedikit dari RTK. Kedua angka tergantung trafik. Sesi yang didominasi chat dengan sedikit output tool jauh lebih kecil penghematannya, jadi baca halaman Compression Analytics untuk run Anda sendiri per provider, jangan menganggap angka tertinggi selalu berlaku.</li>
+<li><strong>Reversible compaction:</strong> payload besar diparkir di balik penanda <code>[9rx-ref:&lt;id&gt;]</code> yang bisa dipanggil model lewat <code>get_original_context</code> dalam jendela recall default 6 jam.</li>
+<li><strong>Output style:</strong> Caveman, Ponytail, dan ADHD mengubah cara model menulis, bukan apa yang ia baca. Kalau keluhan Anda adalah prosa yang kaku, itu topik terpisah: lihat <a href="https://yanstd.dev/id/articles/why-ai-writing-sounds-stiff/">mengapa tulisan AI terdengar kaku</a>.</li>
+</ul>
+
+<h2>Batasan dan kapan tidak memakai gateway</h2>
+
+<p>Gateway adalah infrastruktur, dan untuk sebagian pekerjaan ia justru alat yang salah:</p>
+
+<ul>
+<li><strong>Satu provider, satu key, skrip pendek:</strong> panggilan API langsung lebih sederhana, lebih sedikit yang dijalankan dan lebih sedikit yang bisa salah konfigurasi.</li>
+<li><strong>Anda ingin endpoint terkelola tanpa install atau server:</strong> pakai router hosted.</li>
+<li><strong>Anda butuh SDK LLM di dalam kode aplikasi Python:</strong> mode library LiteLLM lebih cocok, seperti dijelaskan di artikel <a href="https://yanstd.dev/id/articles/litellm-alternative-go-gateway/">alternatif LiteLLM</a>.</li>
+<li><strong>Konkurensi tinggi berkelanjutan pada konfigurasi default:</strong> benchmark resmi mengukur 23,4 req/s pada c10, dan 193 dari 500 request gagal pada c50 di konfigurasi default. Startup cepat (993 ms) dan install kecil (54 MB), tapi anggap konkurensi tinggi sebagai batasan yang diketahui sampai ada run baru yang menyatakan lain.</li>
+<li><strong>Semua kandidat kena rate limit bersamaan:</strong> failover tidak bisa menciptakan kapasitas.</li>
+</ul>
+
+<p>Ada juga biaya operasional. Anda harus menjaga proses tetap berjalan, punya file SQLite untuk dibackup, master key untuk dilindungi kalau mengaktifkan penyegelan kredensial, dan password dashboard yang bukan lagi bawaan.</p>
+
+<h2>FAQ</h2>
+
+<h3>Bisakah Claude Code memakai beberapa provider model lewat 9RouterX?</h3>
+<p>Bisa. Arahkan Claude Code ke gateway lewat ANTHROPIC_BASE_URL dan key lokal sk-, lalu pilih model atau combo. Gateway menerjemahkan request Anthropic Messages untuk provider yang dipilih dan pindah ke kandidat berikutnya saat satu provider kena rate limit.</p>
+
+<h3>Apa yang terjadi kalau provider membalas 429?</h3>
+<p>9RouterX menandai koneksi itu tidak tersedia selama jendela rate limit-nya dan mengirim request ke kandidat berikutnya di combo. Provider yang terus gagal diputus sementara oleh circuit breaker empat status (CLOSED, DEGRADED, OPEN, HALF_OPEN) dengan backoff eksponensial.</p>
+
+<h3>Apakah failover menambah kapasitas?</h3>
+<p>Tidak. Kalau semua kandidat di combo sedang kena rate limit, request gagal atau menunggu reset paling awal. Jendela reset milik provider, bukan milik gateway.</p>
+
+<h3>Berapa banyak token yang benar-benar dihemat Token Saver?</h3>
+<p>Kompresi RTK terdokumentasi menghemat 20 sampai 40 persen input token, dengan angka hingga 40 persen untuk beban kerja yang banyak tool. Penghematan tergantung trafik Anda, jadi lihat halaman Compression Analytics untuk run Anda sendiri, jangan anggap angka tertinggi selalu berlaku.</p>
+
+<h3>Apakah kode proyek saya harus diubah untuk memakai gateway?</h3>
+<p>Tidak. Untuk Claude Code, cukup set ANTHROPIC_BASE_URL dan ANTHROPIC_API_KEY lalu jalankan client seperti biasa. Buat key gateway dulu: kalau belum ada key, setiap request API mengembalikan 401.</p>
+
+<h2>Sources</h2>
+
+<ul>
+<li><a href="https://9routerx.yanstd.dev/">Dokumentasi 9RouterX</a></li>
+<li><a href="https://9routerx.yanstd.dev/client-setup.html">Client Setup</a></li>
+<li><a href="https://9routerx.yanstd.dev/failover-rate-limits.html">Failover &amp; Rate Limits</a></li>
+<li><a href="https://9routerx.yanstd.dev/token-saver.html">Token Saver</a></li>
+<li><a href="https://9routerx.yanstd.dev/combos.html">Combos</a></li>
+<li><a href="https://github.com/yanstd888/9routerx">yanstd888/9routerx</a></li>
+<li><a href="https://github.com/decolua/9router">decolua/9router</a></li>
+<li><a href="https://github.com/luqman-v1/9router-go">luqman-v1/9router-go</a></li>
+</ul>

@@ -17,7 +17,7 @@ import pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE = "https://yanstd.dev"
 INDEXNOW_KEY = "f084cfd5f11eed94ea384b9bdb04dadb"  # public; served at /<key>.txt for IndexNow
-UPDATED = "2026-12-19"          # bump when content changes (sitemap + JSON-LD dateModified)
+UPDATED = "2026-12-21"          # bump when content changes (sitemap + JSON-LD dateModified)
 STARS_PATH = ROOT / "data" / "stars.json"
 # Only used when data/stars.json is missing; .github/workflows/stars.yml regenerates it daily.
 FALLBACK_STARS = {
@@ -243,7 +243,7 @@ L = {
         og_desc="9RouterX AI gateway, awesome-free-ai, humanizer-lint, SuperToken and more, built in Batam, Indonesia.",
         og_alt="YANSTD in large stencil letters above colored shipping containers named after the projects",
         skip="Skip to content", home="YANSTD home", nav_label="Main navigation", menu="Menu",
-        nav=[("#projects", "Projects"), ("#about", "About"), ("#links", "Links"), ("#faq", "FAQ")],
+        nav=[("#projects", "Projects"), ("#about", "About"), ("/articles/", "Articles"), ("#links", "Links"), ("#faq", "FAQ")],
         lang_link=("/id/", "id", "Bahasa Indonesia"),
         tagline="Independent builder of open-source AI tools.",
         lead="I'm <strong>Muhammad Dian</strong>, working from Batam, Indonesia. I build a local AI gateway, a catalog of free AI, a prose linter and AI token services, and I use all of them myself.",
@@ -297,7 +297,7 @@ L = {
         og_desc="AI gateway 9RouterX, awesome-free-ai, humanizer-lint, SuperToken, dan lainnya, dibuat di Batam, Indonesia.",
         og_alt="YANSTD dalam huruf stensil besar di atas kontainer berwarna bernama sesuai project",
         skip="Langsung ke konten", home="Beranda YANSTD", nav_label="Navigasi utama", menu="Menu",
-        nav=[("#proyek", "Proyek"), ("#tentang", "Tentang"), ("#tautan", "Tautan"), ("#tanya", "Tanya")],
+        nav=[("#proyek", "Proyek"), ("#tentang", "Tentang"), ("/id/articles/", "Artikel"), ("#tautan", "Tautan"), ("#tanya", "Tanya")],
         lang_link=("/", "en", "English"),
         tagline="Builder independen tool AI open source.",
         lead="Saya <strong>Muhammad Dian</strong>, bekerja dari Batam, Indonesia. Saya membangun gateway AI lokal, katalog AI gratis, linter prose, dan layanan token AI, dan semuanya saya pakai sendiri.",
@@ -344,6 +344,84 @@ L = {
         nf_title="Halaman tidak ditemukan — YANSTD", nf_h="Halaman tidak ditemukan", nf_p="Alamat itu tidak ada. Kembali ke", nf_a="beranda",
     ),
 }
+
+
+# ---------------------------------------------------------------------------
+# Articles. Body HTML lives in content/articles/<slug>.<lang>.html and the FAQ
+# in content/articles/<slug>.faq.json (a list of {q_en, a_en, q_id, a_id}).
+# ---------------------------------------------------------------------------
+ARTICLE_DIR = ROOT / "content" / "articles"
+
+ARTICLES = [
+    dict(
+        slug="claude-code-multiple-providers-failover",
+        date="2026-12-21",
+        keywords=["Claude Code multiple providers", "Claude Code failover", "ANTHROPIC_BASE_URL gateway"],
+        title=dict(en="Claude Code with multiple providers and failover",
+                   id="Claude Code dengan banyak provider dan failover"),
+        desc=dict(
+            en="How to point Claude Code at several model providers through one local gateway, with automatic failover, per-key budgets and a token saver, step by step.",
+            id="Cara mengarahkan Claude Code ke banyak provider model lewat satu gateway lokal, dengan failover otomatis, budget per key, dan penghemat token.",
+        ),
+    ),
+    dict(
+        slug="free-llm-api-list-limits",
+        date="2026-12-21",
+        keywords=["free LLM API", "free AI API list", "free GPT API alternative"],
+        title=dict(en="Free LLM APIs in 2027: what's free, limits and sources",
+                   id="API LLM gratis 2027: apa yang gratis, batas, dan sumbernya"),
+        desc=dict(
+            en="Free LLM APIs in 2027 with their real limits, card requirements and catches, plus how one open catalog re-checks every entry daily and where to look.",
+            id="API LLM gratis 2027 dengan batas nyata, syarat kartu, dan jebakannya, plus cara satu katalog terbuka mengecek tiap entri setiap hari dan sumbernya.",
+        ),
+    ),
+    dict(
+        slug="why-ai-writing-sounds-stiff",
+        date="2026-12-21",
+        keywords=["AI writing sounds robotic", "make AI text sound human", "prose linter"],
+        title=dict(en="Why AI-written text sounds stiff, and how to fix it",
+                   id="Kenapa tulisan AI terdengar kaku, dan cara memperbaikinya"),
+        desc=dict(
+            en="Three patterns behind stiff, AI-sounding prose and a local, deterministic linter that finds them and explains what to revise. No AI detector.",
+            id="Tiga pola di balik tulisan kaku ala AI dan linter lokal deterministik yang menemukannya dan menjelaskan apa yang perlu direvisi. Bukan detektor AI.",
+        ),
+    ),
+    dict(
+        slug="litellm-alternative-go-gateway",
+        date="2026-12-21",
+        keywords=["LiteLLM alternative", "OpenRouter alternative self-hosted", "LLM gateway Go"],
+        title=dict(en="LiteLLM vs a single-binary Go gateway: when each fits",
+                   id="LiteLLM vs gateway Go satu binary: kapan masing-masing cocok"),
+        desc=dict(
+            en="LiteLLM or 9RouterX? A fair look at where the Python proxy wins, where a single Go binary fits, and how to pick the right gateway for AI coding agents.",
+            id="LiteLLM atau 9RouterX? Perbandingan adil: di mana proxy Python unggul, di mana gateway Go satu binary cocok, dan cara memilih untuk AI coding agent.",
+        ),
+    ),
+]
+
+
+def article_faq(a):
+    path = ARTICLE_DIR / f"{a['slug']}.faq.json"
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def article_body(a, lg):
+    return (ARTICLE_DIR / f"{a['slug']}.{lg}.html").read_text(encoding="utf-8").strip()
+
+
+def articles_index_url(lg):
+    return BASE + ("/id/articles/" if lg == "id" else "/articles/")
+
+
+def article_url(lg, a):
+    return articles_index_url(lg) + a["slug"] + "/"
+
+
+def article_date(lg, iso):
+    dt = datetime.date.fromisoformat(iso)
+    if lg == "id":
+        return f"{dt.day} {ID_MONTHS[dt.month - 1]} {dt.year}"
+    return f"{EN_MONTHS[dt.month - 1]} {dt.day}, {dt.year}"
 
 
 def esc(s):
@@ -597,6 +675,242 @@ def page(lg):
 """
 
 
+ART_L = {
+    "en": dict(breadcrumb_home="Home", breadcrumb_articles="Articles", published="Published",
+               faq_h="Questions", related_h="More articles", author="Muhammad Dian (YANSTD)",
+               index_title="Articles — YANSTD", index_h="Articles",
+               index_sub="Notes on AI gateways, free LLM APIs, writing tools and open-source software, with the sources behind every claim.",
+               index_desc="Articles by Muhammad Dian (YANSTD) on AI gateways, free LLM APIs, writing tools and open-source software, with the sources behind every claim."),
+    "id": dict(breadcrumb_home="Beranda", breadcrumb_articles="Artikel", published="Terbit",
+               faq_h="Pertanyaan", related_h="Artikel lain", author="Muhammad Dian (YANSTD)",
+               index_title="Artikel — YANSTD", index_h="Artikel",
+               index_sub="Catatan tentang gateway AI, API LLM gratis, tool penulis, dan software open source, lengkap dengan sumber tiap klaim.",
+               index_desc="Artikel Muhammad Dian (YANSTD) tentang gateway AI, API LLM gratis, tool penulis, dan software open source, lengkap dengan sumber tiap klaim yang dipakai."),
+}
+
+
+def nav_html(lg):
+    c = L[lg]
+    home = "/id/" if lg == "id" else "/"
+    items = [(h if h.startswith("/") else home + h, t) for h, t in c["nav"]]
+    return "\n".join(f'      <a href="{h}">{t}</a>' for h, t in items)
+
+
+def head_common(lg, title, desc, url, en_url, id_url, image_alt, og_type, ld_json, ll_href, ll_code, ll_text):
+    c = L[lg]
+    return f"""<!doctype html>
+<html lang="{c['lang']}" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Generated by scripts/build.py: edit that file, not this one. -->
+  <script>document.documentElement.className = 'js';</script>
+
+  <title>{esc(title)}</title>
+  <meta name="description" content="{esc(desc)}">
+  <meta name="author" content="Muhammad Dian">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#0a2230">
+  <meta name="color-scheme" content="dark">
+
+  <link rel="canonical" href="{url}">
+  <link rel="alternate" hreflang="en" href="{en_url}">
+  <link rel="alternate" hreflang="id" href="{id_url}">
+  <link rel="alternate" hreflang="x-default" href="{en_url}">
+  <link rel="alternate" type="text/plain" title="LLMs context" href="{BASE}/llms.txt">
+  <link rel="me" href="https://github.com/yanstd888">
+  <link rel="me" href="https://x.com/yanstd88">
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="128x128" href="/favicon-128.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <link rel="preload" href="/fonts/BigShouldersStencil-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/InstrumentSans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+
+  <meta property="og:type" content="{og_type}">
+  <meta property="og:url" content="{url}">
+  <meta property="og:site_name" content="YANSTD">
+  <meta property="og:title" content="{esc(title)}">
+  <meta property="og:description" content="{esc(desc)}">
+  <meta property="og:image" content="{BASE}/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{esc(image_alt)}">
+  <meta property="og:locale" content="{c['locale']}">
+  <meta property="og:locale:alternate" content="{c['other_locale']}">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@yanstd88">
+  <meta name="twitter:creator" content="@yanstd88">
+  <meta name="twitter:title" content="{esc(title)}">
+  <meta name="twitter:description" content="{esc(desc)}">
+  <meta name="twitter:image" content="{BASE}/og-image.png">
+  <meta name="twitter:image:alt" content="{esc(image_alt)}">
+
+  <script type="application/ld+json">
+{ld_json}
+  </script>
+</head>
+<body>
+{sprite()}
+<a class="skip" href="#top">{c['skip']}</a>
+
+<header class="site-head">
+  <div class="wrap nav">
+    <a class="brand" href="{c['path']}" aria-label="{c['home']}"><img src="/favicon.svg" alt="" width="30" height="30"><b>YANSTD</b></a>
+    <button id="menuBtn" class="menu-btn" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="{c['menu']}"><span></span></button>
+    <nav id="navLinks" class="nav-links" aria-label="{c['nav_label']}">
+{nav_html(lg)}
+      <a class="lang" href="{ll_href}" hreflang="{ll_code}" lang="{ll_code}">{ll_text}</a>
+      <a class="gh" href="https://github.com/yanstd888">GitHub</a>
+    </nav>
+  </div>
+</header>
+"""
+
+
+FOOTER_TMPL = """
+<footer>
+  <div class="wrap f-line">
+    <span class="f-brand">YANSTD</span>
+    <span>{footer_l}. {updated}.</span>
+    <span><a href="https://github.com/yanstd888/yanstd888.github.io">{source}</a></span>
+  </div>
+</footer>
+
+<script src="/assets/main.js" defer></script>
+</body>
+</html>
+"""
+
+
+def article_json_ld(lg, a, url, faq):
+    idx = articles_index_url(lg)
+    home = BASE + ("/id/" if lg == "id" else "/")
+    graph = [
+        {"@type": "Article", "@id": url + "#article", "headline": a["title"][lg], "description": a["desc"][lg],
+         "image": BASE + "/og-image.png", "datePublished": a["date"], "dateModified": a["date"],
+         "inLanguage": lg, "author": {"@id": PERSON_ID}, "publisher": {"@id": PERSON_ID},
+         "isPartOf": {"@id": BASE + "/#website"}, "mainEntityOfPage": {"@id": url},
+         "keywords": ", ".join(a["keywords"])},
+        {"@type": "BreadcrumbList", "@id": url + "#breadcrumb", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": ART_L[lg]["breadcrumb_home"], "item": home},
+            {"@type": "ListItem", "position": 2, "name": ART_L[lg]["breadcrumb_articles"], "item": idx},
+            {"@type": "ListItem", "position": 3, "name": a["title"][lg], "item": url},
+        ]},
+        {"@type": "Person", "@id": PERSON_ID, "name": "Muhammad Dian", "url": BASE + "/",
+         "sameAs": ["https://github.com/yanstd888", "https://x.com/yanstd88"]},
+    ]
+    pairs = [(item["q_id"] if lg == "id" else item["q_en"], item["a_id"] if lg == "id" else item["a_en"]) for item in faq]
+    if pairs:
+        graph.append({"@type": "FAQPage", "@id": url + "#faq",
+                      "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}} for q, ans in pairs]})
+    return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=2)
+
+
+def article_page(lg, a):
+    c = L[lg]
+    al = ART_L[lg]
+    url = article_url(lg, a)
+    en_url = BASE + "/articles/" + a["slug"] + "/"
+    id_url = BASE + "/id/articles/" + a["slug"] + "/"
+    if lg == "en":
+        ll_href, ll_code, ll_text = "/id/articles/" + a["slug"] + "/", "id", "Bahasa Indonesia"
+    else:
+        ll_href, ll_code, ll_text = "/articles/" + a["slug"] + "/", "en", "English"
+    faq = article_faq(a)
+    pairs = [(item["q_id"] if lg == "id" else item["q_en"], item["a_id"] if lg == "id" else item["a_en"]) for item in faq]
+    faq_html = "\n".join(f"      <details>\n        <summary>{esc(q)}</summary>\n        <p>{esc(ans)}</p>\n      </details>" for q, ans in pairs)
+    related = [x for x in ARTICLES if x["slug"] != a["slug"]]
+    rel_html = "\n".join(
+        f'          <li><a href="{article_url(lg, x)}"><span class="r-name">{esc(x["title"][lg])}</span>'
+        f'<span class="r-note">{esc(article_date(lg, x["date"]))}</span></a></li>' for x in related)
+    home = "/id/" if lg == "id" else "/"
+    head = head_common(lg, a["title"][lg], a["desc"][lg], url, en_url, id_url,
+                       a["title"][lg], "article", article_json_ld(lg, a, url, faq), ll_href, ll_code, ll_text)
+    return head + f"""
+<main id="top">
+  <article class="article wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{home}">{al['breadcrumb_home']}</a> <span aria-hidden="true">/</span> <a href="{articles_index_url(lg)}">{al['breadcrumb_articles']}</a></nav>
+    <h1>{esc(a['title'][lg])}</h1>
+    <p class="meta">{al['published']} {article_date(lg, a['date'])} · <a href="{c['path']}">{al['author']}</a></p>
+{article_body(a, lg)}
+  </article>
+
+  <section class="article-extra" id="faq">
+    <div class="wrap">
+      <h2 class="art-h2">{al['faq_h']}</h2>
+      <div class="faq">
+{faq_html}
+      </div>
+    </div>
+  </section>
+
+  <section class="article-extra" id="related">
+    <div class="wrap">
+      <h2 class="art-h2">{al['related_h']}</h2>
+      <ul class="rows plain">
+{rel_html}
+      </ul>
+    </div>
+  </section>
+</main>
+""" + FOOTER_TMPL.format(footer_l=c["footer_l"], updated=c["updated"], source=c["source"])
+
+
+def articles_index_json_ld(lg, url):
+    graph = [
+        {"@type": "CollectionPage", "@id": url + "#page", "url": url, "name": ART_L[lg]["index_title"],
+         "description": ART_L[lg]["index_desc"], "inLanguage": lg, "isPartOf": {"@id": BASE + "/#website"}},
+        {"@type": "BreadcrumbList", "@id": url + "#breadcrumb", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": ART_L[lg]["breadcrumb_home"], "item": BASE + ("/id/" if lg == "id" else "/")},
+            {"@type": "ListItem", "position": 2, "name": ART_L[lg]["breadcrumb_articles"], "item": url},
+        ]},
+        {"@type": "ItemList", "@id": url + "#list", "itemListElement": [
+            {"@type": "ListItem", "position": i, "url": article_url(lg, a), "name": a["title"][lg]}
+            for i, a in enumerate(ARTICLES, 1)]},
+    ]
+    return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=2)
+
+
+def articles_index_page(lg):
+    c = L[lg]
+    al = ART_L[lg]
+    url = articles_index_url(lg)
+    en_url = BASE + "/articles/"
+    id_url = BASE + "/id/articles/"
+    if lg == "en":
+        ll_href, ll_code, ll_text = "/id/articles/", "id", "Bahasa Indonesia"
+    else:
+        ll_href, ll_code, ll_text = "/articles/", "en", "English"
+    cards = "\n".join(
+        f"""      <article class="art-card">
+        <h2><a href="{article_url(lg, a)}">{esc(a['title'][lg])}</a></h2>
+        <p class="meta">{article_date(lg, a['date'])}</p>
+        <p>{esc(a['desc'][lg])}</p>
+      </article>""" for a in ARTICLES)
+    head = head_common(lg, al["index_title"], al["index_desc"], url, en_url, id_url,
+                       al["index_h"], "website", articles_index_json_ld(lg, url), ll_href, ll_code, ll_text)
+    return head + f"""
+<main id="top">
+  <div class="article-head wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{c['path']}">{al['breadcrumb_home']}</a> <span aria-hidden="true">/</span> <span>{al['breadcrumb_articles']}</span></nav>
+    <h1>{al['index_h']}</h1>
+    <p class="sub">{al['index_sub']}</p>
+  </div>
+  <div class="wrap">
+    <div class="art-list">
+{cards}
+    </div>
+  </div>
+</main>
+""" + FOOTER_TMPL.format(footer_l=c["footer_l"], updated=c["updated"], source=c["source"])
+
+
 def not_found():
     en, idn = L["en"], L["id"]
     return f"""<!doctype html>
@@ -626,28 +940,41 @@ def not_found():
 
 
 def sitemap():
-    def entry(loc):
-        return f"""  <url>
+    def entry(en_loc, id_loc, lastmod):
+        block = """  <url>
     <loc>{loc}</loc>
-    <lastmod>{UPDATED}</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="{BASE}/"/>
-    <xhtml:link rel="alternate" hreflang="id" href="{BASE}/id/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="{BASE}/"/>
+    <lastmod>{lastmod}</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="{en_loc}"/>
+    <xhtml:link rel="alternate" hreflang="id" href="{id_loc}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="{en_loc}"/>
   </url>
 """
+        return block.format(loc=en_loc, lastmod=lastmod, en_loc=en_loc, id_loc=id_loc) + block.format(loc=id_loc, lastmod=lastmod, en_loc=en_loc, id_loc=id_loc)
+    body = [entry(BASE + "/", BASE + "/id/", UPDATED),
+            entry(BASE + "/articles/", BASE + "/id/articles/", ARTICLES[0]["date"] if ARTICLES else UPDATED)]
+    for a in ARTICLES:
+        body.append(entry(article_url("en", a), article_url("id", a), a["date"]))
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
-            + entry(BASE + "/") + entry(BASE + "/id/") + "</urlset>\n")
+            + "".join(body) + "</urlset>\n")
 
 
 def main():
     (ROOT / "id").mkdir(exist_ok=True)
     (ROOT / "index.html").write_text(page("en"), encoding="utf-8")
     (ROOT / "id" / "index.html").write_text(page("id"), encoding="utf-8")
+    for lg in ("en", "id"):
+        base = (ROOT / "id" / "articles") if lg == "id" else (ROOT / "articles")
+        base.mkdir(parents=True, exist_ok=True)
+        (base / "index.html").write_text(articles_index_page(lg), encoding="utf-8")
+        for a in ARTICLES:
+            dest = base / a["slug"]
+            dest.mkdir(exist_ok=True)
+            (dest / "index.html").write_text(article_page(lg, a), encoding="utf-8")
     (ROOT / "404.html").write_text(not_found(), encoding="utf-8")
     (ROOT / "sitemap.xml").write_text(sitemap(), encoding="utf-8")
     (ROOT / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY + "\n", encoding="utf-8")
-    print(f"built: index.html, id/index.html, 404.html, sitemap.xml, {INDEXNOW_KEY}.txt")
+    print(f"built: index.html, id/index.html, {len(ARTICLES) * 2} article pages, 2 article indexes, 404.html, sitemap.xml, {INDEXNOW_KEY}.txt")
 
 
 if __name__ == "__main__":
