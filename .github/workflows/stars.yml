@@ -1,0 +1,43 @@
+name: Refresh star counts
+
+on:
+  schedule:
+    - cron: "23 2 * * *"   # daily, 02:23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stars-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - name: Set up Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.x"
+      - name: Fetch star counts
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/fetch_stars.py
+      - name: Rebuild pages
+        run: python3 scripts/build.py
+      - name: Commit and push when star counts changed
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- data/stars.json index.html id/index.html sitemap.xml; then
+            echo "Star counts unchanged; nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/stars.json index.html id/index.html sitemap.xml
+          git commit -m "chore: refresh GitHub star counts"
+          git push
