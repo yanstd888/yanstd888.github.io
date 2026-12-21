@@ -16,6 +16,7 @@ import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE = "https://yanstd.dev"
+INDEXNOW_KEY = "f084cfd5f11eed94ea384b9bdb04dadb"  # public; served at /<key>.txt for IndexNow
 UPDATED = "2026-12-19"          # bump when content changes (sitemap + JSON-LD dateModified)
 STARS_PATH = ROOT / "data" / "stars.json"
 # Only used when data/stars.json is missing; .github/workflows/stars.yml regenerates it daily.
@@ -645,7 +646,8 @@ def main():
     (ROOT / "id" / "index.html").write_text(page("id"), encoding="utf-8")
     (ROOT / "404.html").write_text(not_found(), encoding="utf-8")
     (ROOT / "sitemap.xml").write_text(sitemap(), encoding="utf-8")
-    print("built: index.html, id/index.html, 404.html, sitemap.xml")
+    (ROOT / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY + "\n", encoding="utf-8")
+    print(f"built: index.html, id/index.html, 404.html, sitemap.xml, {INDEXNOW_KEY}.txt")
 
 
 if __name__ == "__main__":
