@@ -10,13 +10,66 @@ Outputs (relative to the repo root):
 Run from anywhere:  python3 scripts/build.py
 Edit content in this file only; do not hand-edit the generated HTML.
 """
+import datetime
 import json
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE = "https://yanstd.dev"
 UPDATED = "2026-12-19"          # bump when content changes (sitemap + JSON-LD dateModified)
-STARS_AS_OF = {"en": "Dec 19, 2026", "id": "19 Des 2026"}  # 9routerx, awesome-free-ai, humanizer-lint; the other three cards still carry their Dec 3 counts
+STARS_PATH = ROOT / "data" / "stars.json"
+# Only used when data/stars.json is missing; .github/workflows/stars.yml regenerates it daily.
+FALLBACK_STARS = {
+    "9routerx": 391,
+    "awesome-free-ai": 59,
+    "humanizer-lint": 121,
+    "free-subdomain-aiclub-ai-id": 54,
+    "node2mint": 86,
+    "institutional-smc-scalper-mt5": 92,
+}
+LEGACY_STARS_AS_OF = {"en": "Dec 19, 2026", "id": "19 Des 2026"}
+EN_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+ID_MONTHS = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"]
+
+
+def load_stars():
+    repos = dict(FALLBACK_STARS)
+    fetched = None
+    try:
+        data = json.loads(STARS_PATH.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        data = None
+    if isinstance(data, dict):
+        fetched = data.get("fetched_at")
+        raw = data.get("repos")
+        if isinstance(raw, dict):
+            for key, value in raw.items():
+                if isinstance(value, int) and not isinstance(value, bool):
+                    repos[key] = value
+    return repos, fetched
+
+
+STARS, STARS_FETCHED_AT = load_stars()
+
+
+def stars_as_of(lg):
+    if STARS_FETCHED_AT:
+        try:
+            dt = datetime.datetime.fromisoformat(STARS_FETCHED_AT.replace("Z", "+00:00"))
+        except ValueError:
+            dt = None
+        if dt is not None:
+            if lg == "id":
+                return f"{dt.day} {ID_MONTHS[dt.month - 1]} {dt.year}"
+            return f"{EN_MONTHS[dt.month - 1]} {dt.day}, {dt.year}"
+    return LEGACY_STARS_AS_OF[lg]
+
+
+def stars_for(p):
+    prefix = "https://github.com/yanstd888/"
+    if not p.get("url", "").startswith(prefix):
+        return None
+    return STARS.get(p["url"][len(prefix):].split("/")[0], 0)
 PERSON_ID = f"{BASE}/#person"
 ICONS = json.loads((ROOT / "scripts" / "icons.json").read_text())
 
@@ -39,8 +92,8 @@ PROJECTS = [
             id="Gateway LLM self-hosted sekaligus penghemat token dalam satu binary Go. Merutekan Claude Code, Cursor, dan Codex ke 400+ entri provider dengan failover otomatis, budget per key, dan katalog 245 model gratis.",
         ),
         facts=dict(
-            en=["<span><b>391</b> GitHub stars</span>", "<span>open source MIT</span>", "<span>v1.10.0, Dec 17, 2026</span>", '<span class="new">most active</span>'],
-            id=["<span><b>391</b> bintang GitHub</span>", "<span>open source MIT</span>", "<span>v1.10.0, 17 Des 2026</span>", '<span class="new">paling aktif</span>'],
+            en=["<span><b>{stars}</b> GitHub stars</span>", "<span>open source MIT</span>", "<span>v1.10.0, Dec 17, 2026</span>", '<span class="new">most active</span>'],
+            id=["<span><b>{stars}</b> bintang GitHub</span>", "<span>open source MIT</span>", "<span>v1.10.0, 17 Des 2026</span>", '<span class="new">paling aktif</span>'],
         ),
         ld_desc=dict(
             en="Self-hosted LLM gateway and token saver in one Go binary: routes Claude Code, Cursor and Codex across 400+ provider entries with automatic failover and per-key budgets.",
@@ -58,8 +111,8 @@ PROJECTS = [
             id="Semua AI gratis di satu tempat: API LLM gratis, aplikasi chat, coding agent, generator gambar, video, dan audio, GPU gratis, serta kredit. Tiap entri menampilkan batasnya, syaratnya, dan sumbernya, dan dicek ulang setiap hari. Tersedia JSON API.",
         ),
         facts=dict(
-            en=["<span><b>59</b> GitHub stars</span>", "<span>200+ entries, checked daily</span>", "<span>JSON API</span>", '<span class="new">new</span>'],
-            id=["<span><b>59</b> bintang GitHub</span>", "<span>200+ entri, dicek harian</span>", "<span>JSON API</span>", '<span class="new">baru</span>'],
+            en=["<span><b>{stars}</b> GitHub stars</span>", "<span>200+ entries, checked daily</span>", "<span>JSON API</span>", '<span class="new">new</span>'],
+            id=["<span><b>{stars}</b> bintang GitHub</span>", "<span>200+ entri, dicek harian</span>", "<span>JSON API</span>", '<span class="new">baru</span>'],
         ),
         ld_desc=dict(
             en="Catalog of free AI models, APIs, coding agents and generators, with limits and sources for each entry, checked daily.",
@@ -77,8 +130,8 @@ PROJECTS = [
             id="Menandai kalimat yang kaku atau terdengar buatan sebelum kamu kirim artikel, caption, atau UI text. Jalan lokal tanpa dependensi, 8 bahasa, dipakai sebagai skill oleh AI agent.",
         ),
         facts=dict(
-            en=["<span><b>121</b> GitHub stars</span>", "<span>npm and skills.sh</span>", "<span>zero dependency</span>", "<span>v1.6.0</span>"],
-            id=["<span><b>121</b> bintang GitHub</span>", "<span>npm dan skills.sh</span>", "<span>zero dependency</span>", "<span>v1.6.0</span>"],
+            en=["<span><b>{stars}</b> GitHub stars</span>", "<span>npm and skills.sh</span>", "<span>zero dependency</span>", "<span>v1.6.0</span>"],
+            id=["<span><b>{stars}</b> bintang GitHub</span>", "<span>npm dan skills.sh</span>", "<span>zero dependency</span>", "<span>v1.6.0</span>"],
         ),
         ld_desc=dict(
             en="Zero-dependency prose linter in 8 languages that flags stiff or AI-sounding sentences. Available on npm and skills.sh.",
@@ -115,8 +168,8 @@ PROJECTS = [
             id="Layanan subdomain gratis dengan pilihan .ai.id, .web.id, .cv, dan lainnya, plus panduan setup Cloudflare DNS langkah demi langkah.",
         ),
         facts=dict(
-            en=["<span><b>54</b> GitHub stars</span>", "<span>4+ TLD choices</span>"],
-            id=["<span><b>54</b> bintang GitHub</span>", "<span>4+ pilihan TLD</span>"],
+            en=["<span><b>{stars}</b> GitHub stars</span>", "<span>4+ TLD choices</span>"],
+            id=["<span><b>{stars}</b> bintang GitHub</span>", "<span>4+ pilihan TLD</span>"],
         ),
         ld_desc=dict(
             en="Free developer subdomain service (.ai.id, .web.id, .cv) with Cloudflare DNS guides.",
@@ -134,8 +187,8 @@ PROJECTS = [
             id="Marketplace AI dengan token billing engine, gateway API kompatibel OpenAI, failover provider otomatis, dan sistem komisi afiliasi. Open source.",
         ),
         facts=dict(
-            en=["<span><b>86</b> GitHub stars</span>", "<span>open source MIT</span>", "<span>QRIS and gateway</span>"],
-            id=["<span><b>86</b> bintang GitHub</span>", "<span>open source MIT</span>", "<span>QRIS dan gateway</span>"],
+            en=["<span><b>{stars}</b> GitHub stars</span>", "<span>open source MIT</span>", "<span>QRIS and gateway</span>"],
+            id=["<span><b>{stars}</b> bintang GitHub</span>", "<span>open source MIT</span>", "<span>QRIS dan gateway</span>"],
         ),
         ld_desc=dict(
             en="Self-hosted AI marketplace with token billing, an OpenAI-compatible API gateway, automatic failover and QRIS payments.",
@@ -153,8 +206,8 @@ PROJECTS = [
             id="EA Smart Money Concepts (SMC/ICT) dan MSNR untuk gold, dengan backtest real-tick enam setengah tahun. Non-martingale, risiko dihitung per posisi.",
         ),
         facts=dict(
-            en=["<span><b>92</b> GitHub stars</span>", "<span>6.5-year real-tick backtest</span>", "<span>PF 1.42, max DD 10.2%</span>"],
-            id=["<span><b>92</b> bintang GitHub</span>", "<span>backtest 6.5 tahun real-tick</span>", "<span>PF 1.42, max DD 10.2%</span>"],
+            en=["<span><b>{stars}</b> GitHub stars</span>", "<span>6.5-year real-tick backtest</span>", "<span>PF 1.42, max DD 10.2%</span>"],
+            id=["<span><b>{stars}</b> bintang GitHub</span>", "<span>backtest 6.5 tahun real-tick</span>", "<span>PF 1.42, max DD 10.2%</span>"],
         ),
         ld_desc=dict(
             en="XAUUSD (Gold) Expert Advisor for MetaTrader 5 based on Smart Money Concepts (SMC/ICT) and MSNR, no martingale.",
@@ -195,7 +248,7 @@ L = {
         lead="I'm <strong>Muhammad Dian</strong>, working from Batam, Indonesia. I build a local AI gateway, a catalog of free AI, a prose linter and AI token services, and I use all of them myself.",
         cta1="See the projects", cta2="GitHub profile", docks_label="Jump to a project", social_label="Social profiles",
         projects_id="projects", projects_h="Projects",
-        projects_sub="Each container is one project, painted by kind. Order is not a ranking. Star counts were taken from GitHub on Dec 3, 2026 and are not live.",
+        projects_sub="Each container is one project, painted by kind. Order is not a ranking. Star counts were last refreshed from GitHub on {stars_date} and are not live.",
         site_label="Site",
         about_h="About",
         about=["<strong>Muhammad Dian</strong> builds under the name YANSTD from Batam, an island city near Singapore.",
@@ -249,7 +302,7 @@ L = {
         lead="Saya <strong>Muhammad Dian</strong>, bekerja dari Batam, Indonesia. Saya membangun gateway AI lokal, katalog AI gratis, linter prose, dan layanan token AI, dan semuanya saya pakai sendiri.",
         cta1="Lihat proyek", cta2="Profil GitHub", docks_label="Loncat ke proyek", social_label="Profil sosial media",
         projects_id="proyek", projects_h="Proyek",
-        projects_sub="Satu kontainer satu proyek, dicat menurut jenisnya. Urutan bukan peringkat. Angka bintang diambil dari GitHub pada 3 Des 2026, bukan live.",
+        projects_sub="Satu kontainer satu proyek, dicat menurut jenisnya. Urutan bukan peringkat. Angka bintang terakhir diambil dari GitHub pada {stars_date}, bukan live.",
         site_label="Situs",
         about_h="Tentang",
         about=["<strong>Muhammad Dian</strong> membangun dengan nama YANSTD dari Batam, kota pulau di dekat Singapura.",
@@ -350,7 +403,7 @@ def json_ld(c, lg):
 
 def box_html(p, lg, c):
     cls = f"box c-{p['color']}" + (f" box--{p['layout']}" if p["layout"] else "")
-    facts = "".join(p["facts"][lg])
+    facts = "".join(p["facts"][lg]).format(stars=stars_for(p) or 0)
     if p["site"]:
         facts += f'<span><a href="{p["site"]}">{c["site_label"]}: {p["site"].split("//")[1].rstrip("/")}</a></span>'
     return f"""        <article class="{cls}" id="p-{p['key']}">
@@ -382,6 +435,7 @@ def page(lg):
     ll_href, ll_code, ll_text = c["lang_link"]
     faq_html = "\n".join(f"      <details>\n        <summary>{esc(q)}</summary>\n        <p>{esc(a)}</p>\n      </details>" for q, a in c["faq"])
     boxes = "".join(box_html(p, lg, c) for p in PROJECTS)
+    projects_sub = esc(c["projects_sub"].replace("{stars_date}", stars_as_of(lg)))
     docks = "\n".join(
         f'      <a class="mini c-{p["color"]}" style="--i:{i}" href="#p-{p["key"]}">{esc(p["short"])}</a>'
         for i, p in enumerate([p for p in PROJECTS if p["dock"]]))
@@ -486,7 +540,7 @@ def page(lg):
   <section id="{c['projects_id']}">
     <div class="wrap">
       <h2>{c['projects_h']}</h2>
-      <p class="sub">{c['projects_sub']}</p>
+      <p class="sub">{projects_sub}</p>
       <div class="yard">
 {boxes}      </div>
     </div>
