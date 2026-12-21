@@ -1,19 +1,29 @@
 name: IndexNow
 
 on:
-  workflow_run:
-    workflows: ["pages build and deployment"]
-    types: [completed]
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "id/index.html"
+      - "sitemap.xml"
+      - "llms.txt"
+      - "articles/**"
+      - "id/articles/**"
+      - ".github/workflows/indexnow.yml"
   workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: indexnow
+  cancel-in-progress: true
+
 jobs:
   notify:
-    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - name: Checkout
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
@@ -23,19 +33,38 @@ jobs:
         run: |
           set -euo pipefail
           python3 - <<'PY'
-          import json, os, re, urllib.request
+          import json, os, re, time, urllib.request
 
           HOST = "yanstd.dev"
           KEY = open("f084cfd5f11eed94ea384b9bdb04dadb.txt", encoding="utf-8").read().strip()
-          bust = "?v=" + os.environ.get("GITHUB_RUN_ID", "0")
+          run_id = os.environ.get("GITHUB_RUN_ID", "0")
           key_url = f"https://{HOST}/{KEY}.txt"
-          live_key = urllib.request.urlopen(key_url + bust, timeout=30).read().decode().strip()
+
+          def fetch(url):
+              with urllib.request.urlopen(url, timeout=30) as response:
+                  return response.read().decode()
+
+          local_locs = re.findall(r"<loc>([^<]+)</loc>", open("sitemap.xml", encoding="utf-8").read())
+          # The legacy Pages deploy runs after this push; wait until the live
+          # sitemap carries every local URL so a fresh article never 404s.
+          live = ""
+          for attempt in range(24):
+              try:
+                  live = fetch(f"https://{HOST}/sitemap.xml?v={run_id}-{attempt}")
+              except Exception as error:
+                  print("waiting for deploy:", error)
+              if set(local_locs) <= set(re.findall(r"<loc>([^<]+)</loc>", live)):
+                  break
+              print(f"waiting for Pages: {attempt + 1}/24")
+              time.sleep(10)
+
+          live_key = fetch(key_url + "?v=" + run_id).strip()
           if live_key != KEY:
               raise SystemExit(f"key file mismatch at {key_url}")
-          sitemap = urllib.request.urlopen(f"https://{HOST}/sitemap.xml" + bust, timeout=30).read().decode()
-          urls = re.findall(r"<loc>([^<]+)</loc>", sitemap)
+          urls = re.findall(r"<loc>([^<]+)</loc>", live) or local_locs
           if not urls:
               raise SystemExit("sitemap has no URLs")
+          # The site has fewer than 100 URLs, so every sitemap URL is sent.
           body = json.dumps({"host": HOST, "key": KEY, "keyLocation": key_url, "urlList": urls[:10000]}).encode()
           request = urllib.request.Request("https://api.indexnow.org/indexnow", data=body,
                                            headers={"Content-Type": "application/json; charset=utf-8"})
