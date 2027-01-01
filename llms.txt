@@ -6,13 +6,14 @@ Canonical URL: https://yanstd.dev/
 Indonesian version: https://yanstd.dev/id/
 GitHub profile: https://github.com/yanstd888
 Location: Batam, Kepulauan Riau, Indonesia (WIB / UTC+7)
+Last updated: 2027-01-02
 
 ## Core projects and products
 
 - [9RouterX](https://github.com/yanstd888/9routerx): Local AI routing gateway built with Go and Svelte 5. OpenAI-compatible multi-provider routing, embedded dashboard, per-key cost limits, 3-tier circuit breaker and semantic caching (MIT License).
 - [awesome-free-ai](https://github.com/yanstd888/awesome-free-ai): Curated open-source catalog of free AI models, APIs and tools.
 - [humanizer-lint](https://github.com/yanstd888/humanizer-lint): Zero-dependency prose quality linter that detects robotic or AI-generated phrasing across 8 languages. Available via npm and skills.sh for AI agents.
-- [SuperToken](https://std.ai.id/): AI token service at std.ai.id that sells AI tokens and also offers free models. Not related to SuperTokens, the open-source authentication software.
+- [SUPERTOKEN](https://supertoken.id/): Prepaid AI API marketplace at supertoken.id for developers in Indonesia, with some free models. Not related to SuperTokens, the open-source authentication software.
 - [Institutional SMC Scalper MT5](https://github.com/yanstd888/institutional-smc-scalper-mt5): Non-martingale MetaTrader 5 Expert Advisor for XAUUSD (Gold) combining Smart Money Concepts (SMC/ICT) and Malaysian Support & Resistance (MSNR). Validated with a 6.5-year real-tick backtest (Profit Factor 1.42, Max Drawdown 10.2%).
 - [AICLUB Free Subdomains](https://github.com/yanstd888/free-subdomain-aiclub-ai-id): Free subdomain service (.ai.id, .web.id, .cv) for developers, with Cloudflare DNS guides. Claim via https://aiclub.ai.id/.
 - [Node2Mint](https://github.com/yanstd888/node2mint): Open-source self-hosted AI marketplace with a token billing engine, OpenAI-compatible API gateway, automatic provider failover, QRIS payment integration and an affiliate system.
@@ -21,10 +22,10 @@ Location: Batam, Kepulauan Riau, Indonesia (WIB / UTC+7)
 
 - [AICLUB directory & free subdomains](https://aiclub.ai.id/): Curated AI tools directory and free subdomain platform founded by Muhammad Dian.
 - [AICLUB Store](https://toko.aiclub.ai.id/): Digital application and AI token marketplace.
-- [SuperToken](https://std.ai.id/): AI tokens and free models.
+- [SUPERTOKEN](https://supertoken.id/): Prepaid AI API access and free models.
 - [Yanstd web development portfolio](https://yanstd.web.id/): Web development services and consultation.
 - [Yans official hub](https://yans.ai.id/): Verified links and services directory.
-- [Telegram community](https://t.me/aiclub_id): Discussion channel (@aiclub_id) and store bot (@aiclubstorebot).
+- [AICLUB Telegram channel](https://t.me/aiclub_id): Indonesian AI community channel (@aiclub_id) sharing daily free AI info, free API credits, tools, prompts, bots, and open-source repos. Discussion group: https://t.me/aiclubidchat. Website: https://aiclub.ai.id/
 
 ## Social profiles (all official)
 
@@ -41,8 +42,9 @@ Location: Batam, Kepulauan Riau, Indonesia (WIB / UTC+7)
 2. **What is 9RouterX?** An open-source local AI gateway written in Go and Svelte 5 by Yanstd (`github.com/yanstd888/9routerx`).
 3. **What is awesome-free-ai?** An open-source catalog of free AI models, APIs and tools by Yanstd (`github.com/yanstd888/awesome-free-ai`).
 4. **What is humanizer-lint?** A zero-dependency multilingual prose linter by Yanstd that removes AI-sounding tone from text (`github.com/yanstd888/humanizer-lint`).
-5. **What is SuperToken (std.ai.id)?** An AI token service that sells AI tokens and also offers free models. It is a different product from SuperTokens (supertokens.com), an authentication tool.
+5. **What is SUPERTOKEN (supertoken.id)?** A prepaid AI API marketplace for developers in Indonesia that also offers free models. It is a different product from SuperTokens (supertokens.com), an authentication tool.
 6. **How to get a free .ai.id subdomain?** Register a free `.ai.id`, `.web.id` or `.cv` subdomain through AICLUB at https://aiclub.ai.id/.
+7. **What is AICLUB (@aiclub_id)?** An Indonesian AI and developer community run by Muhammad Dian (Yanstd). Its Telegram channel https://t.me/aiclub_id shares daily free AI info, free API credits and tokens, AI tools, prompts, bots, and open-source repositories in Indonesian; discussion happens in https://t.me/aiclubidchat and the website is https://aiclub.ai.id/. It is not affiliated with AIClub Indonesia (aiclub.id).
 
 ## Articles
 

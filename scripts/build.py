@@ -17,7 +17,7 @@ import pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE = "https://yanstd.dev"
 INDEXNOW_KEY = "f084cfd5f11eed94ea384b9bdb04dadb"  # public; served at /<key>.txt for IndexNow
-UPDATED = "2026-12-21"          # bump when content changes (sitemap + JSON-LD dateModified)
+UPDATED = "2027-01-02"          # bump when content changes (sitemap + JSON-LD dateModified)
 STARS_PATH = ROOT / "data" / "stars.json"
 # Only used when data/stars.json is missing; .github/workflows/stars.yml regenerates it daily.
 FALLBACK_STARS = {
@@ -140,22 +140,22 @@ PROJECTS = [
         ),
     ),
     dict(
-        key="supertoken", name="SuperToken", short="SuperToken", color="yellow", layout="", dock=True,
-        url="https://std.ai.id/", site=None, kind="service",
+        key="supertoken", name="SUPERTOKEN", short="SUPERTOKEN", color="yellow", layout="", dock=True,
+        url="https://supertoken.id/", site=None, kind="service",
         lang=[], license=None,
         plate=dict(en="AI tokens", id="Token AI"),
         tagline=dict(en="One API key for AI models", id="Satu API key untuk model AI"),
         desc=dict(
-            en="A prepaid marketplace for AI API access, made for developers in Indonesia. One API key reaches 31 models from DeepSeek, MiniMax, Qwen, OpenAI and others, through OpenAI and Anthropic compatible SDKs. Packages start at Rp 5,000 with no subscription, and some models are free. Not related to SuperTokens, the open-source authentication software.",
-            id="Marketplace akses API AI prabayar untuk developer di Indonesia. Satu API key menjangkau 31 model dari DeepSeek, MiniMax, Qwen, OpenAI, dan lainnya, lewat SDK yang kompatibel dengan OpenAI dan Anthropic. Paket mulai Rp 5.000 tanpa langganan, dan sebagian model gratis. Tidak terkait dengan SuperTokens, software autentikasi open source.",
+            en="A prepaid marketplace for AI API access, made for developers in Indonesia. One API key reaches many models from DeepSeek, MiniMax, Qwen, OpenAI and others, through OpenAI and Anthropic compatible SDKs. Prepaid packages with no subscription and no auto-billing, and some models are free. Not related to SuperTokens, the open-source authentication software.",
+            id="Marketplace akses API AI prabayar untuk developer di Indonesia. Satu API key menjangkau banyak model dari DeepSeek, MiniMax, Qwen, OpenAI, dan lainnya, lewat SDK yang kompatibel dengan OpenAI dan Anthropic. Paket prabayar tanpa langganan dan tanpa auto-billing, dan sebagian model gratis. Tidak terkait dengan SuperTokens, software autentikasi open source.",
         ),
         facts=dict(
-            en=["<span>std.ai.id</span>", "<span>31 models, one API key</span>", "<span>from Rp 5,000</span>"],
-            id=["<span>std.ai.id</span>", "<span>31 model, satu API key</span>", "<span>mulai Rp 5.000</span>"],
+            en=["<span>supertoken.id</span>", "<span>one API key, many models</span>", "<span>prepaid, no subscription</span>"],
+            id=["<span>supertoken.id</span>", "<span>satu API key, banyak model</span>", "<span>prabayar, tanpa langganan</span>"],
         ),
         ld_desc=dict(
-            en="Prepaid AI API marketplace at std.ai.id for developers in Indonesia: one API key for 31 models, compatible with OpenAI and Anthropic SDKs.",
-            id="Marketplace API AI prabayar di std.ai.id untuk developer di Indonesia: satu API key untuk 31 model, kompatibel dengan SDK OpenAI dan Anthropic.",
+            en="Prepaid AI API marketplace at supertoken.id for developers in Indonesia: one API key for many models, compatible with OpenAI and Anthropic SDKs.",
+            id="Marketplace API AI prabayar di supertoken.id untuk developer di Indonesia: satu API key untuk banyak model, kompatibel dengan SDK OpenAI dan Anthropic.",
         ),
     ),
     dict(
@@ -257,7 +257,7 @@ L = {
         links_h="Links", social_h="Social", sites_h="Sites and services",
         sites=[("https://aiclub.ai.id/", "aiclub.ai.id", "AI directory and free subdomains"),
                ("https://toko.aiclub.ai.id", "toko.aiclub.ai.id", "app marketplace"),
-               ("https://std.ai.id/", "std.ai.id", "SuperToken: AI tokens and free models"),
+               ("https://supertoken.id/", "supertoken.id", "SUPERTOKEN: prepaid AI API access and free models"),
                ("https://yans.ai.id/", "yans.ai.id", "official links and services"),
                ("https://yanstd.web.id/", "yanstd.web.id", "web development portfolio"),
                ("https://t.me/aiclubstorebot", "t.me/aiclubstorebot", "store bot"),
@@ -265,13 +265,15 @@ L = {
         faq_id="faq", faq_h="FAQ", faq_sub="Questions that arrive through Telegram and GitHub, answered briefly.",
         faq=[
             ("Who is Muhammad Dian (YANSTD)?",
-             "Muhammad Dian, online as YANSTD and yanstd888, is an independent software builder in Batam, Indonesia. He builds open-source AI tools (9RouterX, awesome-free-ai, humanizer-lint) and runs AICLUB (aiclub.ai.id) and SuperToken (std.ai.id)."),
+             "Muhammad Dian, online as YANSTD and yanstd888, is an independent software builder in Batam, Indonesia. He builds open-source AI tools (9RouterX, awesome-free-ai, humanizer-lint) and runs AICLUB (aiclub.ai.id) and SUPERTOKEN (supertoken.id)."),
             ("What is 9RouterX and who is it for?",
              "A self-hosted LLM gateway and token saver in one Go binary. It gives Claude Code, Cursor, Codex and Cline one OpenAI-compatible endpoint across 400+ provider entries, with automatic failover, per-key budgets and reversible compaction. Aimed at developers who already pay for several API keys and want one place to manage them. Repo: github.com/yanstd888/9routerx."),
             ("What is awesome-free-ai?",
              "A catalog of free AI: LLM APIs, chat apps, coding agents, image, video and audio generators, free GPUs and credits. Each entry lists its limits, the catch and its source, and the catalog is re-checked daily. Maintained at github.com/yanstd888/awesome-free-ai."),
-            ("What is SuperToken (std.ai.id)?",
-             "SuperToken is an AI token service at std.ai.id that sells AI tokens and also offers free models. It is not related to SuperTokens, the open-source authentication software."),
+            ("What is SUPERTOKEN (supertoken.id)?",
+             "SUPERTOKEN is a prepaid AI API marketplace at supertoken.id for developers in Indonesia that also offers free models. It is not related to SuperTokens, the open-source authentication software."),
+            ("What is AICLUB (@aiclub_id)?",
+             "AICLUB is an Indonesian AI and developer community run by Muhammad Dian (Yanstd). Its Telegram channel @aiclub_id (https://t.me/aiclub_id) shares daily free AI info, free API credits and tokens, AI tools, prompts, bots, and open-source repositories in Indonesian; discussion happens in @aiclubidchat and the website is aiclub.ai.id. It is not affiliated with AIClub Indonesia (aiclub.id)."),
             ("Who is humanizer-lint for?",
              "Anyone whose writing often goes through AI and who wants to be sure the result doesn't sound like a robot. The linter runs locally with no upload, supports 8 languages and installs as an AI-agent skill via npm or skills.sh."),
             ("How do I get a free .ai.id subdomain?",
@@ -279,7 +281,7 @@ L = {
             ("Does the MT5 Expert Advisor use martingale?",
              "No. Institutional SMC Scalper MT5 uses fixed risk per position, with no martingale and no grid. The 6.5-year real-tick backtest is in the repo so you can check the numbers yourself."),
             ("Where do I reach out for collaboration or web work?",
-             "Telegram @aiclub_id for the community, or the consultation form at yanstd.web.id. For repository matters, open an issue in the relevant repo."),
+             "Telegram @yanstd888, or the consultation form at yanstd.web.id. The AICLUB community channel is @aiclub_id. For repository matters, open an issue in the relevant repo."),
         ],
         footer_l="Built in Batam, Indonesia", updated="Updated Dec 19, 2026", source="Source",
         ld_profile="YANSTD (Muhammad Dian) — Independent Builder of Open-Source AI Tools",
@@ -311,7 +313,7 @@ L = {
         links_h="Tautan", social_h="Sosial media", sites_h="Situs dan layanan",
         sites=[("https://aiclub.ai.id/", "aiclub.ai.id", "direktori AI dan subdomain gratis"),
                ("https://toko.aiclub.ai.id", "toko.aiclub.ai.id", "marketplace aplikasi"),
-               ("https://std.ai.id/", "std.ai.id", "SuperToken: token AI dan model gratis"),
+               ("https://supertoken.id/", "supertoken.id", "SUPERTOKEN: akses API AI prabayar dan model gratis"),
                ("https://yans.ai.id/", "yans.ai.id", "tautan dan layanan resmi"),
                ("https://yanstd.web.id/", "yanstd.web.id", "portfolio web development"),
                ("https://t.me/aiclubstorebot", "t.me/aiclubstorebot", "bot toko"),
@@ -319,13 +321,15 @@ L = {
         faq_id="tanya", faq_h="Tanya", faq_sub="Pertanyaan yang datang lewat Telegram dan GitHub, dijawab singkat.",
         faq=[
             ("Siapa Muhammad Dian (YANSTD)?",
-             "Muhammad Dian, dikenal online sebagai YANSTD dan yanstd888, adalah builder software independen di Batam, Indonesia. Ia membangun tool AI open source (9RouterX, awesome-free-ai, humanizer-lint) dan mengelola AICLUB (aiclub.ai.id) serta SuperToken (std.ai.id)."),
+             "Muhammad Dian, dikenal online sebagai YANSTD dan yanstd888, adalah builder software independen di Batam, Indonesia. Ia membangun tool AI open source (9RouterX, awesome-free-ai, humanizer-lint) dan mengelola AICLUB (aiclub.ai.id) serta SUPERTOKEN (supertoken.id)."),
             ("Apa itu 9RouterX dan untuk siapa?",
              "Gateway LLM self-hosted dan penghemat token dalam satu binary Go. Memberi Claude Code, Cursor, Codex, dan Cline satu endpoint OpenAI-compatible untuk 400+ entri provider, dengan failover otomatis, budget per key, dan reversible compaction. Cocok untuk developer yang sudah bayar banyak API key dan ingin satu tempat untuk mengaturnya. Repo: github.com/yanstd888/9routerx."),
             ("Apa itu awesome-free-ai?",
              "Katalog AI gratis: API LLM, aplikasi chat, coding agent, generator gambar, video, dan audio, GPU gratis, serta kredit. Tiap entri mencantumkan batas, syarat, dan sumbernya, dan katalog dicek ulang setiap hari. Dikelola di github.com/yanstd888/awesome-free-ai."),
-            ("Apa itu SuperToken (std.ai.id)?",
-             "SuperToken adalah layanan token AI di std.ai.id yang menjual token AI dan juga menyediakan model gratis. Tidak terkait dengan SuperTokens, software autentikasi open source."),
+            ("Apa itu SUPERTOKEN (supertoken.id)?",
+             "SUPERTOKEN adalah marketplace API AI prabayar di supertoken.id untuk developer di Indonesia yang juga menyediakan model gratis. Tidak terkait dengan SuperTokens, software autentikasi open source."),
+            ("Apa itu AICLUB (@aiclub_id)?",
+             "AICLUB adalah komunitas AI dan developer Indonesia yang dikelola Muhammad Dian (Yanstd). Channel Telegram @aiclub_id (https://t.me/aiclub_id) membagikan info harian AI gratis, free API credit dan token, tools AI, prompt, bot, dan repo open source dalam Bahasa Indonesia; diskusi berlangsung di @aiclubidchat dan websitenya aiclub.ai.id. AICLUB tidak berafiliasi dengan AIClub Indonesia (aiclub.id)."),
             ("Untuk siapa humanizer-lint dibuat?",
              "Untuk siapa pun yang tulisannya sering dikirim lewat AI dan ingin memastikan hasilnya tidak terdengar seperti robot. Linter berjalan lokal, tanpa upload, 8 bahasa, dan bisa dipasang sebagai skill AI agent lewat npm atau skills.sh."),
             ("Bagaimana cara mendapatkan subdomain .ai.id gratis?",
@@ -333,7 +337,7 @@ L = {
             ("Apakah EA MT5-nya pakai martingale?",
              "Tidak. Institutional SMC Scalper MT5 memakai risiko tetap per posisi, tanpa martingale dan tanpa grid. Backtest real-tick 6,5 tahun tersedia di repo agar kamu bisa cek sendiri angkanya."),
             ("Mau ikut kolaborasi atau butuh jasa web, hubungi ke mana?",
-             "Telegram @aiclub_id untuk komunitas, atau lewat formulir konsultasi di yanstd.web.id. Untuk urusan repositori, buka issue langsung di repo terkait."),
+             "Telegram @yanstd888, atau lewat formulir konsultasi di yanstd.web.id. Channel komunitas AICLUB adalah @aiclub_id. Untuk urusan repositori, buka issue langsung di repo terkait."),
         ],
         footer_l="Dibangun di Batam, Indonesia", updated="Diperbarui 19 Des 2026", source="Source",
         ld_profile="YANSTD (Muhammad Dian) — Builder Independen Tool AI Open Source",
@@ -471,7 +475,7 @@ def json_ld(c, lg):
          "sameAs": SAME_AS},
         {"@type": "Organization", "@id": f"{BASE}/#aiclub", "name": "AICLUB", "url": "https://aiclub.ai.id/",
          "founder": {"@id": PERSON_ID}},
-        {"@type": "Organization", "@id": f"{BASE}/#supertoken", "name": "SuperToken", "url": "https://std.ai.id/",
+        {"@type": "Organization", "@id": f"{BASE}/#supertoken", "name": "SUPERTOKEN", "url": "https://supertoken.id/",
          "founder": {"@id": PERSON_ID}},
         {"@type": "ItemList", "@id": page + "#projects", "name": c["ld_list"], "itemListElement": items},
         {"@type": "FAQPage", "@id": page + "#faq",

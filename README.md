@@ -7,7 +7,7 @@ Source of [yanstd.dev](https://yanstd.dev/), the site of YANSTD (Muhammad Dian),
 - [9RouterX](https://github.com/yanstd888/9routerx): self-hosted AI router and LLM gateway.
 - [awesome-free-ai](https://github.com/yanstd888/awesome-free-ai): catalog of free AI models, APIs and tools.
 - [humanizer-lint](https://github.com/yanstd888/humanizer-lint): prose linter against robotic AI tone.
-- [SuperToken](https://std.ai.id/): AI tokens and free models.
+- [SUPERTOKEN](https://supertoken.id/): AI tokens and free models.
 
 ## Design
 
