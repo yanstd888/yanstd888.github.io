@@ -27,6 +27,9 @@ FALLBACK_STARS = {
     "free-subdomain-aiclub-ai-id": 54,
     "node2mint": 86,
     "institutional-smc-scalper-mt5": 92,
+    "superblood": 13,
+    "bloodwall": 71,
+    "awesome-blood-agents": 33,
 }
 LEGACY_STARS_AS_OF = {"en": "Dec 19, 2026", "id": "19 Des 2026"}
 EN_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
@@ -89,21 +92,21 @@ PROJECTS = [
         plate=dict(en="Gateway", id="Gateway"),
         tagline=dict(en="Self-hosted LLM gateway, one Go binary", id="Gateway LLM self-hosted, satu binary Go"),
         desc=dict(
-            en="A self-hosted LLM gateway and token saver in a single Go binary. It routes Claude Code, Cursor and Codex across 400+ provider entries with automatic failover, per-key budgets and a catalog of 245 free models.",
-            id="Gateway LLM self-hosted sekaligus penghemat token dalam satu binary Go. Merutekan Claude Code, Cursor, dan Codex ke 400+ entri provider dengan failover otomatis, budget per key, dan katalog 245 model gratis.",
+            en="A self-hosted LLM gateway and token saver in a single Go binary. It routes Claude Code, Cursor and Codex across 416 provider entries with automatic failover, per-key budgets and a catalog of 248 free models.",
+            id="Gateway LLM self-hosted sekaligus penghemat token dalam satu binary Go. Merutekan Claude Code, Cursor, dan Codex ke 416 entri provider dengan failover otomatis, budget per key, dan katalog 248 model gratis.",
         ),
         facts=dict(
-            en=["<span><b>{stars}</b> GitHub stars</span>", "<span>open source MIT</span>", "<span>v1.10.0, Dec 17, 2026</span>", '<span class="new">most active</span>'],
-            id=["<span><b>{stars}</b> bintang GitHub</span>", "<span>open source MIT</span>", "<span>v1.10.0, 17 Des 2026</span>", '<span class="new">paling aktif</span>'],
+            en=["<span><b>{stars}</b> GitHub stars</span>", "<span>open source MIT</span>", "<span>v1.14.0</span>", '<span class="new">most active</span>'],
+            id=["<span><b>{stars}</b> bintang GitHub</span>", "<span>open source MIT</span>", "<span>v1.14.0</span>", '<span class="new">paling aktif</span>'],
         ),
         ld_desc=dict(
-            en="Self-hosted LLM gateway and token saver in one Go binary: routes Claude Code, Cursor and Codex across 400+ provider entries with automatic failover and per-key budgets.",
-            id="Gateway LLM self-hosted dan penghemat token dalam satu binary Go: merutekan Claude Code, Cursor, dan Codex ke 400+ entri provider dengan failover otomatis dan budget per key.",
+            en="Self-hosted LLM gateway and token saver in one Go binary: routes Claude Code, Cursor and Codex across 416 provider entries with automatic failover and per-key budgets.",
+            id="Gateway LLM self-hosted dan penghemat token dalam satu binary Go: merutekan Claude Code, Cursor, dan Codex ke 416 entri provider dengan failover otomatis dan budget per key.",
         ),
     ),
     dict(
         key="awesome-free-ai", name="awesome-free-ai", short="awesome-free-ai", color="green", layout="", dock=True,
-        url="https://github.com/yanstd888/awesome-free-ai", site="https://awesome-free-ai.yanstd.dev/", kind="code",
+        url="https://github.com/yanstd888/awesome-free-ai", site="https://awesome.freeaiapi.cloud/", kind="code",
         lang=["JavaScript"], license="MIT",
         plate=dict(en="Catalog", id="Katalog"),
         tagline=dict(en="Every free AI, with limits and sources", id="Semua AI gratis, lengkap dengan batas dan sumber"),
@@ -112,12 +115,69 @@ PROJECTS = [
             id="Semua AI gratis di satu tempat: API LLM gratis, aplikasi chat, coding agent, generator gambar, video, dan audio, GPU gratis, serta kredit. Tiap entri menampilkan batasnya, syaratnya, dan sumbernya, dan dicek ulang setiap hari. Tersedia JSON API.",
         ),
         facts=dict(
-            en=["<span><b>{stars}</b> GitHub stars</span>", "<span>200+ entries, checked daily</span>", "<span>JSON API</span>", '<span class="new">new</span>'],
-            id=["<span><b>{stars}</b> bintang GitHub</span>", "<span>200+ entri, dicek harian</span>", "<span>JSON API</span>", '<span class="new">baru</span>'],
+            en=["<span><b>{stars}</b> GitHub stars</span>", "<span>300+ entries, checked daily</span>", "<span>JSON API</span>", '<span class="new">new</span>'],
+            id=["<span><b>{stars}</b> bintang GitHub</span>", "<span>300+ entri, dicek harian</span>", "<span>JSON API</span>", '<span class="new">baru</span>'],
         ),
         ld_desc=dict(
             en="Catalog of free AI models, APIs, coding agents and generators, with limits and sources for each entry, checked daily.",
             id="Katalog model, API, coding agent, dan generator AI gratis dengan batas dan sumber tiap entri, dicek setiap hari.",
+        ),
+    ),
+    dict(
+        key="superblood", name="superblood", short="superblood", color="crimson", layout="", dock=True,
+        url="https://github.com/yanstd888/superblood", site="https://yanstd.dev/superblood/", kind="code",
+        lang=["Blood"], license="MIT",
+        plate=dict(en="Coding agent", id="Coding agent"),
+        tagline=dict(en="Coding agent that survives quota limits", id="Coding agent yang bertahan saat kuota habis"),
+        desc=dict(
+            en="A coding-agent harness written in Blood that keeps working through quota limits and 429s, denies credential paths in every mode, scope-locks each task, redacts secrets, and takes approvals from Telegram. Any OpenAI-compatible model. Pre-alpha: not yet safe for real keys.",
+            id="Harness coding agent berbahasa Blood yang tetap jalan saat kuota habis dan kena 429, menolak path kredensial di semua mode, mengunci scope tiap tugas, meredaksi secret, dan menerima approval dari Telegram. Model OpenAI-compatible apa pun. Pre-alpha: belum aman untuk key asli.",
+        ),
+        facts=dict(
+            en=["<span><b>{stars}</b> GitHub stars</span>", "<span>open source MIT</span>", '<span class="new">pre-alpha</span>'],
+            id=["<span><b>{stars}</b> bintang GitHub</span>", "<span>open source MIT</span>", '<span class="new">pre-alpha</span>'],
+        ),
+        ld_desc=dict(
+            en="Pre-alpha coding-agent harness written in Blood: quota- and 429-aware fallback, credential-path denial, scope-locked tasks, secret redaction, Telegram approvals. Not yet safe for real keys.",
+            id="Harness coding agent pre-alpha berbahasa Blood: fallback sadar kuota dan 429, penolakan path kredensial, scope tugas terkunci, redaksi secret, approval Telegram. Belum aman untuk key asli.",
+        ),
+    ),
+    dict(
+        key="bloodwall", name="bloodwall", short="bloodwall", color="maroon", layout="", dock=True,
+        url="https://github.com/yanstd888/bloodwall", site="https://yanstd.dev/bloodwall/", kind="code",
+        lang=["Blood"], license="MIT",
+        plate=dict(en="Security firewall", id="Firewall keamanan"),
+        tagline=dict(en="Agent security firewall, one local binary", id="Firewall keamanan agent, satu binary lokal"),
+        desc=dict(
+            en="A local security firewall for coding agents, written in Blood: secret-redaction hooks for Claude Code, Codex and OpenCode, an MCP scanner with hash-pins, a credential guard, and token budget and loop limits. Opt-in, no telemetry, no lock-in.",
+            id="Firewall keamanan lokal untuk coding agent, ditulis dalam Blood: hook redaksi secret untuk Claude Code, Codex, dan OpenCode, scanner MCP dengan hash-pin, penjaga kredensial, serta batas budget token dan loop. Opt-in, tanpa telemetri, tanpa lock-in.",
+        ),
+        facts=dict(
+            en=["<span><b>{stars}</b> GitHub stars</span>", "<span>open source MIT</span>", "<span>v0.3.5</span>", "<span>no telemetry</span>"],
+            id=["<span><b>{stars}</b> bintang GitHub</span>", "<span>open source MIT</span>", "<span>v0.3.5</span>", "<span>tanpa telemetri</span>"],
+        ),
+        ld_desc=dict(
+            en="Local agent security firewall written in Blood: secret redaction for Claude Code, Codex and OpenCode, hash-pinned MCP scanning, credential guard, token budgets. No telemetry.",
+            id="Firewall keamanan agent lokal berbahasa Blood: redaksi secret untuk Claude Code, Codex, dan OpenCode, scan MCP hash-pin, penjaga kredensial, budget token. Tanpa telemetri.",
+        ),
+    ),
+    dict(
+        key="awesome-blood-agents", name="awesome-blood-agents", short="Blood Agents", color="rose", layout="", dock=False,
+        url="https://github.com/yanstd888/awesome-blood-agents", site="https://yanstd.dev/awesome-blood-agents/", kind="code",
+        lang=["Blood"], license="CC0-1.0",
+        plate=dict(en="Catalog", id="Katalog"),
+        tagline=dict(en="The agent stack, written in Blood", id="Stack agent, ditulis dalam Blood"),
+        desc=dict(
+            en="A curated, verified list of agent and AI infrastructure projects written in Anomaly's Blood language, with manifest checks that separate verified Blood code from claimed Blood code.",
+            id="Daftar terkurasi dan terverifikasi proyek agent dan infrastruktur AI berbahasa Blood dari Anomaly, dengan cek manifest yang memisahkan kode Blood terverifikasi dari yang sekadar diklaim.",
+        ),
+        facts=dict(
+            en=["<span><b>{stars}</b> GitHub stars</span>", "<span>84 projects</span>", "<span>CC0</span>"],
+            id=["<span><b>{stars}</b> bintang GitHub</span>", "<span>84 proyek</span>", "<span>CC0</span>"],
+        ),
+        ld_desc=dict(
+            en="Curated, verified list of agent and AI infrastructure projects written in the Blood language, with manifest verification.",
+            id="Daftar terkurasi dan terverifikasi proyek agent dan infrastruktur AI berbahasa Blood, dengan verifikasi manifest.",
         ),
     ),
     dict(
@@ -131,8 +191,8 @@ PROJECTS = [
             id="Menandai kalimat yang kaku atau terdengar buatan sebelum kamu kirim artikel, caption, atau UI text. Jalan lokal tanpa dependensi, 8 bahasa, dipakai sebagai skill oleh AI agent.",
         ),
         facts=dict(
-            en=["<span><b>{stars}</b> GitHub stars</span>", "<span>npm and skills.sh</span>", "<span>zero dependency</span>", "<span>v1.6.0</span>"],
-            id=["<span><b>{stars}</b> bintang GitHub</span>", "<span>npm dan skills.sh</span>", "<span>zero dependency</span>", "<span>v1.6.0</span>"],
+            en=["<span><b>{stars}</b> GitHub stars</span>", "<span>npm and skills.sh</span>", "<span>zero dependency</span>", "<span>v1.7.0</span>"],
+            id=["<span><b>{stars}</b> bintang GitHub</span>", "<span>npm dan skills.sh</span>", "<span>zero dependency</span>", "<span>v1.7.0</span>"],
         ),
         ld_desc=dict(
             en="Zero-dependency prose linter in 8 languages that flags stiff or AI-sounding sentences. Available on npm and skills.sh.",
@@ -159,7 +219,7 @@ PROJECTS = [
         ),
     ),
     dict(
-        key="aiclub-subdomains", name="AICLUB Free Subdomains", short="AICLUB", color="slate", layout="", dock=True,
+        key="aiclub-subdomains", name="AICLUB Free Subdomains", short="AICLUB", color="slate", layout="", dock=False,
         url="https://github.com/yanstd888/free-subdomain-aiclub-ai-id", site="https://aiclub.ai.id/", kind="code",
         lang=[], license=None,
         plate=dict(en="Subdomains", id="Subdomain"),
@@ -238,22 +298,22 @@ L = {
     "en": dict(
         lang="en", locale="en_US", other_locale="id_ID", path="/",
         title="YANSTD — Muhammad Dian, Independent Builder of Open-Source AI Tools",
-        description="YANSTD is Muhammad Dian, an independent developer in Batam, Indonesia. He builds 9RouterX (AI gateway), awesome-free-ai, humanizer-lint and SuperToken.",
+        description="YANSTD is Muhammad Dian, an independent developer in Batam, Indonesia. He builds 9RouterX (AI gateway), awesome-free-ai, superblood, bloodwall, humanizer-lint and SUPERTOKEN.",
         og_title="YANSTD — Muhammad Dian, independent builder of open-source AI tools",
-        og_desc="9RouterX AI gateway, awesome-free-ai, humanizer-lint, SuperToken and more, built in Batam, Indonesia.",
+        og_desc="9RouterX AI gateway, awesome-free-ai, superblood, bloodwall, humanizer-lint, SUPERTOKEN and more, built in Batam, Indonesia.",
         og_alt="YANSTD in large stencil letters above colored shipping containers named after the projects",
         skip="Skip to content", home="YANSTD home", nav_label="Main navigation", menu="Menu",
         nav=[("#projects", "Projects"), ("#about", "About"), ("/articles/", "Articles"), ("#links", "Links"), ("#faq", "FAQ")],
         lang_link=("/id/", "id", "Bahasa Indonesia"),
         tagline="Independent builder of open-source AI tools.",
-        lead="I'm <strong>Muhammad Dian</strong>, working from Batam, Indonesia. I build a local AI gateway, a catalog of free AI, a prose linter and AI token services, and I use all of them myself.",
+        lead="I'm <strong>Muhammad Dian</strong>, working from Batam, Indonesia. I build a local AI gateway, a catalog of free AI, Blood coding agents and their security firewall, a prose linter and AI token services, and I use all of them myself.",
         cta1="See the projects", cta2="GitHub profile", docks_label="Jump to a project", social_label="Social profiles",
         projects_id="projects", projects_h="Projects",
         projects_sub="Each container is one project, painted by kind. Order is not a ranking. Star counts were last refreshed from GitHub on {stars_date} and are not live.",
         site_label="Site",
         about_h="About",
         about=["<strong>Muhammad Dian</strong> builds under the name YANSTD from Batam, an island city near Singapore.",
-               "The projects here are open source or live products. They route requests between AI providers, collect free AI in one place, clean up robotic writing, and sell and share AI access. Telegram is the fastest way to reach me."],
+               "The projects here are open source or live products. They route requests between AI providers, collect free AI in one place, run and guard coding agents, clean up robotic writing, and sell and share AI access. Telegram is the fastest way to reach me."],
         links_h="Links", social_h="Social", sites_h="Sites and services",
         sites=[("https://aiclub.ai.id/", "aiclub.ai.id", "AI directory and free subdomains"),
                ("https://toko.aiclub.ai.id", "toko.aiclub.ai.id", "app marketplace"),
@@ -265,11 +325,17 @@ L = {
         faq_id="faq", faq_h="FAQ", faq_sub="Questions that arrive through Telegram and GitHub, answered briefly.",
         faq=[
             ("Who is Muhammad Dian (YANSTD)?",
-             "Muhammad Dian, online as YANSTD and yanstd888, is an independent software builder in Batam, Indonesia. He builds open-source AI tools (9RouterX, awesome-free-ai, humanizer-lint) and runs AICLUB (aiclub.ai.id) and SUPERTOKEN (supertoken.id)."),
+             "Muhammad Dian, online as YANSTD and yanstd888, is an independent software builder in Batam, Indonesia. He builds open-source AI tools (9RouterX, awesome-free-ai, superblood, bloodwall, humanizer-lint) and runs AICLUB (aiclub.ai.id) and SUPERTOKEN (supertoken.id)."),
             ("What is 9RouterX and who is it for?",
-             "A self-hosted LLM gateway and token saver in one Go binary. It gives Claude Code, Cursor, Codex and Cline one OpenAI-compatible endpoint across 400+ provider entries, with automatic failover, per-key budgets and reversible compaction. Aimed at developers who already pay for several API keys and want one place to manage them. Repo: github.com/yanstd888/9routerx."),
+             "A self-hosted LLM gateway and token saver in one Go binary. It gives Claude Code, Cursor, Codex and Cline one OpenAI-compatible endpoint across 416 provider entries, with automatic failover, per-key budgets and reversible compaction. Aimed at developers who already pay for several API keys and want one place to manage them. Repo: github.com/yanstd888/9routerx."),
             ("What is awesome-free-ai?",
              "A catalog of free AI: LLM APIs, chat apps, coding agents, image, video and audio generators, free GPUs and credits. Each entry lists its limits, the catch and its source, and the catalog is re-checked daily. Maintained at github.com/yanstd888/awesome-free-ai."),
+            ("What is superblood?",
+             "A pre-alpha coding-agent harness written in Blood (github.com/yanstd888/superblood). It is quota- and RPM-aware with 429 fallback, denies credential paths in every mode, scope-locks tasks, redacts secrets, and takes approvals from Telegram. Honest status: pre-alpha, not yet safe for real keys or production."),
+            ("What is bloodwall?",
+             "A local agent security firewall written in Blood (github.com/yanstd888/bloodwall): secret-redaction hooks for Claude Code, Codex and OpenCode, an MCP scanner with hash-pins, a credential guard, and token budget and loop limits. One local binary, opt-in, no telemetry."),
+            ("What is awesome-blood-agents?",
+             "A curated, verified list of agent and AI infrastructure projects written in Anomaly's Blood language (github.com/yanstd888/awesome-blood-agents), with manifest checks separating verified Blood code from claimed Blood code. CC0."),
             ("What is SUPERTOKEN (supertoken.id)?",
              "SUPERTOKEN is a prepaid AI API marketplace at supertoken.id for developers in Indonesia that also offers free models. It is not related to SuperTokens, the open-source authentication software."),
             ("What is AICLUB (@aiclub_id)?",
@@ -283,9 +349,9 @@ L = {
             ("Where do I reach out for collaboration or web work?",
              "Telegram @yanstd888, or the consultation form at yanstd.web.id. The AICLUB community channel is @aiclub_id. For repository matters, open an issue in the relevant repo."),
         ],
-        footer_l="Built in Batam, Indonesia", updated="Updated Dec 19, 2026", source="Source",
+        footer_l="Built in Batam, Indonesia", updated="Updated Jan 2, 2027", source="Source",
         ld_profile="YANSTD (Muhammad Dian) — Independent Builder of Open-Source AI Tools",
-        ld_person_desc="Independent builder from Batam, Indonesia who builds open-source AI gateways (9RouterX), a catalog of free AI (awesome-free-ai), a prose linter (humanizer-lint), AI token services (SuperToken), the AICLUB subdomain platform and a MetaTrader 5 Expert Advisor.",
+        ld_person_desc="Independent builder from Batam, Indonesia who builds an open-source AI gateway (9RouterX), a catalog of free AI (awesome-free-ai), Blood coding agents and their security firewall (superblood, bloodwall, awesome-blood-agents), a prose linter (humanizer-lint), AI token services (SUPERTOKEN), the AICLUB subdomain platform and a MetaTrader 5 Expert Advisor.",
         ld_job="Independent Software Builder and Founder",
         ld_list="Open-source projects and active products by YANSTD",
         ld_site_desc="Official site of YANSTD (Muhammad Dian): independent builder of open-source AI tools.",
@@ -294,22 +360,22 @@ L = {
     "id": dict(
         lang="id", locale="id_ID", other_locale="en_US", path="/id/",
         title="YANSTD — Muhammad Dian, Builder Independen Tool AI Open Source",
-        description="YANSTD adalah Muhammad Dian, developer independen di Batam, Indonesia. Ia membangun 9RouterX (AI gateway), awesome-free-ai, humanizer-lint, dan SuperToken.",
+        description="YANSTD adalah Muhammad Dian, developer independen di Batam, Indonesia. Ia membangun 9RouterX (AI gateway), awesome-free-ai, superblood, bloodwall, humanizer-lint, dan SUPERTOKEN.",
         og_title="YANSTD — Muhammad Dian, builder independen tool AI open source",
-        og_desc="AI gateway 9RouterX, awesome-free-ai, humanizer-lint, SuperToken, dan lainnya, dibuat di Batam, Indonesia.",
+        og_desc="AI gateway 9RouterX, awesome-free-ai, superblood, bloodwall, humanizer-lint, SUPERTOKEN, dan lainnya, dibuat di Batam, Indonesia.",
         og_alt="YANSTD dalam huruf stensil besar di atas kontainer berwarna bernama sesuai project",
         skip="Langsung ke konten", home="Beranda YANSTD", nav_label="Navigasi utama", menu="Menu",
         nav=[("#proyek", "Proyek"), ("#tentang", "Tentang"), ("/id/articles/", "Artikel"), ("#tautan", "Tautan"), ("#tanya", "Tanya")],
         lang_link=("/", "en", "English"),
         tagline="Builder independen tool AI open source.",
-        lead="Saya <strong>Muhammad Dian</strong>, bekerja dari Batam, Indonesia. Saya membangun gateway AI lokal, katalog AI gratis, linter prose, dan layanan token AI, dan semuanya saya pakai sendiri.",
+        lead="Saya <strong>Muhammad Dian</strong>, bekerja dari Batam, Indonesia. Saya membangun gateway AI lokal, katalog AI gratis, coding agent Blood dan firewall keamanannya, linter prose, dan layanan token AI, dan semuanya saya pakai sendiri.",
         cta1="Lihat proyek", cta2="Profil GitHub", docks_label="Loncat ke proyek", social_label="Profil sosial media",
         projects_id="proyek", projects_h="Proyek",
         projects_sub="Satu kontainer satu proyek, dicat menurut jenisnya. Urutan bukan peringkat. Angka bintang terakhir diambil dari GitHub pada {stars_date}, bukan live.",
         site_label="Situs",
         about_h="Tentang",
         about=["<strong>Muhammad Dian</strong> membangun dengan nama YANSTD dari Batam, kota pulau di dekat Singapura.",
-               "Proyek di sini open source atau produk yang berjalan. Isinya merutekan permintaan antar provider AI, mengumpulkan AI gratis di satu tempat, merapikan tulisan yang terdengar robot, serta menjual dan membagikan akses AI. Telegram jalur tercepat untuk menghubungi saya."],
+               "Proyek di sini open source atau produk yang berjalan. Isinya merutekan permintaan antar provider AI, mengumpulkan AI gratis di satu tempat, menjalankan dan menjaga coding agent, merapikan tulisan yang terdengar robot, serta menjual dan membagikan akses AI. Telegram jalur tercepat untuk menghubungi saya."],
         links_h="Tautan", social_h="Sosial media", sites_h="Situs dan layanan",
         sites=[("https://aiclub.ai.id/", "aiclub.ai.id", "direktori AI dan subdomain gratis"),
                ("https://toko.aiclub.ai.id", "toko.aiclub.ai.id", "marketplace aplikasi"),
@@ -321,11 +387,17 @@ L = {
         faq_id="tanya", faq_h="Tanya", faq_sub="Pertanyaan yang datang lewat Telegram dan GitHub, dijawab singkat.",
         faq=[
             ("Siapa Muhammad Dian (YANSTD)?",
-             "Muhammad Dian, dikenal online sebagai YANSTD dan yanstd888, adalah builder software independen di Batam, Indonesia. Ia membangun tool AI open source (9RouterX, awesome-free-ai, humanizer-lint) dan mengelola AICLUB (aiclub.ai.id) serta SUPERTOKEN (supertoken.id)."),
+             "Muhammad Dian, dikenal online sebagai YANSTD dan yanstd888, adalah builder software independen di Batam, Indonesia. Ia membangun tool AI open source (9RouterX, awesome-free-ai, superblood, bloodwall, humanizer-lint) dan mengelola AICLUB (aiclub.ai.id) serta SUPERTOKEN (supertoken.id)."),
             ("Apa itu 9RouterX dan untuk siapa?",
-             "Gateway LLM self-hosted dan penghemat token dalam satu binary Go. Memberi Claude Code, Cursor, Codex, dan Cline satu endpoint OpenAI-compatible untuk 400+ entri provider, dengan failover otomatis, budget per key, dan reversible compaction. Cocok untuk developer yang sudah bayar banyak API key dan ingin satu tempat untuk mengaturnya. Repo: github.com/yanstd888/9routerx."),
+             "Gateway LLM self-hosted dan penghemat token dalam satu binary Go. Memberi Claude Code, Cursor, Codex, dan Cline satu endpoint OpenAI-compatible untuk 416 entri provider, dengan failover otomatis, budget per key, dan reversible compaction. Cocok untuk developer yang sudah bayar banyak API key dan ingin satu tempat untuk mengaturnya. Repo: github.com/yanstd888/9routerx."),
             ("Apa itu awesome-free-ai?",
              "Katalog AI gratis: API LLM, aplikasi chat, coding agent, generator gambar, video, dan audio, GPU gratis, serta kredit. Tiap entri mencantumkan batas, syarat, dan sumbernya, dan katalog dicek ulang setiap hari. Dikelola di github.com/yanstd888/awesome-free-ai."),
+            ("Apa itu superblood?",
+             "Harness coding agent pre-alpha berbahasa Blood (github.com/yanstd888/superblood). Sadar kuota dan RPM dengan fallback 429, menolak path kredensial di semua mode, mengunci scope tugas, meredaksi secret, dan menerima approval dari Telegram. Status jujur: pre-alpha, belum aman untuk key asli atau production."),
+            ("Apa itu bloodwall?",
+             "Firewall keamanan agent lokal berbahasa Blood (github.com/yanstd888/bloodwall): hook redaksi secret untuk Claude Code, Codex, dan OpenCode, scanner MCP dengan hash-pin, penjaga kredensial, serta batas budget token dan loop. Satu binary lokal, opt-in, tanpa telemetri."),
+            ("Apa itu awesome-blood-agents?",
+             "Daftar terkurasi dan terverifikasi proyek agent dan infrastruktur AI berbahasa Blood dari Anomaly (github.com/yanstd888/awesome-blood-agents), dengan cek manifest yang memisahkan kode Blood terverifikasi dari yang sekadar diklaim. CC0."),
             ("Apa itu SUPERTOKEN (supertoken.id)?",
              "SUPERTOKEN adalah marketplace API AI prabayar di supertoken.id untuk developer di Indonesia yang juga menyediakan model gratis. Tidak terkait dengan SuperTokens, software autentikasi open source."),
             ("Apa itu AICLUB (@aiclub_id)?",
@@ -339,9 +411,9 @@ L = {
             ("Mau ikut kolaborasi atau butuh jasa web, hubungi ke mana?",
              "Telegram @yanstd888, atau lewat formulir konsultasi di yanstd.web.id. Channel komunitas AICLUB adalah @aiclub_id. Untuk urusan repositori, buka issue langsung di repo terkait."),
         ],
-        footer_l="Dibangun di Batam, Indonesia", updated="Diperbarui 19 Des 2026", source="Source",
+        footer_l="Dibangun di Batam, Indonesia", updated="Diperbarui 2 Jan 2027", source="Source",
         ld_profile="YANSTD (Muhammad Dian) — Builder Independen Tool AI Open Source",
-        ld_person_desc="Builder independen dari Batam, Indonesia yang membangun gateway AI open source (9RouterX), katalog AI gratis (awesome-free-ai), linter prose (humanizer-lint), layanan token AI (SuperToken), platform subdomain AICLUB, dan Expert Advisor MetaTrader 5.",
+        ld_person_desc="Builder independen dari Batam, Indonesia yang membangun gateway AI open source (9RouterX), katalog AI gratis (awesome-free-ai), coding agent Blood dan firewall keamanannya (superblood, bloodwall, awesome-blood-agents), linter prose (humanizer-lint), layanan token AI (SUPERTOKEN), platform subdomain AICLUB, dan Expert Advisor MetaTrader 5.",
         ld_job="Independent Software Builder and Founder",
         ld_list="Proyek open source dan produk aktif YANSTD",
         ld_site_desc="Situs resmi YANSTD (Muhammad Dian): builder independen tool AI open source.",
@@ -954,8 +1026,12 @@ def sitemap():
   </url>
 """
         return block.format(loc=en_loc, lastmod=lastmod, en_loc=en_loc, id_loc=id_loc) + block.format(loc=id_loc, lastmod=lastmod, en_loc=en_loc, id_loc=id_loc)
+    def plain(loc, lastmod):
+        return f"  <url>\n    <loc>{loc}</loc>\n    <lastmod>{lastmod}</lastmod>\n  </url>\n"
     body = [entry(BASE + "/", BASE + "/id/", UPDATED),
             entry(BASE + "/articles/", BASE + "/id/articles/", ARTICLES[0]["date"] if ARTICLES else UPDATED)]
+    for slug in ("superblood", "bloodwall", "awesome-blood-agents"):
+        body.append(plain(f"{BASE}/{slug}/", UPDATED))
     for a in ARTICLES:
         body.append(entry(article_url("en", a), article_url("id", a), a["date"]))
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'

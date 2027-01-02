@@ -248,6 +248,9 @@ h2 {
 .c-red    { --c: #b23b2b; --t: #ffffff; }
 .c-slate  { --c: #4f6d7a; --t: #ffffff; }
 .c-hull   { --c: #d8dfdd; --t: #0a2230; }
+.c-crimson { --c: #a31621; --t: #ffffff; }
+.c-maroon  { --c: #6e1423; --t: #ffffff; }
+.c-rose    { --c: #c14b63; --t: #ffffff; }
 
 /* ---------- About + find me ---------- */
 

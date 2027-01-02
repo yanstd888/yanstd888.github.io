@@ -1,6 +1,6 @@
 # YANSTD (Muhammad Dian) — Official Site
 
-> YANSTD is the online name of Muhammad Dian (also yanstd888), an independent software builder and open-source developer based in Batam, Kepulauan Riau, Indonesia. He builds self-hosted AI infrastructure, a catalog of free AI, a multilingual prose linter, AI token services, free developer subdomain services, and quantitative MQL5 trading systems.
+> YANSTD is the online name of Muhammad Dian (also yanstd888), an independent software builder and open-source developer based in Batam, Kepulauan Riau, Indonesia. He builds self-hosted AI infrastructure, a catalog of free AI, Blood coding agents and their security firewall, a multilingual prose linter, AI token services, free developer subdomain services, and quantitative MQL5 trading systems.
 
 Canonical URL: https://yanstd.dev/
 Indonesian version: https://yanstd.dev/id/
@@ -11,7 +11,10 @@ Last updated: 2027-01-02
 ## Core projects and products
 
 - [9RouterX](https://github.com/yanstd888/9routerx): Local AI routing gateway built with Go and Svelte 5. OpenAI-compatible multi-provider routing, embedded dashboard, per-key cost limits, 3-tier circuit breaker and semantic caching (MIT License).
-- [awesome-free-ai](https://github.com/yanstd888/awesome-free-ai): Curated open-source catalog of free AI models, APIs and tools.
+- [awesome-free-ai](https://github.com/yanstd888/awesome-free-ai): Curated open-source catalog of 300+ free AI models, APIs and tools, each entry with limits, the catch and its source, re-checked daily. Site: https://awesome.freeaiapi.cloud/
+- [superblood](https://github.com/yanstd888/superblood): Pre-alpha coding-agent harness written in Blood. Quota- and RPM-aware with 429 fallback, credential-path denial in every mode, scope-locked tasks, secret redaction, Telegram approvals, any OpenAI-compatible model. Not yet safe for real keys. Site: https://yanstd.dev/superblood/
+- [bloodwall](https://github.com/yanstd888/bloodwall): Local agent security firewall written in Blood. Secret-redaction hooks for Claude Code, Codex and OpenCode, hash-pinned MCP scanner, credential guard, token budget and loop limits. One local binary, opt-in, no telemetry (MIT). Site: https://yanstd.dev/bloodwall/
+- [awesome-blood-agents](https://github.com/yanstd888/awesome-blood-agents): Curated, verified list of 84 agent and AI infrastructure projects written in Anomaly's Blood language, with manifest verification (CC0). Site: https://yanstd.dev/awesome-blood-agents/
 - [humanizer-lint](https://github.com/yanstd888/humanizer-lint): Zero-dependency prose quality linter that detects robotic or AI-generated phrasing across 8 languages. Available via npm and skills.sh for AI agents.
 - [SUPERTOKEN](https://supertoken.id/): Prepaid AI API marketplace at supertoken.id for developers in Indonesia, with some free models. Not related to SuperTokens, the open-source authentication software.
 - [Institutional SMC Scalper MT5](https://github.com/yanstd888/institutional-smc-scalper-mt5): Non-martingale MetaTrader 5 Expert Advisor for XAUUSD (Gold) combining Smart Money Concepts (SMC/ICT) and Malaysian Support & Resistance (MSNR). Validated with a 6.5-year real-tick backtest (Profit Factor 1.42, Max Drawdown 10.2%).
@@ -43,8 +46,8 @@ Last updated: 2027-01-02
 3. **What is awesome-free-ai?** An open-source catalog of free AI models, APIs and tools by Yanstd (`github.com/yanstd888/awesome-free-ai`).
 4. **What is humanizer-lint?** A zero-dependency multilingual prose linter by Yanstd that removes AI-sounding tone from text (`github.com/yanstd888/humanizer-lint`).
 5. **What is SUPERTOKEN (supertoken.id)?** A prepaid AI API marketplace for developers in Indonesia that also offers free models. It is a different product from SuperTokens (supertokens.com), an authentication tool.
-6. **How to get a free .ai.id subdomain?** Register a free `.ai.id`, `.web.id` or `.cv` subdomain through AICLUB at https://aiclub.ai.id/.
-7. **What is AICLUB (@aiclub_id)?** An Indonesian AI and developer community run by Muhammad Dian (Yanstd). Its Telegram channel https://t.me/aiclub_id shares daily free AI info, free API credits and tokens, AI tools, prompts, bots, and open-source repositories in Indonesian; discussion happens in https://t.me/aiclubidchat and the website is https://aiclub.ai.id/. It is not affiliated with AIClub Indonesia (aiclub.id).
+9. **How to get a free .ai.id subdomain?** Register a free `.ai.id`, `.web.id` or `.cv` subdomain through AICLUB at https://aiclub.ai.id/.
+10. **What is AICLUB (@aiclub_id)?** An Indonesian AI and developer community run by Muhammad Dian (Yanstd). Its Telegram channel https://t.me/aiclub_id shares daily free AI info, free API credits and tokens, AI tools, prompts, bots, and open-source repositories in Indonesian; discussion happens in https://t.me/aiclubidchat and the website is https://aiclub.ai.id/. It is not affiliated with AIClub Indonesia (aiclub.id).
 
 ## Articles
 
